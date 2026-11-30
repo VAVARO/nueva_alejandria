@@ -96,16 +96,18 @@ function updateHtmlFiles(posts) {
     path.join(ROOT, 'conversaciones.html')
   ];
 
-  const gridHtml = `        <div class="ig-feed-grid">\n${posts.map(generatePostCardHtml).join('\n\n')}\n        </div>`;
+  const gridHtml = `<!-- IG_FEED_START -->\n      <div class="ig-feed-grid">\n${posts.map(generatePostCardHtml).join('\n\n')}\n      </div>\n      <!-- IG_FEED_END -->`;
 
   targetFiles.forEach(file => {
     if (!fs.existsSync(file)) return;
     let content = fs.readFileSync(file, 'utf8');
-    const regex = /<div class="ig-feed-grid">[\s\S]*?<\/div>/;
+    const regex = /<!-- IG_FEED_START -->[\s\S]*?<!-- IG_FEED_END -->/;
     if (regex.test(content)) {
-      content = content.replace(regex, gridHtml.trim());
+      content = content.replace(regex, gridHtml);
       fs.writeFileSync(file, content, 'utf8');
       console.log('Actualizado:', path.basename(file));
+    } else {
+      console.warn('Marcadores IG_FEED_START/END no encontrados en:', path.basename(file));
     }
   });
 }
