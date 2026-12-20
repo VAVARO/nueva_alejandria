@@ -24,7 +24,7 @@
       --line: rgba(27, 24, 81, 0.15);
       --line-subtle: rgba(27, 24, 81, 0.08);
       --text-muted: #51566c;
-      --text-light: #737890;
+      --text-light: #5b6078;
       --card-bg: transparent;
       --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
       --font-sans: "Plus Jakarta Sans", "Acumin Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -44,38 +44,6 @@
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; border: none; background: none; }
-
-    .prototype-bar {
-      background: var(--ink);
-      color: #e4f5f4;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: .08em;
-      padding: 9px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      z-index: 40;
-    }
-    .prototype-bar .badge {
-      background: transparent;
-      color: var(--teal);
-      padding: 0;
-      border-radius: 0;
-      font-weight: 700;
-      margin-right: 10px;
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: .18em;
-      border-bottom: 1px solid var(--teal);
-    }
-    .prototype-bar a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; transition: color 160ms var(--ease-out); }
-    @media (hover: hover) and (pointer: fine) {
-      .prototype-bar a:hover { color: var(--teal); }
-    }
 
     header {
       height: 105px;
@@ -354,14 +322,14 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn-primary:hover,
-    .btn-reserve:hover,
     @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover,
+      .btn-reserve:hover,
       .btn-reserve-action:hover {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
     }
 
     /* Modales */
@@ -439,16 +407,17 @@
 
     /* Footer */
     footer { background: var(--ink); color: #bcc3d4; padding: 60px 5% 40px; font-size: 13px; }
-    .footer-inner { max-width: 1300px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 40px; margin-bottom: 30px; }
+    .footer-inner { max-width: 1300px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 40px; margin-bottom: 30px; }
     .footer-brand .brand-title { color: #ffffff; font-size: 24px; }
     .footer-brand .brand-subtitle { color: var(--teal); margin-top: 4px; }
+    .footer-brand p { margin-top: 15px; font-size: 13px; line-height: 1.6; color: #9299b0; max-width: 320px; }
     .footer-col h5 { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffffff; margin-bottom: 18px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-col a { color: #a4adc2; }
     @media (hover: hover) and (pointer: fine) {
       .footer-col a:hover { color: var(--teal); }
     }
-    .footer-bottom { max-width: 1300px; margin: auto; display: flex; justify-content: space-between; font-size: 12px; color: #727a94; }
+    .footer-bottom { max-width: 1300px; margin: auto; display: flex; justify-content: space-between; font-size: 12px; color: #9aa3bd; }
 
     @media (max-width: 900px) {
       header { height: 80px; }
@@ -476,7 +445,6 @@
       .footer-inner { grid-template-columns: 1fr; gap: 30px; }
       .footer-bottom { flex-direction: column; gap: 10px; }
       .form-row { grid-template-columns: 1fr; }
-      .prototype-bar { flex-direction: column; align-items: flex-start; font-size: 12px; }
     }
   
     /* ===== Pulido de movimiento y accesibilidad ===== */
@@ -487,11 +455,11 @@
 
     /* Foco de teclado visible en todas las páginas */
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    footer :focus-visible, .prototype-bar :focus-visible { outline-color: #ffffff; }
+    footer :focus-visible { outline-color: #ffffff; }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--ink); outline-offset: 3px;
     }
-    footer a:focus-visible, .prototype-bar a:focus-visible { outline-color: #ffffff; }
+    footer a:focus-visible { outline-color: #ffffff; }
 
     /* Respuesta al presionar */
     .btn-primary, .nav-cta, .btn-reserve, .btn-reserve-action, .btn-book-action, .btn-book-now,
@@ -539,16 +507,6 @@
 </head>
 <body>
 
-  <aside class="prototype-bar" aria-label="Selector de versión">
-    <div>
-      <span class="badge">Prototipo B</span>
-      <span>Versión Multi-Página Tradicional · Catálogo de Cursos & Talleres</span>
-    </div>
-    <div>
-      <a href="./nueva_alejandría.html#cursos">Ver en Prototipo A (One-Pager continuo) →</a>
-    </div>
-  </aside>
-
   <header>
     <a class="brand" href="./index.html">
       <img src="./assets/logo.png" alt="Logo de Nueva Alejandría" class="brand-logo">
@@ -575,28 +533,28 @@
   <main>
     <section class="page-banner">
       <div class="banner-inner">
-        <div class="banner-eyebrow">§ II — Programas de Estudio · 2026</div>
-        <h1 class="banner-title">Cursos y Talleres Formativos</h1>
-        <p class="banner-lead">Espacios de profundización teórica y vivencial con grupos deliberadamente acotados para garantizar el diálogo íntimo y la asimilación pausada de los saberes.</p>
+        <div class="banner-eyebrow" id="cursos-banner-eyebrow">§ II — Programas de Estudio · 2026</div>
+        <h1 class="banner-title" id="cursos-banner-title">Cursos y Talleres</h1>
+        <p class="banner-lead" id="cursos-banner-lead">Clases en vivo y jornadas presenciales en grupos acotados, pensadas para leer con calma, tomar apuntes y conversar sin apuro.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="courses-list">
+      <div class="courses-list" id="courses-list">
         <!-- CURSO 01 -->
         <article class="course-item-card">
           <div>
             <span class="course-badge">Online en Vivo · 6 Semanas</span>
             <h2>El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia</h2>
-            <p>Un recorrido fascinante por la iconografía hermética del Renacimiento, los arcanos mayores y los relatos clásicos de la antigüedad. Aprenderás a descifrar cómo los símbolos comunican las verdades más profundas de la psique humana.</p>
+            <p>Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Revisamos cómo ciertas imágenes antiguas siguen describiendo con nitidez experiencias actuales.</p>
             
             <div class="syllabus-box">
-              <h4>Módulos principales del programa:</h4>
+              <h4>Contenidos principales del programa:</h4>
               <ol>
-                <li>La naturaleza del símbolo: entre la metáfora poética y el arquetipo.</li>
-                <li>El teatro de la memoria hermética y las imágenes de Heinrich Khunrath.</li>
-                <li>Los 22 Arcanos Mayores del Tarot como estaciones de maduración biográfica.</li>
-                <li>La transmutación del plomo en oro: psicología del proceso alquímico.</li>
+                <li>Qué es un símbolo: diferencia entre signo, metáfora y arquetipo.</li>
+                <li>Lectura de relatos clásicos y motivos míticos recurrentes.</li>
+                <li>Los 22 Arcanos Mayores del Tarot como secuencia de aprendizaje vital.</li>
+                <li>Principios básicos del imaginario alquímico aplicados a la lectura biográfica.</li>
               </ol>
             </div>
           </div>
@@ -609,11 +567,11 @@
             <ul class="specs-list">
               <li>— <strong>Inicio:</strong> Martes 14 de Abril, 2026</li>
               <li>— <strong>Horario:</strong> 19:30 a 21:30 hrs (Chile)</li>
-              <li>— <strong>Plataforma:</strong> Zoom en directo HD</li>
+              <li>— <strong>Plataforma:</strong> Zoom en directo</li>
               <li>— <strong>Material:</strong> Grabaciones y lecturas en PDF</li>
               <li>— <strong>Cupos:</strong> 15 vacantes por cohorte</li>
             </ul>
-            <button class="btn-reserve-action" data-course="El Lenguaje de los Símbolos" data-price="$XX.XXX CLP / $XX.XXX USD">Reservar cupo en taller ↗</button>
+            <button type="button" class="btn-reserve-action" data-course="El Lenguaje de los Símbolos" data-price="$XX.XXX CLP / $XX.XXX USD">Reservar cupo en taller ↗</button>
           </aside>
         </article>
 
@@ -621,16 +579,16 @@
         <article class="course-item-card">
           <div>
             <span class="course-badge">Programa Cuatrimestral · 16 Sesiones</span>
-            <h2>Astrología Humanista: La Geometría Sagrada de la Carta Natal</h2>
-            <p>Formación exhaustiva dirigida a quienes buscan aprender astrología no como una técnica de adivinación externa, sino como un lenguaje simbólico de evolución personal. Desde el mandala básico hasta tránsitos y progresiones.</p>
+            <h2>Astrología Humanista: Lectura de la Carta Natal</h2>
+            <p>Formación progresiva para aprender a leer una carta natal desde sus bases. Partimos por signos, planetas y casas, y avanzamos hacia aspectos, tránsitos y conversación con casos reales.</p>
             
             <div class="syllabus-box">
-              <h4>Módulos principales del programa:</h4>
+              <h4>Contenidos principales del programa:</h4>
               <ol>
-                <li>Las 12 matrices energéticas: los signos del zodíaco como estaciones vitales.</li>
-                <li>Los planetas como actores de la psique: del Sol a los transpersonales.</li>
-                <li>Las 12 Casas astrológicas y la geometría sagrada de los aspectos.</li>
-                <li>Laboratorio práctico: lectura e interpretación de cartas natales reales.</li>
+                <li>Los 12 signos del zodíaco: elementos, modalidades y polaridades.</li>
+                <li>Planetas personales, sociales y transpersonales como funciones psíquicas.</li>
+                <li>Las 12 casas astrológicas y la lectura básica de aspectos.</li>
+                <li>Taller práctico: interpretación guiada de cartas natales reales.</li>
               </ol>
             </div>
           </div>
@@ -644,10 +602,10 @@
               <li>— <strong>Inicio:</strong> Jueves 7 de Mayo, 2026</li>
               <li>— <strong>Horario:</strong> 19:00 a 21:30 hrs (Chile)</li>
               <li>— <strong>Duración:</strong> 4 meses completos</li>
-              <li>— <strong>Laboratorios:</strong> Práctica guiada con casos</li>
+              <li>— <strong>Práctica:</strong> Ejercicios guiados con casos</li>
               <li>— <strong>Certificado:</strong> Participación Nueva Alejandría</li>
             </ul>
-            <button class="btn-reserve-action" data-course="Astrología Humanista: Carta Natal" data-price="$XX.XXX CLP / $XX.XXX USD">Reservar cupo en programa ↗</button>
+            <button type="button" class="btn-reserve-action" data-course="Astrología Humanista: Carta Natal" data-price="$XX.XXX CLP / $XX.XXX USD">Reservar cupo en programa ↗</button>
           </aside>
         </article>
 
@@ -655,16 +613,16 @@
         <article class="course-item-card">
           <div>
             <span class="course-badge">Jornada Presencial · Santiago de Chile</span>
-            <h2>El Oratorio y el Laboratorio: Taller de Cartografía Interior</h2>
-            <p>Jornada intensiva de trabajo contemplativo y creativo inspirada en la lámina de Heinrich Khunrath. Un espacio para traducir la reflexión interior en un diario simbólico personalizado, clarificando el momento vital presente.</p>
+            <h2>Escritura y Biografía: Taller presencial de lectura de ciclos</h2>
+            <p>Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Pensado para ordenar un momento de cambio sin depender de pantallas ni respuestas rápidas.</p>
             
             <div class="syllabus-box">
               <h4>Dinámicas de la jornada:</h4>
               <ol>
-                <li>Lectura y análisis vivencial del grabado de Khunrath de 1609.</li>
-                <li>El oratorio: ejercicios guiados de contemplación y silencio.</li>
-                <li>El laboratorio: escritura reflexiva, cartografía y diario simbólico.</li>
-                <li>Conversatorio de cierre y círculo de integración.</li>
+                <li>Introducción breve: cómo mirar una etapa vital como capítulo con contexto.</li>
+                <li>Ejercicios guiados de escritura biográfica en silencio.</li>
+                <li>Mapa de cierres, permanencias y decisiones en curso.</li>
+                <li>Conversación grupal de cierre en círculo reducido.</li>
               </ol>
             </div>
           </div>
@@ -672,16 +630,16 @@
           <aside class="course-sidebar-card">
             <div class="course-price-box">
               <div class="price-num">$XX.XXX CLP</div>
-              <div class="price-sub">Incluye cuaderno artesanal y materiales</div>
+              <div class="price-sub">Incluye cuaderno de trabajo y materiales</div>
             </div>
             <ul class="specs-list">
               <li>— <strong>Fecha:</strong> Sábado 23 de Mayo, 2026</li>
               <li>— <strong>Horario:</strong> 10:00 a 14:00 hrs</li>
               <li>— <strong>Lugar:</strong> Espacio Providencia, Santiago</li>
-              <li>— <strong>Coffee break:</strong> Pausa de conversación</li>
+              <li>— <strong>Pausa:</strong> Café y conversación</li>
               <li>— <strong>Cupos:</strong> 12 participantes presenciales</li>
             </ul>
-            <button class="btn-reserve-action" data-course="Taller: El Oratorio y el Laboratorio" data-price="$XX.XXX CLP">Reservar cupo presencial ↗</button>
+            <button type="button" class="btn-reserve-action" data-course="Taller: Escritura y Biografía" data-price="$XX.XXX CLP">Reservar cupo presencial ↗</button>
           </aside>
         </article>
       </div>
@@ -756,7 +714,7 @@
       <div class="footer-brand">
         <div class="brand-title">Nueva Alejandría</div>
         <div class="brand-subtitle">Escuela para lo humano</div>
-        <p>Un espacio dedicado al estudio del alma, los lenguajes simbólicos y la reconciliación entre el intelecto y la vida interior.</p>
+        <p id="footer-tagline">Escuela de estudio y conversación sobre mitología, símbolos, astrología humanista y biografía. Clases en grupos reducidos y atención individual, online y presencial en Santiago.</p>
       </div>
       <div class="footer-col">
         <h5>Páginas</h5>
@@ -769,16 +727,9 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Formatos</h5>
+        <h5>Contacto y Redes</h5>
         <ul>
-          <li><a href="./index.html">Versión Multi-Página</a></li>
-          <li><a href="./nueva_alejandría.html">Versión One-Pager</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Contacto & Redes</h5>
-        <ul>
-          <li><a href="mailto:contacto@nuevaalejandria.cl">contacto@nuevaalejandria.cl</a></li>
+          <li><a href="mailto:contacto@lanuevaalejandria.com">contacto@lanuevaalejandria.com</a></li>
           <li><a href="https://www.instagram.com/aledealejandria/" target="_blank" rel="noopener noreferrer">@aledealejandria (Instagram)</a></li>
           <li><a href="https://open.spotify.com/episode/7EirnCvvLCarYNSZN8FS6R" target="_blank" rel="noopener noreferrer">Podcast en Spotify</a></li>
           <li><a href="https://www.youtube.com/watch?v=FjXZBH9Mf_I" target="_blank" rel="noopener noreferrer">Diálogos en YouTube</a></li>
@@ -788,11 +739,50 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Nueva Alejandría · Escuela para lo humano · Todos los derechos reservados.</span>
-      <span>Grabado: H. Khunrath (1609) · Dominio Público</span>
+      <span>Santiago de Chile · Online y presencial</span>
     </div>
   </footer>
 
+  <script src="./data/content.js"></script>
   <script>
+    const c = window.NA_CONTENT;
+    if (c && c.cursos) {
+      const setText = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+      setText('#cursos-banner-eyebrow', c.cursos.banner.eyebrow);
+      setText('#cursos-banner-title', c.cursos.banner.title);
+      setText('#cursos-banner-lead', c.cursos.banner.lead);
+      setText('#footer-tagline', c.site.footerTagline);
+
+      const listEl = document.querySelector('#courses-list');
+      if (listEl && Array.isArray(c.cursos.items)) {
+        listEl.innerHTML = c.cursos.items.map(item => `
+          <article class="course-item-card">
+            <div>
+              <span class="course-badge">${item.badge}</span>
+              <h2>${item.title}</h2>
+              <p>${item.description}</p>
+              <div class="syllabus-box">
+                <h4>${item.syllabusTitle}</h4>
+                <ol>
+                  ${item.syllabus.map(line => `<li>${line}</li>`).join('')}
+                </ol>
+              </div>
+            </div>
+            <aside class="course-sidebar-card">
+              <div class="course-price-box">
+                <div class="price-num">${item.priceClp}</div>
+                <div class="price-sub">${item.priceSub}</div>
+              </div>
+              <ul class="specs-list">
+                ${item.specs.map(s => `<li>— <strong>${s.label}:</strong> ${s.value}</li>`).join('')}
+              </ul>
+              <button type="button" class="btn-reserve-action" data-course="${item.modalCourseName}" data-price="${item.priceModal}">${item.ctaLabel}</button>
+            </aside>
+          </article>
+        `).join('');
+      }
+    }
+
     const menuToggle = document.querySelector('#menu-toggle');
     const mainNav = document.querySelector('#main-nav');
     if (menuToggle && mainNav) {
@@ -812,8 +802,11 @@
     const summaryCoursePrice = document.querySelector('#summary-course-price');
     const confirmedCourseName = document.querySelector('#confirmed-course-name');
 
-    document.querySelectorAll('.btn-reserve-action').forEach(btn => {
-      btn.onclick = () => {
+    const coursesList = document.querySelector('#courses-list');
+    if (coursesList && modalReserve) {
+      coursesList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-reserve-action');
+        if (!btn) return;
         const courseName = btn.getAttribute('data-course');
         const coursePrice = btn.getAttribute('data-price');
         if (courseName) {
@@ -824,8 +817,8 @@
           reserveConfirmation.style.display = 'none';
           modalReserve.showModal();
         }
-      };
-    });
+      });
+    }
 
     if (closeReserveBtn) closeReserveBtn.onclick = () => modalReserve.close();
     if (btnFinishReserve) btnFinishReserve.onclick = () => modalReserve.close();

@@ -24,7 +24,7 @@
       --line: rgba(27, 24, 81, 0.15);
       --line-subtle: rgba(27, 24, 81, 0.08);
       --text-muted: #51566c;
-      --text-light: #737890;
+      --text-light: #5b6078;
       --card-bg: transparent;
       --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
       --font-sans: "Plus Jakarta Sans", "Acumin Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -44,38 +44,6 @@
 
     a { color: inherit; text-decoration: none; }
     button { font: inherit; cursor: pointer; border: none; background: none; }
-
-    .prototype-bar {
-      background: var(--ink);
-      color: #e4f5f4;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: .08em;
-      padding: 9px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      z-index: 40;
-    }
-    .prototype-bar .badge {
-      background: transparent;
-      color: var(--teal);
-      padding: 0;
-      border-radius: 0;
-      font-weight: 700;
-      margin-right: 10px;
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: .18em;
-      border-bottom: 1px solid var(--teal);
-    }
-    .prototype-bar a { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; transition: color 160ms var(--ease-out); }
-    @media (hover: hover) and (pointer: fine) {
-      .prototype-bar a:hover { color: var(--teal); }
-    }
 
     header {
       height: 105px;
@@ -439,27 +407,28 @@
       justify-content: center;
       gap: 8px;
     }
-    .btn-primary:hover,
     @media (hover: hover) and (pointer: fine) {
+      .btn-primary:hover,
       .btn-close-folio:hover {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
     }
 
     /* Footer */
     footer { background: var(--ink); color: #bcc3d4; padding: 60px 5% 40px; font-size: 13px; }
-    .footer-inner { max-width: 1300px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 40px; margin-bottom: 30px; }
+    .footer-inner { max-width: 1300px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 40px; margin-bottom: 30px; }
     .footer-brand .brand-title { color: #ffffff; font-size: 24px; }
     .footer-brand .brand-subtitle { color: var(--teal); margin-top: 4px; }
+    .footer-brand p { margin-top: 15px; font-size: 13px; line-height: 1.6; color: #9299b0; max-width: 320px; }
     .footer-col h5 { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffffff; margin-bottom: 18px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-col a { color: #a4adc2; }
     @media (hover: hover) and (pointer: fine) {
       .footer-col a:hover { color: var(--teal); }
     }
-    .footer-bottom { max-width: 1300px; margin: auto; display: flex; justify-content: space-between; font-size: 12px; color: #727a94; }
+    .footer-bottom { max-width: 1300px; margin: auto; display: flex; justify-content: space-between; font-size: 12px; color: #9aa3bd; }
 
     @media (max-width: 900px) {
       header { height: 80px; }
@@ -486,7 +455,6 @@
       .essay-card { grid-template-columns: 1fr; gap: 12px; padding: 26px 0; }
       .footer-inner { grid-template-columns: 1fr; gap: 30px; }
       .footer-bottom { flex-direction: column; gap: 10px; }
-      .prototype-bar { flex-direction: column; align-items: flex-start; font-size: 12px; }
     }
   
     /* ===== Pulido de movimiento y accesibilidad ===== */
@@ -497,11 +465,11 @@
 
     /* Foco de teclado visible en todas las páginas */
     :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    footer :focus-visible, .prototype-bar :focus-visible { outline-color: #ffffff; }
+    footer :focus-visible { outline-color: #ffffff; }
     button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
       outline: 2px solid var(--ink); outline-offset: 3px;
     }
-    footer a:focus-visible, .prototype-bar a:focus-visible { outline-color: #ffffff; }
+    footer a:focus-visible { outline-color: #ffffff; }
 
     /* Respuesta al presionar */
     .btn-primary, .nav-cta, .btn-reserve, .btn-reserve-action, .btn-book-action, .btn-book-now,
@@ -549,16 +517,6 @@
 </head>
 <body>
 
-  <aside class="prototype-bar" aria-label="Selector de versión">
-    <div>
-      <span class="badge">Prototipo B</span>
-      <span>Versión Multi-Página Tradicional · Escritos & Bitácora</span>
-    </div>
-    <div>
-      <a href="./nueva_alejandría.html#escritos">Ver en Prototipo A (One-Pager continuo) →</a>
-    </div>
-  </aside>
-
   <header>
     <a class="brand" href="./index.html">
       <img src="./assets/logo.png" alt="Logo de Nueva Alejandría" class="brand-logo">
@@ -585,24 +543,24 @@
   <main>
     <section class="page-banner">
       <div class="banner-inner">
-        <div class="banner-eyebrow">§ IV — Bitácora del Saber</div>
-        <h1 class="banner-title">Escritos y Reflexiones</h1>
-        <p class="banner-lead">El Cuaderno de Alejandría: ensayos pausados, notas al margen e indagaciones sobre el arte, los mitos clásicos y los ritmos de la vida interior.</p>
+        <div class="banner-eyebrow" id="escritos-banner-eyebrow">§ IV — Bitácora</div>
+        <h1 class="banner-title" id="escritos-banner-title">Escritos y Reflexiones</h1>
+        <p class="banner-lead" id="escritos-banner-lead">El Cuaderno de Alejandría: ensayos breves, apuntes de clase y lecturas sobre mitología, astrología biográfica y el oficio de leer despacio.</p>
       </div>
     </section>
 
     <section class="section">
-      <div class="essays-index">
-        <article class="essay-card" data-essay="khunrath">
+      <div class="essays-index" id="essays-index">
+        <article class="essay-card" data-essay="biblioteca">
           <div class="essay-col-meta">
-            <span class="essay-cat">Filosofía Hermética</span>
+            <span class="essay-cat">Lectura y Tradición</span>
             <time class="essay-date">18 Mar 2026</time>
           </div>
           <div class="essay-col-title">
-            <h3 class="essay-title">El Oratorio y el Laboratorio: La reconciliación entre la plegaria y el experimento</h3>
+            <h3 class="essay-title">La biblioteca como casa: leer despacio en tiempos de ruido</h3>
           </div>
           <div class="essay-col-desc">
-            <p class="essay-snippet">En 1609, Heinrich Khunrath publicó un grabado que resume el drama de la condición humana: a la izquierda, el rezo silencioso ante la luz divina; a la derecha, los alambiques y fuegos de la transformación material...</p>
+            <p class="essay-snippet">Antes de ser un archivo de títulos, Alejandría fue una apuesta por reunir voces distintas bajo un mismo techo. ¿Qué queda hoy de ese gesto cuando leemos casi siempre de paso?</p>
             <span class="essay-readmore">Leer ensayo →</span>
           </div>
         </article>
@@ -613,24 +571,24 @@
             <time class="essay-date">02 Feb 2026</time>
           </div>
           <div class="essay-col-title">
-            <h3 class="essay-title">Saturno y el Retorno de los 29 Años: El peso del tiempo como forja</h3>
+            <h3 class="essay-title">Saturno y el retorno de los 29 años: el peso del tiempo como oficio</h3>
           </div>
           <div class="essay-col-desc">
-            <p class="essay-snippet">La tradición astrológica temió a Saturno como el gran maléfico, pero la mirada humanista revela su verdadera naturaleza: es el arquitecto interior que nos arranca de las fantasías juveniles para exigirnos realidad...</p>
+            <p class="essay-snippet">La tradición antigua describió a Saturno con dureza. Mirado desde la biografía, su primer retorno marca el paso de las expectativas heredadas a las decisiones propias.</p>
             <span class="essay-readmore">Leer ensayo →</span>
           </div>
         </article>
 
         <article class="essay-card" data-essay="mitos">
           <div class="essay-col-meta">
-            <span class="essay-cat">Mitología & Alma</span>
+            <span class="essay-cat">Mitología</span>
             <time class="essay-date">14 Ene 2026</time>
           </div>
           <div class="essay-col-title">
-            <h3 class="essay-title">El Laberinto de Creta: Por qué el mito de Ariadna sigue curando hoy</h3>
+            <h3 class="essay-title">El laberinto de Creta: por qué el hilo de Ariadna sigue siendo actual</h3>
           </div>
           <div class="essay-col-desc">
-            <p class="essay-snippet">Todos entramos alguna vez al laberinto de una crisis personal. La lucidez de los antiguos griegos consistió en recordarnos que la espada de Teseo no sirve de nada sin el hilo sutil de la paciencia y el amor de Ariadna...</p>
+            <p class="essay-snippet">En el relato griego, la fuerza de Teseo no basta para salir del laberinto. Sin una referencia externa y la paciencia del hilo, cualquier victoria se vuelve encierro.</p>
             <span class="essay-readmore">Leer ensayo →</span>
           </div>
         </article>
@@ -667,7 +625,7 @@
       <div class="footer-brand">
         <div class="brand-title">Nueva Alejandría</div>
         <div class="brand-subtitle">Escuela para lo humano</div>
-        <p>Un espacio dedicado al estudio del alma, los lenguajes simbólicos y la reconciliación entre el intelecto y la vida interior.</p>
+        <p id="footer-tagline">Escuela de estudio y conversación sobre mitología, símbolos, astrología humanista y biografía. Clases en grupos reducidos y atención individual, online y presencial en Santiago.</p>
       </div>
       <div class="footer-col">
         <h5>Páginas</h5>
@@ -680,16 +638,9 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Formatos</h5>
+        <h5>Contacto y Redes</h5>
         <ul>
-          <li><a href="./index.html">Versión Multi-Página</a></li>
-          <li><a href="./nueva_alejandría.html">Versión One-Pager</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Contacto & Redes</h5>
-        <ul>
-          <li><a href="mailto:contacto@nuevaalejandria.cl">contacto@nuevaalejandria.cl</a></li>
+          <li><a href="mailto:contacto@lanuevaalejandria.com">contacto@lanuevaalejandria.com</a></li>
           <li><a href="https://www.instagram.com/aledealejandria/" target="_blank" rel="noopener noreferrer">@aledealejandria (Instagram)</a></li>
           <li><a href="https://open.spotify.com/episode/7EirnCvvLCarYNSZN8FS6R" target="_blank" rel="noopener noreferrer">Podcast en Spotify</a></li>
           <li><a href="https://www.youtube.com/watch?v=FjXZBH9Mf_I" target="_blank" rel="noopener noreferrer">Diálogos en YouTube</a></li>
@@ -699,10 +650,11 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Nueva Alejandría · Escuela para lo humano · Todos los derechos reservados.</span>
-      <span>Grabado: H. Khunrath (1609) · Dominio Público</span>
+      <span>Santiago de Chile · Online y presencial</span>
     </div>
   </footer>
 
+  <script src="./data/content.js"></script>
   <script>
     const menuToggle = document.querySelector('#menu-toggle');
     const mainNav = document.querySelector('#main-nav');
@@ -713,38 +665,37 @@
       };
     }
 
-    const essaysData = {
-      khunrath: {
-        title: "El Oratorio y el Laboratorio: La reconciliación entre la plegaria y el experimento",
-        meta: "Filosofía Hermética · Heinrich Khunrath y el Renacimiento",
-        body: `
-          <p>Cuando Heinrich Khunrath publicó en 1609 su <em>Amphitheatrum sapientiae aeternae</em>, incluyó una lámina circular que sintetiza como pocas la encrucijada del pensamiento europeo antes de la fractura cartesiana. En esa amplia sala abovedada conviven dos estancias que hoy juzgamos incompatibles: el <strong>oratorium</strong>, donde el filósofo reza arrodillado frente al tabernáculo y la luz divina, y el <strong>laboratorium</strong>, donde hierven retortas, se apilan hornos y reposan frascos de sustancias alquímicas.</p>
-          <blockquote>«Non omnibus datum est adire Corinthum: no a todos les es dado llegar a Corinto sin haber purificado antes su propia mirada interior.»</blockquote>
-          <p>Para la mentalidad renacentista, la transformación de la materia en el laboratorio era estéril sin la correspondiente transmutación del corazón en el oratorio. La ciencia sin mística conduce a la depredación técnica; la mística sin trabajo paciente degenera en delirio ilusorio. Khunrath nos recuerda que la verdadera sabiduría nace en el punto exacto donde la contemplación silenciosa fecunda el compromiso activo con el mundo.</p>
-          <p>En Nueva Alejandría hemos querido que este grabado presida nuestra casa porque encarna nuestra pedagogía: estudiar la astrología, la mitología y las humanidades no como un pasatiempo abstracto, sino como un laboratorio íntimo donde cada individuo templa su propia verdad.</p>
-        `
-      },
-      saturno: {
-        title: "Saturno y el Retorno de los 29 Años: El peso del tiempo como forja",
-        meta: "Astrología Biográfica & Psicología Arquetípica",
-        body: `
-          <p>Entre los veintiocho y los treinta años de vida, el planeta Saturno completa su primera órbita completa en torno al Sol y regresa exactamente al grado zodiacal que ocupaba en el instante de nuestro nacimiento. Para la astrología tradicional, Saturno era el <em>gran maléfico</em>: el anciano con la hoz, el invierno estéril, el verdugo de las esperanzas.</p>
-          <p>Sin embargo, vista desde la psicología profunda, la crisis del retorno saturnino no es un castigo, sino una bendición austera. Saturno llega para poner término a la adolescencia prolongada. Destruye con precisión implacable aquellas estructuras de vida que fueron edificadas sobre el mandato familiar, la complacencia ajena o las fantasías infantiles de omnipotencia.</p>
-          <blockquote>«El peso no busca hundirte; busca comprobar si los cimientos de tu casa son de piedra o de arena.»</blockquote>
-          <p>Aprender a recibir a Saturno es el inicio de la auténtica adultez. Quien atraviesa con lucidez este umbral descubre que los límites, las renuncias deliberadas y la paciencia no son cadenas que nos encarcelan, sino las murallas protectoras dentro de las cuales el alma por fin puede consolidar su obra propia.</p>
-        `
-      },
-      mitos: {
-        title: "El Laberinto de Creta: Por qué el mito de Ariadna sigue curando hoy",
-        meta: "Mitología Clásica & Arquetipos",
-        body: `
-          <p>La mitología no es un conjunto de fábulas ingenuas inventadas por pueblos primitivos; es la psicología más depurada de la civilización humana. El laberinto de Minos en Creta, con su monstruo mitad hombre y mitad toro devorando a los jóvenes atenienses, no es otra cosa que el relato arquetípico de una sociedad atrapada en su propia crueldad instintiva y su codicia.</p>
-          <p>Cuando Teseo desciende a las entrañas de la oscuridad, lleva consigo una espada afilada, el símbolo de la razón y la fuerza de voluntad. Pero la fuerza y la razón son ciegas en la tiniebla si no cuentan con una aliada fundamental: el ovillo de hilo dorado que le entrega Ariadna.</p>
-          <blockquote>«La espada puede vencer a la bestia, pero solo el hilo del amor consciente sabe cómo desandar el camino de regreso hacia la luz del día.»</blockquote>
-          <p>En nuestras consultas y talleres insistimos constantemente en este pasaje: en las crisis biográficas contemporáneas abundan las recetas enérgicas de superación, pero casi nadie enseña a tejer el hilo que nos permite mantenernos vinculados a nuestro centro vital. Recuperar a Ariadna es recuperar la ternura y la paciencia necesarias para no perdernos en la propia sombra.</p>
-        `
+    const c = window.NA_CONTENT;
+    const essaysList = (c && c.escritos && Array.isArray(c.escritos.essays)) ? c.escritos.essays : [];
+    const essaysById = {};
+    essaysList.forEach(item => { essaysById[item.id] = item; });
+
+    if (c && c.escritos) {
+      const setText = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+      setText('#escritos-banner-eyebrow', c.escritos.banner.eyebrow);
+      setText('#escritos-banner-title', c.escritos.banner.title);
+      setText('#escritos-banner-lead', c.escritos.banner.lead);
+      setText('#footer-tagline', c.site.footerTagline);
+
+      const indexEl = document.querySelector('#essays-index');
+      if (indexEl && essaysList.length) {
+        indexEl.innerHTML = essaysList.map(essay => `
+          <article class="essay-card" data-essay="${essay.id}" tabindex="0" role="button">
+            <div class="essay-col-meta">
+              <span class="essay-cat">${essay.category}</span>
+              <time class="essay-date">${essay.date}</time>
+            </div>
+            <div class="essay-col-title">
+              <h3 class="essay-title">${essay.title}</h3>
+            </div>
+            <div class="essay-col-desc">
+              <p class="essay-snippet">${essay.snippet}</p>
+              <span class="essay-readmore">Leer ensayo →</span>
+            </div>
+          </article>
+        `).join('');
       }
-    };
+    }
 
     const modalEssay = document.querySelector('#modal-essay-reader');
     const closeEssayBtn = document.querySelector('#close-essay-reader');
@@ -752,19 +703,36 @@
     const essayTitle = document.querySelector('#essay-full-title');
     const essayMeta = document.querySelector('#essay-full-meta');
     const essayBody = document.querySelector('#essay-full-body');
+    const readingTimeEl = document.querySelector('.reading-time-indicator');
+    const indexContainer = document.querySelector('#essays-index');
 
-    document.querySelectorAll('.essay-card').forEach(card => {
-      card.onclick = () => {
-        const key = card.getAttribute('data-essay');
-        const data = essaysData[key];
-        if (data) {
-          essayTitle.textContent = data.title;
-          essayMeta.textContent = data.meta;
-          essayBody.innerHTML = data.body;
-          modalEssay.showModal();
+    const openEssayByCard = (card) => {
+      if (!card || !modalEssay) return;
+      const key = card.getAttribute('data-essay');
+      const data = essaysById[key];
+      if (data) {
+        essayTitle.textContent = data.title;
+        essayMeta.textContent = data.meta;
+        if (readingTimeEl && data.readingTime) readingTimeEl.textContent = data.readingTime;
+        essayBody.innerHTML = data.bodyHtml;
+        modalEssay.showModal();
+      }
+    };
+
+    if (indexContainer) {
+      indexContainer.addEventListener('click', (e) => {
+        openEssayByCard(e.target.closest('.essay-card'));
+      });
+      indexContainer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('.essay-card');
+          if (card) {
+            e.preventDefault();
+            openEssayByCard(card);
+          }
         }
-      };
-    });
+      });
+    }
 
     if (closeEssayBtn) closeEssayBtn.onclick = () => modalEssay.close();
     if (btnCloseReaderBottom) btnCloseReaderBottom.onclick = () => modalEssay.close();

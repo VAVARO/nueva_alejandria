@@ -92,7 +92,6 @@ function generatePostCardHtml(post) {
 
 function updateHtmlFiles(posts) {
   const targetFiles = [
-    path.join(ROOT, 'nueva_alejandría.html'),
     path.join(ROOT, 'conversaciones.html')
   ];
 
