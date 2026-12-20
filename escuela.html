@@ -7,195 +7,10 @@
   <meta name="description" content="Manifiesto, misión y fundadora de Nueva Alejandría. Escuela para lo humano, dirigida por Alejandra Silva Pérez.">
   
   <link rel="stylesheet" href="./assets/fonts.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
 
   <style>
-    :root {
-      --paper: #fcfdfa;
-      --paper-alt: #f5faf7;
-      --paper-warm: #f6f3ec;
-      --ink: #1B1851;
-      --ink-soft: #2a2569;
-      --teal: #30B1AC;
-      --teal-hover: #26928e;
-      --teal-soft: rgba(48, 177, 172, 0.12);
-      --line: rgba(27, 24, 81, 0.15);
-      --line-subtle: rgba(27, 24, 81, 0.08);
-      --text-muted: #51566c;
-      --text-light: #5b6078;
-      --card-bg: transparent;
-      --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", "Acumin Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--paper-warm);
-      color: var(--ink);
-      font: 16px/1.65 var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; border: none; background: none; }
-
-    header {
-      height: 105px;
-      padding: 0 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(246, 243, 236, 0.95);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      color: var(--ink);
-    }
-    .brand-logo {
-      height: 54px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-    }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .brand-title {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1.1;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-    .brand-subtitle {
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-top: 3px;
-    }
-
-    nav {
-      display: flex;
-      gap: 26px;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: .04em;
-      white-space: nowrap;
-    }
-    nav a {
-      transition: color 160ms var(--ease-out);
-      position: relative;
-    }
-    nav a.active { color: var(--teal); }
-    @media (hover: hover) and (pointer: fine) {
-      nav a:hover { color: var(--teal); }
-    }
-    nav a.active::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      right: 0;
-      height: 1.5px;
-      background: var(--teal);
-    }
-    .nav-cta {
-      background: var(--ink);
-      color: #fff !important;
-      padding: 10px 20px;
-      border: 1px solid var(--ink);
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: .05em;
-      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out) !important;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .nav-cta:hover {
-      background: var(--teal) !important;
-      border-color: var(--teal) !important;
-      color: #fff !important;
-    }
-    }
-
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 40px;
-      height: 40px;
-      padding: 6px;
-      cursor: pointer;
-      z-index: 35;
-    }
-    .menu-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--ink);
-      border-radius: 1px;
-      transition: transform 200ms var(--ease-out), opacity .25s ease;
-    }
-    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* Page Banner */
-    .page-banner {
-      background: var(--paper-warm);
-      border-bottom: 1px solid var(--line);
-      padding: 75px 5% 60px;
-    }
-    .banner-inner { max-width: 1300px; margin: auto; }
-    .banner-eyebrow {
-      font: 600 11px var(--font-sans);
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: block;
-      margin-bottom: 16px;
-    }
-    .banner-title {
-      font-family: var(--font-serif);
-      font-size: clamp(40px, 5.5vw, 68px);
-      line-height: 1.1;
-      font-weight: 600;
-      color: var(--ink);
-      max-width: 860px;
-    }
-    .banner-lead {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      max-width: 720px;
-      margin-top: 20px;
-    }
-
     /* Contenido Escuela */
-    .section { max-width: 1300px; margin: auto; padding: 85px 5%; }
     .manifesto-layout {
       display: grid;
       grid-template-columns: 1.35fr 1fr;
@@ -204,7 +19,7 @@
     }
     .manifesto-text p {
       font-family: var(--font-serif);
-      font-size: 21px;
+      font-size: 1.3125rem;
       line-height: 1.8;
       color: var(--text-muted);
       margin-bottom: 25px;
@@ -219,14 +34,13 @@
       font-weight: 600;
     }
     .manifesto-text blockquote {
-      border-left: none;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       padding: 34px 40px;
       margin: 40px 0;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 24px;
+      font-size: 1.5rem;
       line-height: 1.6;
       text-align: center;
       color: var(--ink);
@@ -248,7 +62,7 @@
     .pillar-row .p-num {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 24px;
+      font-size: 1.5rem;
       line-height: 1;
       color: var(--teal);
       padding-top: 3px;
@@ -256,13 +70,13 @@
     }
     .pillar-row h4 {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: 1.5rem;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 6px;
     }
     .pillar-row p {
-      font-size: 15px;
+      font-size: 0.9375rem;
       line-height: 1.65;
       color: var(--text-muted);
       margin-bottom: 0 !important;
@@ -297,7 +111,7 @@
     }
     .founder-monogram-letters {
       font-family: var(--font-serif);
-      font-size: clamp(38px, 4vw, 52px);
+      font-size: clamp(2.375rem, 4vw, 3.25rem);
       font-weight: 500;
       letter-spacing: .18em;
       color: var(--ink);
@@ -310,7 +124,7 @@
     }
     .founder-monogram-sub {
       font-family: var(--font-sans);
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: .2em;
       text-transform: uppercase;
@@ -319,24 +133,22 @@
     .founder-caption {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 13px;
+      font-size: 0.8125rem;
       line-height: 1.4;
       color: var(--text-muted);
       text-align: center;
       padding: 8px 4px 2px;
     }
-    .founder-heading {
-      margin-bottom: 16px;
-    }
+    .founder-heading { margin-bottom: 16px; }
     .founder-heading h3 {
       font-family: var(--font-serif);
-      font-size: 26px;
+      font-size: 1.625rem;
       font-weight: 600;
       color: var(--ink);
       line-height: 1.15;
     }
     .founder-role {
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: .18em;
       text-transform: uppercase;
@@ -346,7 +158,7 @@
     }
     .founder-bio p {
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 1.0625rem;
       line-height: 1.7;
       color: var(--text-muted);
       margin-bottom: 14px;
@@ -355,7 +167,7 @@
       margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--line);
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--text-light);
       display: flex;
       flex-direction: column;
@@ -371,14 +183,14 @@
     }
     .cta-banner h3 {
       font-family: var(--font-serif);
-      font-size: 36px;
+      font-size: 2.25rem;
       font-weight: 600;
       color: var(--ink);
       margin-bottom: 14px;
     }
     .cta-banner p {
       font-family: var(--font-serif);
-      font-size: 20px;
+      font-size: 1.25rem;
       color: var(--text-muted);
       max-width: 600px;
       margin: 0 auto 30px;
@@ -390,150 +202,32 @@
       background: var(--ink);
       color: #fff;
       padding: 14px 28px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: .04em;
       border: 1px solid var(--ink);
       border-radius: 0;
-      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
     @media (hover: hover) and (pointer: fine) {
       .btn-primary:hover {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
     }
 
     /* Dialog Arte */
     dialog {
-      padding: 0;
-      border: 1px solid var(--line);
       width: min(860px, 94vw);
       max-height: 90vh;
       background: var(--paper);
-      margin: auto;
-      box-shadow: none;
-      border-radius: 0;
     }
-    dialog::backdrop { background: rgba(27, 24, 81, 0.7); backdrop-filter: blur(5px); }
-    .modal-head {
-      background: var(--paper-alt);
-      padding: 20px 28px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-head h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 600; color: var(--ink); }
-    .modal-close-btn { font-size: 20px; line-height: 1; color: var(--text-muted); cursor: pointer; padding: 4px 8px; }
-
-    /* Footer */
-    footer { background: var(--ink); color: #bcc3d4; padding: 60px 5% 40px; font-size: 13px; }
-    .footer-inner {
-      max-width: 1300px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 50px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      padding-bottom: 40px;
-      margin-bottom: 30px;
-    }
-    .footer-brand .brand-title { color: #ffffff; font-size: 24px; }
-    .footer-brand .brand-subtitle { color: var(--teal); margin-top: 4px; }
-    .footer-brand p { margin-top: 15px; font-size: 13px; line-height: 1.6; color: #9299b0; max-width: 320px; }
-    .footer-col h5 { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ffffff; margin-bottom: 18px; }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col a { color: #a4adc2; }
-    @media (hover: hover) and (pointer: fine) {
-      .footer-col a:hover { color: var(--teal); }
-    }
-    .footer-bottom { max-width: 1300px; margin: auto; display: flex; justify-content: space-between; font-size: 12px; color: #9aa3bd; }
+    .modal-head { background: var(--paper-alt); }
+    .modal-head h3 { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; color: var(--ink); }
 
     @media (max-width: 900px) {
-      header { height: 80px; }
-      .menu-toggle { display: flex; flex-shrink: 0; }
-      nav {
-        display: none;
-        position: absolute;
-        top: 80px;
-        left: 0;
-        right: 0;
-        background: rgba(252, 253, 250, 0.98);
-        backdrop-filter: blur(12px);
-        flex-direction: column;
-        padding: 24px 8%;
-        gap: 18px;
-        border-bottom: 1px solid var(--line);
-      }
-      nav.nav-open { display: flex; }
-      nav a { font-size: 15px; padding: 4px 0; }
-      .brand-logo { height: 44px; }
-      .brand-title { font-size: 20px; }
-      .brand-subtitle { font-size: 8.5px; }
-
       .manifesto-layout { grid-template-columns: 1fr; gap: 40px; }
       .founder-panel { position: static; }
-      .footer-inner { grid-template-columns: 1fr; gap: 30px; }
-      .footer-bottom { flex-direction: column; gap: 10px; }
-    }
-  
-    /* ===== Pulido de movimiento y accesibilidad ===== */
-    :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
-    h1, h2, h3 { text-wrap: balance; }
-    p, blockquote, .essay-excerpt { text-wrap: pretty; }
-    h1, h2, h3, .brand-title { font-optical-sizing: auto; }
-
-    /* Foco de teclado visible en todas las páginas */
-    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    footer :focus-visible { outline-color: #ffffff; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--ink); outline-offset: 3px;
-    }
-    footer a:focus-visible { outline-color: #ffffff; }
-
-    /* Respuesta al presionar */
-    .btn-primary, .nav-cta, .btn-reserve, .btn-reserve-action, .btn-book-action, .btn-book-now,
-    .btn-submit-form, .btn-close-folio, .btn-secondary, .media-btn {
-      transition-property: background-color, border-color, color, transform;
-      transition-duration: 160ms;
-      transition-timing-function: var(--ease-out);
-    }
-    .btn-primary:active, .nav-cta:active, .btn-reserve:active, .btn-reserve-action:active,
-    .btn-book-action:active, .btn-book-now:active, .btn-submit-form:active,
-    .btn-close-folio:active, .btn-secondary:active, .media-btn:active {
-      transform: scale(0.97);
-      transition-duration: 100ms;
-    }
-
-    /* Entrada y salida de modales (entra 220ms, sale 160ms) */
-    dialog {
-      opacity: 0;
-      transform: scale(0.97);
-      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out),
-                  overlay 160ms allow-discrete, display 160ms allow-discrete;
-    }
-    dialog[open] {
-      opacity: 1;
-      transform: none;
-      transition-duration: 220ms;
-    }
-    @starting-style { dialog[open] { opacity: 0; transform: scale(0.97); } }
-    dialog::backdrop {
-      opacity: 0;
-      transition: opacity 160ms var(--ease-out), overlay 160ms allow-discrete, display 160ms allow-discrete;
-    }
-    dialog[open]::backdrop { opacity: 1; transition-duration: 220ms; }
-    @starting-style { dialog[open]::backdrop { opacity: 0; } }
-
-    /* Movimiento reducido: sin desplazamiento ni escala, se conservan opacidad y color */
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      dialog, dialog[open] { transform: none; }
-      .btn-primary:active, .nav-cta:active, .btn-reserve:active, .btn-reserve-action:active,
-      .btn-book-action:active, .btn-book-now:active, .btn-submit-form:active,
-      .btn-close-folio:active, .btn-secondary:active, .media-btn:active { transform: none; }
     }
   </style>
 </head>
