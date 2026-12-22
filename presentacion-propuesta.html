@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta inicial · Nueva Alejandría</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Documento de trabajo para conversar la propuesta inicial de agendamiento y escuela en línea de Nueva Alejandría.">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/presentacion.css">
+</head>
+<body>
+
+  <main class="deck" id="deck" aria-live="polite">
+
+    <!-- Lámina 01 — Portada -->
+    <section class="slide slide--warm is-active" data-slide="1" aria-label="Lámina 1 de 10: Portada">
+      <div class="slide-inner cover-layout">
+        <div class="slide-meta">
+          <span class="eyebrow">Nueva Alejandría · Documento de trabajo</span>
+          <span class="slide-index-inline">01 / 10</span>
+        </div>
+
+        <div class="cover-main">
+          <h1 class="cover-title">Propuesta inicial de agendamiento y escuela en línea</h1>
+          <p class="cover-lead">Un borrador navegable para conversar con calma qué resulta útil, qué convendría simplificar y qué se preferiría dejar afuera. Nada de lo que sigue es definitivo.</p>
+        </div>
+
+        <div class="cover-foot">
+          <span class="cover-brand">
+            <img src="./assets/logo.png" alt="" class="cover-logo">
+            <span>Nueva Alejandría</span>
+          </span>
+          <span>Revisión interna · Alejandra Silva Pérez · Simulador local</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 02 — Qué es este prototipo -->
+    <section class="slide" data-slide="2" aria-label="Lámina 2 de 10: Qué es este prototipo">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Alcance del borrador</span>
+          <span class="slide-index-inline">02 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Qué es este prototipo (y dos aclaraciones clave)</h2>
+        </div>
+
+        <div class="split-asymmetric">
+          <div>
+            <p class="main-statement">Hoy funciona como un simulador local en el navegador. Permitiría recorrer cada pantalla y probar los flujos sin comprometer datos reales ni conectar todavía calendarios externos, pagos o boletas.</p>
+          </div>
+
+          <div class="note-stack">
+            <div class="editorial-note">
+              <h3>Sobre los nombres de servicios</h3>
+              <p>Nombres como <em>Acompañamiento Biográfico</em> o <em>Lectura de Carta Natal</em> son solo nombres de fantasía para ilustrar que el sitio podría distinguir más de un tipo de atención. No definen la oferta real.</p>
+            </div>
+            <div class="editorial-note">
+              <h3>Sobre los datos de nacimiento</h3>
+              <p>Su inclusión en el prototipo es estrictamente expositiva; solo muestra que algún servicio podría pedir antecedentes previos si lo necesitara, y que otros podrían omitirlos por completo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 03 — Consultante antiguo -->
+    <section class="slide" data-slide="3" aria-label="Lámina 3 de 10: Cómo podría agendar una persona que ya es consultante">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Sesiones individuales · Continuidad</span>
+          <span class="slide-index-inline">03 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Cómo podría agendar una persona que ya es consultante</h2>
+          <p class="slide-lead">Una secuencia breve pensada para que quien ya forma parte de la consulta no tenga que repetir antecedentes.</p>
+        </div>
+
+        <div class="cols-3">
+          <article class="col-item">
+            <span class="step-num">I.</span>
+            <h3 class="col-title">Elegir e identificarse</h3>
+            <p class="col-text">La persona entraría a la página de consultas, elegiría el tipo de atención (en caso de ofrecerse más de uno) y se validaría con su correo o teléfono.</p>
+          </article>
+          <article class="col-item">
+            <span class="step-num">II.</span>
+            <h3 class="col-title">Escoger horario</h3>
+            <p class="col-text">Vería los bloques disponibles en <em>Hora de Chile (GMT-3)</em>. Si algún servicio pidiera datos previos (como en el ejemplo expositivo), el sistema podría recordarla o incluir una casilla del tipo <em>«Alejandra ya tiene mis datos»</em>.</p>
+          </article>
+          <article class="col-item">
+            <span class="step-num">III.</span>
+            <h3 class="col-title">Reagendar o cancelar</h3>
+            <p class="col-text">Podría gestionar cambios desde la misma página respetando un plazo de aviso (por ejemplo, 24 horas antes); los imprevistos de último minuto seguirían viéndose directamente por mensaje.</p>
+          </article>
+        </div>
+
+        <div class="proto-row">
+          <a class="proto-link" href="https://vavaro.github.io/nueva_alejandria/consultas.html" target="_blank" rel="noopener">Abrir prototipo ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 04 — Persona nueva -->
+    <section class="slide slide--warm" data-slide="4" aria-label="Lámina 4 de 10: Cómo podría llegar una persona nueva">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Sesiones individuales · Primera consulta</span>
+          <span class="slide-index-inline">04 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Cómo podría llegar una persona nueva</h2>
+          <p class="slide-lead">Antes de mostrar la agenda, se propone un primer filtro cuidado y bajo revisión personal.</p>
+        </div>
+
+        <div class="cols-2">
+          <article class="col-item">
+            <span class="step-num">I.</span>
+            <h3 class="col-title">Puerta de entrada previa</h3>
+            <p class="col-text">En lugar de abrir la agenda a cualquier visitante, se plantea un formulario breve de solicitud con datos de contacto y una referencia general de lo que busca.</p>
+          </article>
+          <article class="col-item">
+            <span class="step-num">II.</span>
+            <h3 class="col-title">Criterio propio y resguardo clínico</h3>
+            <p class="col-text">Solo tras revisar esa solicitud se podría habilitar el acceso a la agenda o responder por fuera. Los cuadernos, notas de sesión y seguimiento terapéutico seguirían completamente fuera de la web.</p>
+          </article>
+        </div>
+
+        <div class="proto-row">
+          <a class="proto-link" href="https://vavaro.github.io/nueva_alejandria/consultas.html" target="_blank" rel="noopener">Abrir prototipo ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 05 — Cursos y talleres -->
+    <section class="slide" data-slide="5" aria-label="Lámina 5 de 10: Cómo podrían organizarse los cursos y talleres">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Escuela y formación</span>
+          <span class="slide-index-inline">05 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Cómo podrían organizarse los cursos y talleres</h2>
+          <p class="slide-lead">Cada instancia podría seguir el formato de ingreso que mejor se ajuste a su propósito y tamaño de grupo.</p>
+        </div>
+
+        <div class="cols-3">
+          <article class="col-item">
+            <span class="step-num">I.</span>
+            <h3 class="col-title">Inscripción directa</h3>
+            <p class="col-text">Para talleres abiertos donde convenga mostrar cupos disponibles y permitir reserva inmediata.</p>
+          </article>
+          <article class="col-item">
+            <span class="step-num">II.</span>
+            <h3 class="col-title">Con postulación previa</h3>
+            <p class="col-text">Para grupos acotados donde se prefiera leer quién postula antes de confirmar el cupo.</p>
+          </article>
+          <article class="col-item">
+            <span class="step-num">III.</span>
+            <h3 class="col-title">Lista de espera</h3>
+            <p class="col-text">Para instancias sin fecha abierta o con cupos completos, permitiendo avisar cuando se abra un nuevo ciclo.</p>
+          </article>
+        </div>
+
+        <p class="slide-footnote">Como complemento opcional, al cierre de cada curso se podría habilitar una encuesta breve y anónima de retroalimentación.</p>
+
+        <div class="proto-row">
+          <a class="proto-link" href="https://vavaro.github.io/nueva_alejandria/cursos.html" target="_blank" rel="noopener">Abrir prototipo ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 06 — Mesa de trabajo interna -->
+    <section class="slide" data-slide="6" aria-label="Lámina 6 de 10: Mesa de trabajo interna">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Vista privada · admin.html</span>
+          <span class="slide-index-inline">06 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Mesa de trabajo interna</h2>
+          <p class="slide-lead">Una sola vista privada dividida en cuatro pestañas simples, separada del sitio público.</p>
+        </div>
+
+        <div class="grid-2x2">
+          <div class="grid-cell">
+            <h3 class="cell-title"><span class="cell-num">I.</span>Agenda y disponibilidad</h3>
+            <p class="cell-text">Definir días habituales de atención y bloquear feriados o semanas libres.</p>
+          </div>
+          <div class="grid-cell">
+            <h3 class="cell-title"><span class="cell-num">II.</span>Admisiones y consultantes</h3>
+            <p class="cell-text">Revisar solicitudes nuevas y llevar la lista de personas habilitadas.</p>
+          </div>
+          <div class="grid-cell">
+            <h3 class="cell-title"><span class="cell-num">III.</span>Escuela y postulantes</h3>
+            <p class="cell-text">Ver inscritos, revisar postulaciones y consultar listas de espera.</p>
+          </div>
+          <div class="grid-cell">
+            <h3 class="cell-title"><span class="cell-num">IV.</span>Encuestas y registro</h3>
+            <p class="cell-text">Revisar respuestas anónimas de cursos si se activara ese módulo.</p>
+          </div>
+        </div>
+
+        <p class="slide-footnote">La idea sería ordenar la administración y los horarios, sin automatizar el vínculo ni mezclar aquí las notas clínicas.</p>
+
+        <div class="proto-row">
+          <a class="proto-link" href="https://vavaro.github.io/nueva_alejandria/admin.html" target="_blank" rel="noopener">Abrir prototipo ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 07 — Trabajo extra -->
+    <section class="slide slide--warm" data-slide="7" aria-label="Lámina 7 de 10: Qué trabajo extra habría que considerar">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Esfuerzo y operación</span>
+          <span class="slide-index-inline">07 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Qué trabajo extra habría que considerar</h2>
+          <p class="slide-lead">Una mirada honesta sobre lo que requeriría ponerlo en marcha y sostenerlo semana a semana.</p>
+        </div>
+
+        <div class="cols-2">
+          <article class="col-item">
+            <h3 class="col-title">Preparación inicial (una sola vez)</h3>
+            <ul class="clean-list">
+              <li>Reunir en una lista ordenada los correos o teléfonos de las personas que ya se atienden.</li>
+              <li>Definir los nombres reales, duraciones y condiciones de los servicios a ofrecer (y si alguno pediría datos previos).</li>
+              <li>Fijar la disponibilidad base y la regla de aviso.</li>
+            </ul>
+          </article>
+          <article class="col-item">
+            <h3 class="col-title">Mantención semanal</h3>
+            <ul class="clean-list">
+              <li>Revisar solicitudes nuevas o postulaciones a cursos cuando lleguen.</li>
+              <li>Bloquear en la mesa de trabajo los días sin atención.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 08 — Paso desde WhatsApp -->
+    <section class="slide" data-slide="8" aria-label="Lámina 8 de 10: Cómo podría hacerse el paso desde WhatsApp">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Transición gradual</span>
+          <span class="slide-index-inline">08 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Cómo podría hacerse el paso desde WhatsApp</h2>
+          <p class="slide-lead">Un cambio paulatino, cuidando la comodidad de quienes ya coordinan por mensaje.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-step">
+            <span class="timeline-marker">01</span>
+            <h3 class="timeline-title">Convivencia inicial</h3>
+            <p class="col-text">Mantener WhatsApp y la web en paralelo durante unas semanas, sin cortar nada de golpe.</p>
+          </article>
+          <article class="timeline-step">
+            <span class="timeline-marker">02</span>
+            <h3 class="timeline-title">Piloto acotado</h3>
+            <p class="col-text">Invitar primero a un grupo pequeño de consultantes de confianza a probar el enlace y recoger qué resulta cómodo o confuso.</p>
+          </article>
+          <article class="timeline-step">
+            <span class="timeline-marker">03</span>
+            <h3 class="timeline-title">Ajuste y extensión gradual</h3>
+            <p class="col-text">Corregir lo necesario a partir de esa experiencia real y recién después compartirlo con el resto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 09 — Casos borde -->
+    <section class="slide" data-slide="9" aria-label="Lámina 9 de 10: Casos borde que hoy no estarían cubiertos">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Pendientes por definir</span>
+          <span class="slide-index-inline">09 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Casos borde que hoy no estarían cubiertos (y que se podrían sumar)</h2>
+        </div>
+
+        <div class="grid-2x3">
+          <article class="edge-item">
+            <span class="edge-num">01</span>
+            <h3 class="edge-title">Cambios de contacto</h3>
+            <p class="edge-text">Qué pasaría si una persona antigua cambia su correo o teléfono y el sistema no la reconoce sola.</p>
+          </article>
+          <article class="edge-item">
+            <span class="edge-num">02</span>
+            <h3 class="edge-title">Consultantes fuera de Chile</h3>
+            <p class="edge-text">Cómo mostrar la equivalencia horaria respecto a <em>Hora de Chile (GMT-3)</em> sin generar errores.</p>
+          </article>
+          <article class="edge-item">
+            <span class="edge-num">03</span>
+            <h3 class="edge-title">Horas recurrentes</h3>
+            <p class="edge-text">Cómo resolver a quienes prefieren reservar el mismo día y bloque todo el mes.</p>
+          </article>
+          <article class="edge-item">
+            <span class="edge-num">04</span>
+            <h3 class="edge-title">Excepciones de último minuto</h3>
+            <p class="edge-text">Qué flexibilidad convendría dejar para reprogramaciones con menos de 24 horas de aviso.</p>
+          </article>
+          <article class="edge-item">
+            <span class="edge-num">05</span>
+            <h3 class="edge-title">Recordatorios</h3>
+            <p class="edge-text">Si convendría enviar avisos automáticos antes de la sesión y por qué canal.</p>
+          </article>
+          <article class="edge-item">
+            <span class="edge-num">06</span>
+            <h3 class="edge-title">Pagos y boletas</h3>
+            <p class="edge-text">Todo lo relativo a cobros en línea y boletas electrónicas quedaría para una segunda etapa, solo si los flujos anteriores hacen sentido.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lámina 10 — Preguntas abiertas -->
+    <section class="slide slide--warm" data-slide="10" aria-label="Lámina 10 de 10: Preguntas abiertas para conversar">
+      <div class="slide-inner">
+        <div class="slide-meta">
+          <span class="eyebrow">Cierre y conversación</span>
+          <span class="slide-index-inline">10 / 10</span>
+        </div>
+
+        <div class="slide-header">
+          <h2 class="slide-title">Preguntas abiertas para conversar</h2>
+        </div>
+
+        <ol class="questions-list">
+          <li>
+            <span class="q-num">1.</span>
+            <p class="q-text">¿Qué partes de esta propuesta resultarían útiles y cuáles convendría simplificar o dejar afuera?</p>
+          </li>
+          <li>
+            <span class="q-num">2.</span>
+            <p class="q-text">¿Qué servicios reales se desearía ofrecer, con qué nombres y con qué datos mínimos (si hiciera falta alguno)?</p>
+          </li>
+          <li>
+            <span class="q-num">3.</span>
+            <p class="q-text">¿Resultaría cómodo mantener la disponibilidad y las admisiones desde una mesa de trabajo así?</p>
+          </li>
+          <li>
+            <span class="q-num">4.</span>
+            <p class="q-text">En caso de probarlo en la práctica, ¿convendría partir solo con sesiones individuales, solo con cursos, o con una prueba acotada de ambos?</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="deck-nav" aria-label="Navegación de láminas">
+    <div class="deck-nav-left">
+      <button type="button" class="nav-btn" id="btn-prev" aria-label="Lámina anterior">Anterior</button>
+      <button type="button" class="nav-btn" id="btn-next" aria-label="Siguiente lámina">Siguiente</button>
+    </div>
+    <span class="deck-hint">Flechas o barra espaciadora para avanzar</span>
+    <div class="deck-nav-right">
+      <span class="deck-counter" id="deck-counter" aria-live="polite">01 / 10</span>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var total = slides.length;
+      var current = 0;
+
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
+      var counter = document.getElementById('deck-counter');
+
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function readHashIndex() {
+        var match = /^#(\d+)$/.exec(window.location.hash || '');
+        if (!match) return 0;
+        var num = parseInt(match[1], 10);
+        if (isNaN(num) || num < 1 || num > total) return 0;
+        return num - 1;
+      }
+
+      function goTo(index, updateHash) {
+        var nextIndex = Math.max(0, Math.min(total - 1, index));
+        current = nextIndex;
+
+        for (var i = 0; i < total; i += 1) {
+          var isActive = i === current;
+          slides[i].classList.toggle('is-active', isActive);
+          slides[i].setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        }
+
+        counter.textContent = pad(current + 1) + ' / ' + pad(total);
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        if (updateHash !== false) {
+          var targetHash = '#' + (current + 1);
+          if (window.location.hash !== targetHash && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', targetHash);
+          }
+        }
+      }
+
+      btnPrev.addEventListener('click', function () {
+        goTo(current - 1);
+      });
+
+      btnNext.addEventListener('click', function () {
+        goTo(current + 1);
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (ev.key === 'ArrowRight') {
+          ev.preventDefault();
+          goTo(current + 1);
+        } else if (ev.key === 'ArrowLeft') {
+          ev.preventDefault();
+          goTo(current - 1);
+        } else if (ev.key === ' ') {
+          if (tag === 'button' || tag === 'a') return;
+          ev.preventDefault();
+          goTo(ev.shiftKey ? current - 1 : current + 1);
+        } else if (ev.key === 'Home') {
+          ev.preventDefault();
+          goTo(0);
+        } else if (ev.key === 'End') {
+          ev.preventDefault();
+          goTo(total - 1);
+        }
+      });
+
+      window.addEventListener('hashchange', function () {
+        goTo(readHashIndex(), false);
+      });
+
+      goTo(readHashIndex(), false);
+    })();
+  </script>
+</body>
+</html>

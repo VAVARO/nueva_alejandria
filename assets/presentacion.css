@@ -1,0 +1,823 @@
+/* Nueva Alejandría · Presentación de propuesta inicial (uso interno) */
+
+:root {
+  --paper: #fcfdfa;
+  --paper-warm: #f6f3ec;
+  --ink: #1B1851;
+  --accent: #30B1AC;
+  --accent-text: #0A5C58;
+  --line: rgba(27, 24, 81, 0.16);
+  --line-subtle: rgba(27, 24, 81, 0.09);
+  --line-strong: rgba(27, 24, 81, 0.3);
+  --text-muted: #51566c;
+  --font-serif: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --nav-height: 56px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Escenario principal */
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Láminas */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--paper);
+  padding: 44px 56px calc(var(--nav-height) + 28px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out), visibility 260ms var(--ease-out);
+  overflow: hidden;
+}
+
+.slide--warm {
+  background: var(--paper-warm);
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Contenedor 16:9 legible */
+.slide-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Encabezado superior discreto de cada lámina */
+.slide-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.slide-index-inline {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--text-muted);
+}
+
+/* Títulos y bajadas */
+.slide-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 900px;
+}
+
+.slide-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.slide-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 1.55vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.body-text {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.body-muted {
+  color: var(--text-muted);
+}
+
+/* Lámina 01 · Portada */
+.cover-layout {
+  gap: 36px;
+  justify-content: space-between;
+  min-height: 68vh;
+}
+
+.cover-main {
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.2vw, 4.35rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.cover-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.85vw, 1.55rem);
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 58ch;
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+}
+
+.cover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cover-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.cover-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Lámina 02 · Asimétrica con dos notas editoriales */
+.split-asymmetric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.main-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.note-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.editorial-note {
+  background: var(--paper-warm);
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.editorial-note h3 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.editorial-note p {
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+/* Columnas con hairlines (Láminas 03, 04, 05, 07) */
+.cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.cols-3 > .col-item {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cols-3 > .col-item:first-child {
+  padding-left: 0;
+}
+
+.cols-3 > .col-item:last-child {
+  padding-right: 0;
+}
+
+.cols-3 > .col-item + .col-item {
+  border-left: 1px solid var(--line);
+}
+
+.cols-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.cols-2 > .col-item {
+  padding: 28px 36px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.cols-2 > .col-item:first-child {
+  padding-left: 0;
+}
+
+.cols-2 > .col-item:last-child {
+  padding-right: 0;
+}
+
+.cols-2 > .col-item + .col-item {
+  border-left: 1px solid var(--line);
+}
+
+.step-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent-text);
+}
+
+.col-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.col-text {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+/* Nota al pie de lámina */
+.slide-footnote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  color: var(--accent-text);
+  border-left: 2px solid var(--accent);
+  padding-left: 16px;
+  max-width: 78ch;
+}
+
+/* Grilla 2x2 (Lámina 06) */
+.grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.grid-2x2 > .grid-cell {
+  padding: 22px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grid-2x2 > .grid-cell:nth-child(odd) {
+  padding-left: 0;
+}
+
+.grid-2x2 > .grid-cell:nth-child(even) {
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.grid-2x2 > .grid-cell:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+
+.cell-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.cell-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--accent-text);
+  margin-right: 6px;
+}
+
+.cell-text {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--text-muted);
+}
+
+/* Lista limpia dentro de columnas (Lámina 07) */
+.clean-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.clean-list li {
+  padding: 13px 0;
+  border-top: 1px solid var(--line-subtle);
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--ink);
+}
+
+.clean-list li:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+/* Línea de tiempo horizontal (Lámina 08) */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  position: relative;
+  padding-top: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  min-width: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--paper);
+  border: 1px solid var(--accent);
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--accent-text);
+}
+
+.timeline-step:first-child .timeline-marker {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.timeline-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-top: 10px;
+}
+
+/* Grilla 2x3 (Lámina 09) */
+.grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.grid-2x3 > .edge-item {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grid-2x3 > .edge-item:nth-child(3n + 1) {
+  padding-left: 0;
+}
+
+.grid-2x3 > .edge-item:nth-child(3n) {
+  padding-right: 0;
+}
+
+.grid-2x3 > .edge-item:not(:nth-child(3n + 1)) {
+  border-left: 1px solid var(--line);
+}
+
+.grid-2x3 > .edge-item:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+
+.edge-num {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.edge-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.edge-text {
+  font-size: 0.89rem;
+  line-height: 1.54;
+  color: var(--text-muted);
+}
+
+/* Preguntas abiertas (Lámina 10) */
+.questions-list {
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.questions-list li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.q-num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--accent-text);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.q-text {
+  font-family: var(--font-serif);
+  font-size: clamp(1.28rem, 1.8vw, 1.55rem);
+  line-height: 1.38;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* Enlace discreto al prototipo */
+.proto-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.proto-link {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+/* Barra inferior fija de navegación */
+.deck-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--nav-height);
+  padding: 0 56px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 20;
+}
+
+.deck-nav-left,
+.deck-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-btn {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 8px 4px;
+  min-height: 36px;
+  transition: color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.deck-counter {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+}
+
+.deck-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+/* Hover solo en punteros finos */
+@media (hover: hover) and (pointer: fine) {
+  .nav-btn:not(:disabled):hover {
+    color: var(--accent-text);
+  }
+  .proto-link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+}
+
+/* Ajustes para pantallas muy bajas o angostas */
+@media (max-height: 760px) and (min-width: 960px) {
+  .slide {
+    padding: 32px 52px calc(var(--nav-height) + 18px);
+  }
+  .slide-inner {
+    gap: 20px;
+  }
+  .slide-title {
+    font-size: clamp(1.95rem, 3.2vw, 2.65rem);
+  }
+  .cols-3 > .col-item,
+  .cols-2 > .col-item {
+    padding-top: 20px;
+    padding-bottom: 22px;
+  }
+  .grid-2x2 > .grid-cell {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .grid-2x3 > .edge-item {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .questions-list li {
+    padding: 16px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    overflow-y: auto;
+    height: auto;
+  }
+  .deck {
+    height: auto;
+    overflow: visible;
+  }
+  .slide {
+    position: relative;
+    height: auto;
+    min-height: calc(100vh - var(--nav-height));
+    padding: 28px 22px calc(var(--nav-height) + 28px);
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .slide.is-active {
+    display: flex;
+  }
+  .split-asymmetric,
+  .cols-3,
+  .cols-2,
+  .grid-2x2,
+  .grid-2x3,
+  .timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .timeline::before {
+    display: none;
+  }
+  .timeline-marker {
+    position: static;
+    margin-bottom: 4px;
+  }
+  .cols-3 > .col-item,
+  .cols-2 > .col-item,
+  .grid-2x2 > .grid-cell,
+  .grid-2x3 > .edge-item {
+    padding: 18px 0;
+    border-left: none !important;
+    border-top: 1px solid var(--line);
+  }
+  .cols-3 > .col-item:first-child,
+  .cols-2 > .col-item:first-child,
+  .grid-2x2 > .grid-cell:first-child,
+  .grid-2x3 > .edge-item:first-child {
+    border-top: none;
+  }
+  .deck-nav {
+    padding: 0 18px;
+  }
+  .deck-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .nav-btn,
+  .proto-link {
+    transition: none;
+  }
+}
+
+/* Exportación limpia a PDF en paisaje */
+@page {
+  size: landscape;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    background: var(--paper);
+  }
+
+  .deck {
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .deck-nav {
+    display: none !important;
+  }
+
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    padding: 36px 56px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+
+  .slide:last-of-type {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
