@@ -1,22 +1,32 @@
 /**
- * Nueva Alejandría · Mock de agendamiento individual
+ * Nueva Alejandría · Datos y lógica local de agendamiento individual
  *
- * Contratos asíncronos pensados para reemplazar su interior más adelante
- * por Supabase (clientes/admisiones), Cal.com (disponibilidad) y Flow (pago)
- * sin modificar el HTML ni el CSS de consultas.html.
+ * Implementación autocontenida con persistencia en localStorage.
+ * Soporta verificación por correo o WhatsApp, sesión recordada en el dispositivo,
+ * bloqueo transversal de horarios entre servicios y regla de 24 horas para
+ * reagendar o cancelar.
  */
 (function (global) {
   'use strict';
 
   const STORAGE_KEYS = {
-    approved: 'na_booking_approved_v1',
-    admissions: 'na_booking_admissions_v1',
-    reservations: 'na_booking_reservations_v1'
+    approved: 'na_booking_approved_v2',
+    admissions: 'na_booking_admissions_v2',
+    reservations: 'na_booking_reservations_v2',
+    session: 'na_booking_session_v1'
   };
 
-  const SEED_AUTHORIZED_EMAILS = [
-    'camila@ejemplo.cl',
-    'antiguo@ejemplo.cl'
+  const SEED_AUTHORIZED_CLIENTS = [
+    {
+      name: 'Camila Rojas',
+      email: 'camila@ejemplo.cl',
+      phone: '+56 9 8765 4321'
+    },
+    {
+      name: 'Consultante habitual',
+      email: 'antiguo@ejemplo.cl',
+      phone: '+56 9 1122 3344'
+    }
   ];
 
   const SERVICES = {
@@ -51,31 +61,26 @@
 
   const WEEKDAY_SHORT_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
-  function normalizeEmail(email) {
-    return String(email || '').trim().toLowerCase();
+  function normalizeEmail(value) {
+    return String(value || '').trim().toLowerCase();
+  }
+
+  /**
+   * Normaliza teléfonos chilenos e internacionales ignorando espacios, guiones y prefijo +56.
+   */
+  function normalizePhone(value) {
+    let digits = String(value || '').replace(/\D+/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0056') && digits.length >= 12) {
+      digits = digits.slice(4);
+    } else if (digits.startsWith('56') && digits.length >= 11) {
+      digits = digits.slice(2);
+    }
+    return digits;
   }
 
   function delay(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
-  }
-
-  function readStorage(key, fallback) {
-    try {
-      const raw = global.localStorage.getItem(key);
-      if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : fallback;
-    } catch (_err) {
-      return fallback;
-    }
-  }
-
-  function writeStorage(key, value) {
-    try {
-      global.localStorage.setItem(key, JSON.stringify(value));
-    } catch (_err) {
-      // Silencio intencional si localStorage está bloqueado en modo privado estricto
-    }
   }
 
   function pad(num) {
@@ -84,6 +89,14 @@
 
   function formatDateKey(date) {
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  }
+
+  function formatDateLabelEs(date) {
+    return `${date.getDate()} de ${MONTH_NAMES_ES[date.getMonth()].toLowerCase()}`;
+  }
+
+  function formatTimeKey(date) {
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
   }
 
   function formatMonthKey(year, monthIndex) {
@@ -99,55 +112,261 @@
     return { year: y, monthIndex: Math.max(0, Math.min(11, m - 1)) };
   }
 
-  function getApprovedList() {
-    return readStorage(STORAGE_KEYS.approved, []).map(normalizeEmail);
+  function buildScheduledIso(dateKey, time) {
+    if (!dateKey || !time) return new Date().toISOString();
+    const [y, m, d] = dateKey.split('-').map(Number);
+    const [hh, mm] = time.split(':').map(Number);
+    const localDate = new Date(y, m - 1, d, hh, mm, 0, 0);
+    return localDate.toISOString();
   }
 
-  function getAdmissionsList() {
-    return readStorage(STORAGE_KEYS.admissions, []);
+  function computeHoursUntil(scheduledIso) {
+    const targetMs = new Date(scheduledIso).getTime();
+    if (Number.isNaN(targetMs)) return 0;
+    return (targetMs - Date.now()) / (1000 * 60 * 60);
   }
 
-  function getReservationsList() {
-    return readStorage(STORAGE_KEYS.reservations, []);
+  function readStorage(key, fallback) {
+    try {
+      const raw = global.localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null ? parsed : fallback;
+    } catch (_err) {
+      return fallback;
+    }
   }
 
-  function isSlotBooked(serviceId, dateKey, time) {
-    return getReservationsList().some(
-      (item) => item.date === dateKey && item.time === time && item.serviceId === serviceId
-    );
+  function readArray(key, fallback) {
+    const val = readStorage(key, fallback);
+    return Array.isArray(val) ? val : fallback;
+  }
+
+  function writeStorage(key, value) {
+    try {
+      global.localStorage.setItem(key, JSON.stringify(value));
+    } catch (_err) {
+      // Silencio intencional si localStorage no está disponible
+    }
+  }
+
+  function removeStorage(key) {
+    try {
+      global.localStorage.removeItem(key);
+    } catch (_err) {
+      // Silencio intencional
+    }
   }
 
   /**
-   * Verifica si un correo tiene acceso directo a la agenda.
-   * Futuro reemplazo: consulta a tabla `clients` en Supabase.
+   * Genera 2 citas ficticias para camila@ejemplo.cl:
+   * - Una a más de 48 horas (editable / cancelable).
+   * - Una a ~12 horas (bloqueada por regla de 24 horas).
    */
-  async function checkClientStatus(email) {
-    await delay(180);
-    const normalized = normalizeEmail(email);
-    if (!normalized) {
-      return { authorized: false, email: normalized, source: 'unknown' };
+  function buildSeedReservations() {
+    const now = Date.now();
+
+    const soon = new Date(now + 12 * 60 * 60 * 1000);
+    soon.setMinutes(0, 0, 0);
+
+    const later = new Date(now + 72 * 60 * 60 * 1000);
+    later.setHours(11, 30, 0, 0);
+
+    return [
+      {
+        bookingCode: 'NA-C24H1',
+        serviceId: 'biografico',
+        serviceName: SERVICES.biografico.name,
+        email: 'camila@ejemplo.cl',
+        phone: normalizePhone('+56 9 8765 4321'),
+        date: formatDateKey(later),
+        dateLabel: formatDateLabelEs(later),
+        time: formatTimeKey(later),
+        scheduledAt: later.toISOString(),
+        timezone: 'America/Santiago',
+        modality: 'Online (Zoom)',
+        paymentOrigin: 'Chile: Webpay / Transferencia',
+        policyAccepted: true,
+        natalData: null,
+        exceptionApproved: false,
+        createdAt: new Date(now - 5 * 24 * 60 * 60 * 1000).toISOString(),
+        status: 'confirmed'
+      },
+      {
+        bookingCode: 'NA-C12H2',
+        serviceId: 'carta-natal',
+        serviceName: SERVICES['carta-natal'].name,
+        email: 'camila@ejemplo.cl',
+        phone: normalizePhone('+56 9 8765 4321'),
+        date: formatDateKey(soon),
+        dateLabel: formatDateLabelEs(soon),
+        time: formatTimeKey(soon),
+        scheduledAt: soon.toISOString(),
+        timezone: 'America/Santiago',
+        modality: 'Online (Zoom)',
+        paymentOrigin: 'Chile: Webpay / Transferencia',
+        policyAccepted: true,
+        natalData: { alreadyProvided: true },
+        exceptionApproved: false,
+        createdAt: new Date(now - 3 * 24 * 60 * 60 * 1000).toISOString(),
+        status: 'confirmed'
+      }
+    ];
+  }
+
+  function ensureReservationsSeeded() {
+    try {
+      if (!global.localStorage.getItem(STORAGE_KEYS.reservations)) {
+        writeStorage(STORAGE_KEYS.reservations, buildSeedReservations());
+      }
+    } catch (_err) {
+      // Sin persistencia
     }
-    if (SEED_AUTHORIZED_EMAILS.includes(normalized)) {
-      return { authorized: true, email: normalized, source: 'seed' };
+  }
+
+  function getApprovedList() {
+    return readArray(STORAGE_KEYS.approved, []).map((entry) => {
+      if (typeof entry === 'string') {
+        return { email: normalizeEmail(entry), phone: '', phoneDisplay: '' };
+      }
+      return {
+        email: normalizeEmail(entry.email),
+        phone: normalizePhone(entry.phone),
+        phoneDisplay: String(entry.phoneDisplay || entry.phone || '').trim()
+      };
+    });
+  }
+
+  function getAdmissionsList() {
+    return readArray(STORAGE_KEYS.admissions, []);
+  }
+
+  function getReservationsList() {
+    ensureReservationsSeeded();
+    return readArray(STORAGE_KEYS.reservations, []);
+  }
+
+  /**
+   * Bloquea un horario de forma transversal para TODOS los servicios.
+   * Si una hora está confirmada en Acompañamiento Biográfico, también queda
+   * bloqueada en Lectura de Carta Natal.
+   */
+  function isSlotBooked(dateKey, time, excludeBookingCode) {
+    return getReservationsList().some((item) => (
+      item.status === 'confirmed'
+      && item.date === dateKey
+      && item.time === time
+      && (!excludeBookingCode || item.bookingCode !== excludeBookingCode)
+    ));
+  }
+
+  function getAllAuthorizedRecords() {
+    const seeded = SEED_AUTHORIZED_CLIENTS.map((c) => ({
+      name: c.name,
+      email: normalizeEmail(c.email),
+      phone: normalizePhone(c.phone),
+      phoneDisplay: c.phone,
+      source: 'seed'
+    }));
+    const approved = getApprovedList().map((c) => ({
+      name: '',
+      email: c.email,
+      phone: c.phone,
+      phoneDisplay: c.phoneDisplay,
+      source: 'approved'
+    }));
+    return seeded.concat(approved);
+  }
+
+  function findAuthorizedRecord(identifier) {
+    const raw = String(identifier || '').trim();
+    if (!raw) return null;
+
+    const all = getAllAuthorizedRecords();
+    if (raw.includes('@')) {
+      const email = normalizeEmail(raw);
+      return all.find((c) => c.email && c.email === email) || null;
     }
-    if (getApprovedList().includes(normalized)) {
-      return { authorized: true, email: normalized, source: 'approved' };
+
+    const phone = normalizePhone(raw);
+    if (phone.length < 8) return null;
+    return all.find((c) => c.phone && c.phone === phone) || null;
+  }
+
+  /**
+   * Verifica si un correo electrónico o teléfono de WhatsApp tiene acceso directo a la agenda.
+   */
+  async function checkClientStatus(identifier) {
+    await delay(160);
+    const raw = String(identifier || '').trim();
+    const record = findAuthorizedRecord(raw);
+    if (!record) {
+      return {
+        authorized: false,
+        identifier: raw,
+        email: raw.includes('@') ? normalizeEmail(raw) : '',
+        phone: raw.includes('@') ? '' : normalizePhone(raw),
+        displayLabel: raw,
+        source: 'unknown'
+      };
     }
-    return { authorized: false, email: normalized, source: 'unknown' };
+    return {
+      authorized: true,
+      identifier: raw,
+      email: record.email,
+      phone: record.phone,
+      phoneDisplay: record.phoneDisplay || '',
+      displayLabel: record.email || record.phoneDisplay || raw,
+      source: record.source
+    };
+  }
+
+  /**
+   * Sesión recordada del consultante antiguo en el dispositivo.
+   */
+  function getRememberedClient() {
+    const saved = readStorage(STORAGE_KEYS.session, null);
+    if (!saved || typeof saved !== 'object') return null;
+    const label = saved.email || saved.phoneDisplay || saved.displayLabel;
+    if (!label) return null;
+    // Validar que siga autorizado
+    const record = findAuthorizedRecord(saved.email || saved.phone || label);
+    if (!record) return null;
+    return {
+      authorized: true,
+      email: record.email,
+      phone: record.phone,
+      phoneDisplay: record.phoneDisplay || '',
+      displayLabel: saved.displayLabel || record.email || record.phoneDisplay || label,
+      source: record.source
+    };
+  }
+
+  function saveRememberedClient(client) {
+    if (!client || !client.authorized) return;
+    writeStorage(STORAGE_KEYS.session, {
+      email: normalizeEmail(client.email),
+      phone: normalizePhone(client.phone),
+      phoneDisplay: client.phoneDisplay || '',
+      displayLabel: client.displayLabel || client.email || client.phoneDisplay || ''
+    });
+  }
+
+  function clearRememberedClient() {
+    removeStorage(STORAGE_KEYS.session);
   }
 
   /**
    * Devuelve la disponibilidad mensual para un servicio dado.
-   * Futuro reemplazo: endpoint de disponibilidad de Cal.com.
+   * Los bloqueos aplican transversalmente a todos los servicios.
    */
-  async function getAvailableSlots(serviceId, month) {
-    await delay(160);
+  async function getAvailableSlots(serviceId, month, excludeBookingCode) {
+    await delay(140);
     const service = SERVICES[serviceId] || SERVICES.biografico;
     const { year, monthIndex } = parseMonthKey(month);
     const firstDay = new Date(year, monthIndex, 1);
     const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
 
-    // Lunes = 0 ... Domingo = 6
     const jsWeekday = firstDay.getDay();
     const firstWeekdayOffset = jsWeekday === 0 ? 6 : jsWeekday - 1;
 
@@ -162,7 +381,7 @@
     for (let dayNum = 1; dayNum <= daysInMonth; dayNum += 1) {
       const current = new Date(year, monthIndex, dayNum);
       current.setHours(0, 0, 0, 0);
-      const dayOfWeek = current.getDay(); // 0=Dom, 1=Lun, 2=Mar, 3=Mié, 4=Jue, 5=Vie, 6=Sáb
+      const dayOfWeek = current.getDay();
       const dateKey = formatDateKey(current);
 
       const isFuture = current.getTime() > today.getTime();
@@ -170,12 +389,11 @@
 
       let slots = [];
       if (isFuture && isBusinessDay) {
-        // Variación realista para no mostrar todos los bloques idénticos en cada día
         const daySlots = (dayNum + (service.id === 'carta-natal' ? 1 : 0)) % 3 === 0
           ? baseSlots.filter((t) => t !== '11:30')
           : baseSlots;
 
-        slots = daySlots.filter((time) => !isSlotBooked(service.id, dateKey, time));
+        slots = daySlots.filter((time) => !isSlotBooked(dateKey, time, excludeBookingCode));
       }
 
       days.push({
@@ -202,10 +420,9 @@
 
   /**
    * Registra una nueva solicitud de admisión (Camino B).
-   * Futuro reemplazo: inserción en `admissions` en Supabase con motivo cifrado/privado.
    */
   async function submitAdmission(payload) {
-    await delay(220);
+    await delay(200);
     const service = SERVICES[payload.serviceId] || SERVICES.biografico;
     const now = new Date();
     const record = {
@@ -215,6 +432,7 @@
       fullName: String(payload.fullName || '').trim(),
       email: normalizeEmail(payload.email),
       phone: String(payload.phone || '').trim(),
+      phoneNormalized: normalizePhone(payload.phone),
       referral: String(payload.referral || '').trim(),
       reason: String(payload.reason || '').trim(),
       createdAt: now.toISOString(),
@@ -233,55 +451,80 @@
   }
 
   /**
-   * Autoriza a un correo para acceder directamente al calendario (Camino A).
-   * Futuro reemplazo: actualización de estado en Supabase + invitación privada.
+   * Autoriza correo y teléfono (si se proporcionó) para acceder al Camino A.
    */
-  async function approveClient(email) {
-    await delay(140);
-    const normalized = normalizeEmail(email);
-    if (!normalized) return { ok: false, email: '' };
+  async function approveClient(email, phone) {
+    await delay(130);
+    const normEmail = normalizeEmail(email);
+    const normPhone = normalizePhone(phone);
+    const phoneDisplay = String(phone || '').trim();
+    if (!normEmail && !normPhone) return { ok: false };
 
     const approved = getApprovedList();
-    if (!approved.includes(normalized)) {
-      approved.push(normalized);
-      writeStorage(STORAGE_KEYS.approved, approved);
-    }
+    const existingIdx = approved.findIndex(
+      (item) => (normEmail && item.email === normEmail) || (normPhone && item.phone === normPhone)
+    );
 
-    const admissions = getAdmissionsList().map((item) => (
-      normalizeEmail(item.email) === normalized
+    if (existingIdx !== -1) {
+      approved[existingIdx] = {
+        email: normEmail || approved[existingIdx].email,
+        phone: normPhone || approved[existingIdx].phone,
+        phoneDisplay: phoneDisplay || approved[existingIdx].phoneDisplay
+      };
+    } else {
+      approved.push({
+        email: normEmail,
+        phone: normPhone,
+        phoneDisplay
+      });
+    }
+    writeStorage(STORAGE_KEYS.approved, approved);
+
+    const admissions = getAdmissionsList().map((item) => {
+      const sameEmail = normEmail && normalizeEmail(item.email) === normEmail;
+      const samePhone = normPhone && normalizePhone(item.phone) === normPhone;
+      return (sameEmail || samePhone)
         ? Object.assign({}, item, { status: 'approved' })
-        : item
-    ));
+        : item;
+    });
     writeStorage(STORAGE_KEYS.admissions, admissions);
 
     return {
       ok: true,
-      email: normalized
+      email: normEmail,
+      phone: normPhone
     };
   }
 
   /**
-   * Simula el pago y confirma la reserva bloqueando el bloque horario.
-   * Futuro reemplazo: creación de orden Flow + confirmación de reserva en Cal.com/Supabase.
+   * Confirma el pago simulado y bloquea el horario de forma transversal.
    */
   async function simulatePaymentAndBook(payload) {
-    await delay(260);
+    await delay(220);
     const service = SERVICES[payload.serviceId] || SERVICES.biografico;
+    if (isSlotBooked(payload.date, payload.time)) {
+      return { ok: false, error: 'slot_taken' };
+    }
+
     const bookingCode = `NA-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+    const scheduledAt = buildScheduledIso(payload.date, payload.time);
 
     const record = {
       bookingCode,
       serviceId: service.id,
       serviceName: service.name,
       email: normalizeEmail(payload.email),
+      phone: normalizePhone(payload.phone),
       date: payload.date,
       dateLabel: payload.dateLabel,
       time: payload.time,
+      scheduledAt,
       timezone: payload.timezone || 'America/Santiago',
       modality: payload.modality,
       paymentOrigin: payload.paymentOrigin,
       policyAccepted: Boolean(payload.policyAccepted),
       natalData: payload.natalData || null,
+      exceptionApproved: false,
       createdAt: new Date().toISOString(),
       status: 'confirmed'
     };
@@ -290,27 +533,150 @@
     reservations.push(record);
     writeStorage(STORAGE_KEYS.reservations, reservations);
 
-    return record;
+    return Object.assign({ ok: true }, record);
+  }
+
+  function decorateBooking(item) {
+    const hoursUntil = computeHoursUntil(item.scheduledAt || buildScheduledIso(item.date, item.time));
+    const canModify = item.status === 'confirmed' && (hoursUntil >= 24 || Boolean(item.exceptionApproved));
+    return Object.assign({}, item, {
+      hoursUntil,
+      canModify
+    });
+  }
+
+  /**
+   * Devuelve las citas futuras confirmadas de un consultante verificado.
+   */
+  async function getClientBookings(client) {
+    await delay(80);
+    if (!client) return [];
+    const normEmail = normalizeEmail(client.email);
+    const normPhone = normalizePhone(client.phone);
+
+    return getReservationsList()
+      .filter((item) => {
+        if (item.status !== 'confirmed') return false;
+        const matchEmail = normEmail && normalizeEmail(item.email) === normEmail;
+        const matchPhone = normPhone && normalizePhone(item.phone) === normPhone;
+        return matchEmail || matchPhone;
+      })
+      .map(decorateBooking)
+      .filter((item) => item.hoursUntil > -2)
+      .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+  }
+
+  /**
+   * Devuelve todas las citas registradas para la pestaña de prueba de Alejandra.
+   */
+  function getAllBookings() {
+    return getReservationsList()
+      .map(decorateBooking)
+      .sort((a, b) => new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime());
+  }
+
+  /**
+   * Cancela una cita si cumple la regla de 24 horas o tiene excepción autorizada.
+   */
+  async function cancelBooking(bookingCode) {
+    await delay(160);
+    const reservations = getReservationsList();
+    const idx = reservations.findIndex((item) => item.bookingCode === bookingCode);
+    if (idx === -1) return { ok: false, error: 'not_found' };
+
+    const decorated = decorateBooking(reservations[idx]);
+    if (!decorated.canModify) {
+      return { ok: false, error: 'policy_locked' };
+    }
+
+    reservations[idx] = Object.assign({}, reservations[idx], {
+      status: 'cancelled',
+      cancelledAt: new Date().toISOString()
+    });
+    writeStorage(STORAGE_KEYS.reservations, reservations);
+
+    return { ok: true, booking: decorateBooking(reservations[idx]) };
+  }
+
+  /**
+   * Reagenda una cita a un nuevo día y bloque horario sin volver a pasar por pago.
+   */
+  async function rescheduleBooking(bookingCode, newSlot) {
+    await delay(180);
+    const reservations = getReservationsList();
+    const idx = reservations.findIndex((item) => item.bookingCode === bookingCode);
+    if (idx === -1) return { ok: false, error: 'not_found' };
+
+    const decorated = decorateBooking(reservations[idx]);
+    if (!decorated.canModify) {
+      return { ok: false, error: 'policy_locked' };
+    }
+
+    if (isSlotBooked(newSlot.date, newSlot.time, bookingCode)) {
+      return { ok: false, error: 'slot_taken' };
+    }
+
+    reservations[idx] = Object.assign({}, reservations[idx], {
+      date: newSlot.date,
+      dateLabel: newSlot.dateLabel,
+      time: newSlot.time,
+      scheduledAt: buildScheduledIso(newSlot.date, newSlot.time),
+      exceptionApproved: false,
+      rescheduledAt: new Date().toISOString()
+    });
+    writeStorage(STORAGE_KEYS.reservations, reservations);
+
+    return { ok: true, booking: decorateBooking(reservations[idx]) };
+  }
+
+  /**
+   * Autoriza una excepción (<24h) sobre una cita desde el modo de prueba de Alejandra.
+   */
+  async function grantBookingException(bookingCode) {
+    await delay(140);
+    const reservations = getReservationsList();
+    const idx = reservations.findIndex((item) => item.bookingCode === bookingCode);
+    if (idx === -1) return { ok: false, error: 'not_found' };
+
+    reservations[idx] = Object.assign({}, reservations[idx], {
+      exceptionApproved: true
+    });
+    writeStorage(STORAGE_KEYS.reservations, reservations);
+
+    return { ok: true, booking: decorateBooking(reservations[idx]) };
   }
 
   function getAdmissions() {
     return getAdmissionsList();
   }
 
-  function getAuthorizedEmails() {
-    const merged = new Set(SEED_AUTHORIZED_EMAILS.concat(getApprovedList()));
-    return Array.from(merged);
+  function getAuthorizedSummary() {
+    return getAllAuthorizedRecords().map((c) => {
+      if (c.email && c.phoneDisplay) return `${c.email} / ${c.phoneDisplay}`;
+      return c.email || c.phoneDisplay;
+    });
   }
+
+  ensureReservationsSeeded();
 
   global.BookingMock = {
     SERVICES,
-    SEED_AUTHORIZED_EMAILS,
+    SEED_AUTHORIZED_CLIENTS,
+    normalizePhone,
     checkClientStatus,
+    getRememberedClient,
+    saveRememberedClient,
+    clearRememberedClient,
     getAvailableSlots,
     submitAdmission,
     approveClient,
     simulatePaymentAndBook,
+    getClientBookings,
+    getAllBookings,
+    cancelBooking,
+    rescheduleBooking,
+    grantBookingException,
     getAdmissions,
-    getAuthorizedEmails
+    getAuthorizedSummary
   };
 })(window);

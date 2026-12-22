@@ -100,39 +100,59 @@
 
         <!-- CAMINO A · CONSULTANTE ANTIGUO -->
         <div class="flow-panel" id="panel-returning" role="tabpanel" aria-labelledby="tab-returning">
-          <!-- Paso I · Verificación por correo -->
+          <!-- Paso I · Verificación por correo o WhatsApp -->
           <div class="flow-step" id="step-verify">
             <div class="step-header">
               <span class="step-roman">I.</span>
-              <h3 class="step-title">Verificación por correo</h3>
+              <h3 class="step-title">Verificación de acceso</h3>
             </div>
-            <p class="step-desc">Ingresa el correo que usas en tus sesiones para abrir los horarios disponibles en la agenda.</p>
 
-            <form id="verify-email-form" novalidate>
-              <div class="verify-row">
-                <div class="field-group">
-                  <label for="verify-email-input">Correo electrónico</label>
-                  <input type="email" id="verify-email-input" autocomplete="email" placeholder="nombre@ejemplo.cl" required>
+            <div class="remembered-bar" id="remembered-bar" hidden>
+              <span>Sesión identificada como <strong id="remembered-label">—</strong></span>
+              <button type="button" class="inline-link-btn" id="btn-change-account">Cambiar cuenta</button>
+            </div>
+
+            <div id="verify-form-wrap">
+              <p class="step-desc">Ingresa el correo electrónico o número de WhatsApp que usas en tus sesiones para abrir la agenda y revisar tus próximas horas.</p>
+
+              <form id="verify-email-form" novalidate>
+                <div class="verify-row">
+                  <div class="field-group">
+                    <label for="verify-email-input">Correo electrónico o teléfono de WhatsApp</label>
+                    <input type="text" id="verify-email-input" autocomplete="username" placeholder="nombre@ejemplo.cl o +56 9 1234 5678" required>
+                  </div>
+                  <button type="submit" class="btn-editorial" id="btn-verify-access">Verificar acceso</button>
                 </div>
-                <button type="submit" class="btn-editorial" id="btn-verify-access">Verificar acceso</button>
-              </div>
-            </form>
+              </form>
+            </div>
 
             <div class="verify-feedback" id="verify-success" hidden></div>
 
             <div class="soft-notice" id="verify-not-found" hidden>
-              No encontramos ese correo en nuestra agenda activa. Si cambiaste de correo o es tu primera consulta, puedes completar la
+              No encontramos ese correo o teléfono en nuestra agenda activa. Si cambiaste de datos o es tu primera consulta, puedes completar la
               <button type="button" class="inline-link-btn" id="btn-switch-to-new">solicitud de admisión aquí →</button>
             </div>
           </div>
 
-          <!-- Paso II · Calendario editorial -->
+          <!-- Paso II · Tus próximas sesiones + Calendario editorial -->
           <div class="flow-step" id="step-calendar" hidden>
+            <!-- Bloque dinámico: Mis horas agendadas -->
+            <div class="upcoming-sessions" id="upcoming-sessions" hidden>
+              <h4 class="upcoming-title">Tus próximas sesiones</h4>
+              <div class="session-list" id="upcoming-sessions-list"></div>
+              <div class="verify-feedback" id="session-action-feedback" hidden></div>
+            </div>
+
             <div class="step-header">
               <span class="step-roman">II.</span>
-              <h3 class="step-title">Elige día y hora</h3>
+              <h3 class="step-title" id="calendar-step-title">Elige día y hora</h3>
             </div>
-            <p class="step-desc">Solo aparecen clicables los días con horas reales disponibles. Los horarios se expresan según la referencia <strong>America/Santiago</strong>.</p>
+            <p class="step-desc">Solo aparecen clicables los días con horas reales disponibles. Los horarios ocupados se bloquean para todos los servicios según la referencia <strong>America/Santiago</strong>.</p>
+
+            <div class="reschedule-banner" id="reschedule-banner" hidden>
+              <span id="reschedule-banner-text">Reagendando tu sesión.</span>
+              <button type="button" class="inline-link-btn" id="btn-cancel-reschedule">Cancelar cambio</button>
+            </div>
 
             <div class="calendar-layout">
               <div class="calendar-panel">
@@ -160,6 +180,11 @@
               </div>
             </div>
 
+            <div class="reschedule-confirm-row" id="reschedule-confirm-row" hidden>
+              <button type="button" class="btn-editorial" id="btn-confirm-reschedule" disabled>Confirmar nuevo horario →</button>
+              <span class="validation-hint" id="reschedule-hint">Elige un nuevo día y bloque horario para confirmar el cambio sin volver a pagar.</span>
+            </div>
+
             <div class="modality-row" id="modality-row" hidden>
               <div class="field-group">
                 <label for="booking-modality">Modalidad de la sesión</label>
@@ -170,7 +195,11 @@
             <!-- Campos condicionales: SOLO para Lectura de Carta Natal -->
             <div class="natal-fields" id="natal-fields" hidden>
               <div class="natal-fields-title">Datos natales requeridos para la lectura</div>
-              <div class="field-grid">
+              <label class="natal-toggle" for="natal-already-sent">
+                <input type="checkbox" id="natal-already-sent">
+                <span>Alejandra ya tiene mis datos de nacimiento de una lectura anterior</span>
+              </label>
+              <div class="field-grid natal-inputs-wrap" id="natal-inputs-wrap">
                 <div class="field-group">
                   <label for="natal-date">Fecha de nacimiento</label>
                   <input type="date" id="natal-date">
@@ -223,7 +252,7 @@
                 <span class="summary-value" id="sum-modality">—</span>
               </div>
               <div class="summary-row">
-                <span class="summary-label">Correo confirmado</span>
+                <span class="summary-label">Consultante identificado</span>
                 <span class="summary-value" id="sum-email">—</span>
               </div>
               <div class="summary-row">
@@ -253,11 +282,11 @@
 
           <!-- Confirmación final Camino A -->
           <div class="confirmation-panel" id="returning-confirmation" hidden>
-            <span class="confirmation-kicker">Reserva confirmada (simulación)</span>
+            <span class="confirmation-kicker">Reserva confirmada (prueba local)</span>
             <h3>Tu hora quedó registrada</h3>
-            <p>Gracias. En la versión conectada a Flow y Cal.com recibirás un correo con el enlace de reunión, las instrucciones de reagendamiento hasta 24 horas antes y tu Boleta Electrónica SII.</p>
+            <p>Gracias. Tu sesión ya figura en «Tus próximas sesiones» y el bloque horario quedó reservado para evitar cruces. Podrás reagendar o cancelar hasta 24 horas antes del encuentro.</p>
             <div class="confirmation-meta" id="returning-confirmation-meta"></div>
-            <button type="button" class="btn-editorial-outline" id="btn-new-booking">Hacer otra reserva</button>
+            <button type="button" class="btn-editorial-outline" id="btn-new-booking">Volver a la agenda</button>
           </div>
         </div>
 
@@ -318,9 +347,21 @@
         </button>
 
         <div class="test-drawer-body" id="test-drawer-body" hidden>
-          <p class="test-drawer-note">Este panel existe solo en esta versión de prueba para validar el recorrido completo sin backend. Al autorizar una solicitud, ese correo queda habilitado de inmediato en el Camino A («Ya he trabajado con Alejandra»).</p>
-          <div id="admissions-list-container"></div>
-          <div class="seed-list" id="authorized-emails-summary"></div>
+          <div class="drawer-tabs" role="tablist" aria-label="Secciones de revisión de prueba">
+            <button type="button" class="drawer-tab is-active" role="tab" id="dtab-admissions" aria-selected="true" aria-controls="dpanel-admissions">Solicitudes de admisión</button>
+            <button type="button" class="drawer-tab" role="tab" id="dtab-bookings" aria-selected="false" aria-controls="dpanel-bookings">Horas agendadas</button>
+          </div>
+
+          <div class="drawer-tabpanel" id="dpanel-admissions" role="tabpanel" aria-labelledby="dtab-admissions">
+            <p class="test-drawer-note">Este panel existe solo en esta versión de prueba para validar el recorrido completo sin backend. Al autorizar una solicitud, quedan habilitados tanto su correo como su WhatsApp (si lo ingresó) en el Camino A.</p>
+            <div id="admissions-list-container"></div>
+            <div class="seed-list" id="authorized-emails-summary"></div>
+          </div>
+
+          <div class="drawer-tabpanel" id="dpanel-bookings" role="tabpanel" aria-labelledby="dtab-bookings" hidden>
+            <p class="test-drawer-note">Citas registradas actualmente en este navegador. Si una cita tiene menos de 24 horas y está bloqueada para el consultante, puedes autorizar una excepción desde aquí.</p>
+            <div id="bookings-list-container"></div>
+          </div>
         </div>
       </section>
     </div>
@@ -366,7 +407,6 @@
     (function () {
       'use strict';
 
-      // Tagline del footer desde data/content.js si existe
       if (window.NA_CONTENT && window.NA_CONTENT.site) {
         const footerTagline = document.querySelector('#footer-tagline');
         if (footerTagline && window.NA_CONTENT.site.footerTagline) {
@@ -374,7 +414,6 @@
         }
       }
 
-      // Menú móvil
       const menuToggle = document.querySelector('#menu-toggle');
       const mainNav = document.querySelector('#main-nav');
       if (menuToggle && mainNav) {
@@ -390,9 +429,8 @@
       const state = {
         serviceId: null,
         activeTab: 'returning',
-        verifiedEmail: '',
-        lastTriedEmail: '',
-        authorized: false,
+        verifiedClient: null,
+        lastTriedIdentifier: '',
         monthKey: null,
         monthData: null,
         selectedDate: null,
@@ -401,10 +439,11 @@
         modality: '',
         policyAccepted: false,
         paymentOrigin: 'Chile: Webpay / Transferencia',
-        revealedReasons: new Set()
+        reschedulingBooking: null,
+        revealedReasons: new Set(),
+        activeDrawerTab: 'admissions'
       };
 
-      // Zona horaria detectada del navegador con referencia America/Santiago
       const detectedTz = (() => {
         try {
           return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Santiago';
@@ -431,6 +470,12 @@
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
       }
+      function formatHoursLabel(hours) {
+        const rounded = Math.max(0, Math.round(hours));
+        if (rounded < 1) return 'menos de 1 hora';
+        if (rounded === 1) return 'aprox. 1 hora';
+        return `aprox. ${rounded} horas`;
+      }
 
       // Referencias DOM
       const blockAccess = document.querySelector('#block-access');
@@ -442,6 +487,10 @@
       const panelReturning = document.querySelector('#panel-returning');
       const panelNew = document.querySelector('#panel-new');
 
+      const rememberedBar = document.querySelector('#remembered-bar');
+      const rememberedLabel = document.querySelector('#remembered-label');
+      const btnChangeAccount = document.querySelector('#btn-change-account');
+      const verifyFormWrap = document.querySelector('#verify-form-wrap');
       const verifyForm = document.querySelector('#verify-email-form');
       const verifyInput = document.querySelector('#verify-email-input');
       const verifyBtn = document.querySelector('#btn-verify-access');
@@ -451,11 +500,23 @@
 
       const stepVerify = document.querySelector('#step-verify');
       const stepCalendar = document.querySelector('#step-calendar');
+      const calendarStepTitle = document.querySelector('#calendar-step-title');
       const stepPolicy = document.querySelector('#step-policy');
       const stepPayment = document.querySelector('#step-payment');
       const returningConfirmation = document.querySelector('#returning-confirmation');
       const returningConfirmationMeta = document.querySelector('#returning-confirmation-meta');
       const btnNewBooking = document.querySelector('#btn-new-booking');
+
+      const upcomingSessionsWrap = document.querySelector('#upcoming-sessions');
+      const upcomingSessionsList = document.querySelector('#upcoming-sessions-list');
+      const sessionActionFeedback = document.querySelector('#session-action-feedback');
+
+      const rescheduleBanner = document.querySelector('#reschedule-banner');
+      const rescheduleBannerText = document.querySelector('#reschedule-banner-text');
+      const btnCancelReschedule = document.querySelector('#btn-cancel-reschedule');
+      const rescheduleConfirmRow = document.querySelector('#reschedule-confirm-row');
+      const btnConfirmReschedule = document.querySelector('#btn-confirm-reschedule');
+      const rescheduleHint = document.querySelector('#reschedule-hint');
 
       const calMonthLabel = document.querySelector('#cal-month-label');
       const calPrevBtn = document.querySelector('#cal-prev-month');
@@ -469,6 +530,8 @@
       const modalityRow = document.querySelector('#modality-row');
       const modalitySelect = document.querySelector('#booking-modality');
       const natalFields = document.querySelector('#natal-fields');
+      const natalAlreadySent = document.querySelector('#natal-already-sent');
+      const natalInputsWrap = document.querySelector('#natal-inputs-wrap');
       const natalDate = document.querySelector('#natal-date');
       const natalTime = document.querySelector('#natal-time');
       const natalPlace = document.querySelector('#natal-place');
@@ -496,7 +559,12 @@
 
       const toggleTestDrawer = document.querySelector('#toggle-test-drawer');
       const testDrawerBody = document.querySelector('#test-drawer-body');
+      const dtabAdmissions = document.querySelector('#dtab-admissions');
+      const dtabBookings = document.querySelector('#dtab-bookings');
+      const dpanelAdmissions = document.querySelector('#dpanel-admissions');
+      const dpanelBookings = document.querySelector('#dpanel-bookings');
       const admissionsListContainer = document.querySelector('#admissions-list-container');
+      const bookingsListContainer = document.querySelector('#bookings-list-container');
       const authorizedEmailsSummary = document.querySelector('#authorized-emails-summary');
 
       timezoneNote.textContent = detectedTz === 'America/Santiago'
@@ -507,6 +575,25 @@
         return state.serviceId ? api.SERVICES[state.serviceId] : null;
       }
 
+      function updateNatalVisibility() {
+        const service = getCurrentService();
+        const isRescheduling = Boolean(state.reschedulingBooking);
+        const showBlock = Boolean(service && service.requiresNatalData && !isRescheduling);
+        natalFields.hidden = !showBlock;
+
+        if (!showBlock) {
+          return;
+        }
+
+        const alreadyHave = Boolean(natalAlreadySent.checked);
+        natalInputsWrap.hidden = alreadyHave;
+        if (alreadyHave) {
+          natalDate.value = '';
+          natalTime.value = '';
+          natalPlace.value = '';
+        }
+      }
+
       function updateServiceDependentFields() {
         const service = getCurrentService();
         if (!service) return;
@@ -514,26 +601,106 @@
         selectedSpaceName.textContent = service.name;
         selectedSpaceMeta.textContent = ` · ${service.duration} · ${service.priceLabel}`;
 
-        // Modalidades
         modalitySelect.innerHTML = service.modalities
           .map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`)
           .join('');
         state.modality = service.modalities[0];
-        modalityRow.hidden = service.modalities.length <= 1;
+        modalityRow.hidden = service.modalities.length <= 1 || Boolean(state.reschedulingBooking);
 
-        // Campos condicionales: solo Carta Natal
-        const showNatal = Boolean(service.requiresNatalData);
-        natalFields.hidden = !showNatal;
-        if (!showNatal) {
-          natalDate.value = '';
-          natalTime.value = '';
-          natalPlace.value = '';
-        }
-
+        updateNatalVisibility();
         updateSummary();
       }
 
-      function selectService(serviceId) {
+      function renderSessionUI() {
+        if (state.verifiedClient) {
+          rememberedLabel.textContent = state.verifiedClient.displayLabel;
+          rememberedBar.hidden = false;
+          verifyFormWrap.hidden = true;
+          verifyNotFound.hidden = true;
+          stepCalendar.hidden = false;
+        } else {
+          rememberedBar.hidden = true;
+          verifyFormWrap.hidden = false;
+          verifySuccess.hidden = true;
+          stepCalendar.hidden = true;
+          stepPolicy.hidden = true;
+          stepPayment.hidden = true;
+          upcomingSessionsWrap.hidden = true;
+        }
+      }
+
+      async function renderUpcomingSessions() {
+        if (!state.verifiedClient) {
+          upcomingSessionsWrap.hidden = true;
+          return;
+        }
+        const bookings = await api.getClientBookings(state.verifiedClient);
+        if (!bookings.length) {
+          upcomingSessionsWrap.hidden = true;
+          upcomingSessionsList.innerHTML = '';
+          return;
+        }
+
+        upcomingSessionsWrap.hidden = false;
+        upcomingSessionsList.innerHTML = bookings.map((item) => {
+          const disabledAttr = item.canModify ? '' : 'disabled';
+          const exceptionBadge = (! (item.hoursUntil >= 24) && item.exceptionApproved)
+            ? '<span class="session-exception-tag">Excepción autorizada por Alejandra</span>'
+            : '';
+          const lockNote = item.canModify
+            ? ''
+            : `<p class="policy-lock-note">Faltan menos de 24 horas para esta sesión (${escapeHtml(formatHoursLabel(item.hoursUntil))}). De acuerdo con la política acordada, el cambio autónomo ya no está disponible. Ante una emergencia excepcional, escribe directamente a Alejandra.</p>`;
+
+          return `
+            <article class="session-item" data-booking-card="${escapeHtml(item.bookingCode)}">
+              <div class="session-item-head">
+                <div>
+                  <div class="session-service">${escapeHtml(item.serviceName)}</div>
+                  <div class="session-meta">${escapeHtml(item.dateLabel)} · ${escapeHtml(item.time)} hrs (${escapeHtml(item.timezone)}) · ${escapeHtml(item.modality)}</div>
+                  ${exceptionBadge}
+                </div>
+                <div class="session-actions">
+                  <button type="button" class="table-btn" data-reschedule-code="${escapeHtml(item.bookingCode)}" ${disabledAttr}>Reagendar</button>
+                  <button type="button" class="table-btn" data-cancel-code="${escapeHtml(item.bookingCode)}" ${disabledAttr}>Cancelar</button>
+                </div>
+              </div>
+              ${lockNote}
+            </article>
+          `;
+        }).join('');
+      }
+
+      function exitRescheduleMode() {
+        state.reschedulingBooking = null;
+        rescheduleBanner.hidden = true;
+        rescheduleConfirmRow.hidden = true;
+        calendarStepTitle.textContent = 'Elige día y hora';
+        updateServiceDependentFields();
+      }
+
+      async function enterRescheduleMode(booking) {
+        state.reschedulingBooking = booking;
+        state.selectedDate = null;
+        state.selectedDateLabel = '';
+        state.selectedTime = null;
+        sessionActionFeedback.hidden = true;
+        stepPolicy.hidden = true;
+        stepPayment.hidden = true;
+        modalityRow.hidden = true;
+        natalFields.hidden = true;
+
+        calendarStepTitle.textContent = 'Elige el nuevo día y hora';
+        rescheduleBannerText.textContent = `Reagendando tu sesión de ${booking.serviceName} (actualmente ${booking.dateLabel} · ${booking.time} hrs). Sin cobro adicional.`;
+        rescheduleBanner.hidden = false;
+        rescheduleConfirmRow.hidden = false;
+        btnConfirmReschedule.disabled = true;
+        rescheduleHint.textContent = 'Elige un nuevo día y bloque horario para confirmar el cambio sin volver a pagar.';
+
+        await loadCalendar(state.monthKey || undefined);
+        rescheduleBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function selectService(serviceId, shouldScroll) {
         if (!api.SERVICES[serviceId]) return;
         const serviceChanged = state.serviceId !== serviceId;
         state.serviceId = serviceId;
@@ -551,6 +718,9 @@
         });
 
         blockAccess.hidden = false;
+        if (state.reschedulingBooking && serviceChanged) {
+          exitRescheduleMode();
+        }
         updateServiceDependentFields();
 
         if (serviceChanged) {
@@ -559,12 +729,16 @@
           state.selectedTime = null;
           returningConfirmation.hidden = true;
           stepVerify.hidden = false;
-          if (state.authorized) {
-            loadCalendar(state.monthKey || currentMonthKey());
+          renderSessionUI();
+          if (state.verifiedClient) {
+            renderUpcomingSessions();
+            loadCalendar(state.monthKey || undefined);
           }
         }
 
-        blockAccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (shouldScroll !== false) {
+          blockAccess.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
 
       function switchTab(tab) {
@@ -580,14 +754,15 @@
       }
 
       async function loadCalendar(monthKey) {
-        const service = getCurrentService();
-        if (!service) return;
+        const activeServiceId = state.reschedulingBooking
+          ? state.reschedulingBooking.serviceId
+          : (state.serviceId || 'biografico');
+        const excludeCode = state.reschedulingBooking ? state.reschedulingBooking.bookingCode : '';
 
         const targetKey = monthKey || currentMonthKey();
         calMonthLabel.textContent = 'Cargando...';
-        const data = await api.getAvailableSlots(service.id, targetKey);
+        const data = await api.getAvailableSlots(activeServiceId, targetKey, excludeCode);
 
-        // Si el mes actual no tiene días futuros disponibles, avanzar automáticamente al siguiente
         const hasAny = data.days.some((d) => d.available);
         if (!hasAny && targetKey === currentMonthKey() && !monthKey) {
           return loadCalendar(shiftMonthKey(targetKey, 1));
@@ -659,22 +834,35 @@
         state.selectedTime = null;
         renderCalendar();
         renderSlots();
-        stepPolicy.hidden = true;
-        stepPayment.hidden = true;
+
+        if (state.reschedulingBooking) {
+          btnConfirmReschedule.disabled = true;
+          rescheduleHint.textContent = 'Ahora elige un bloque horario disponible para confirmar el cambio.';
+        } else {
+          stepPolicy.hidden = true;
+          stepPayment.hidden = true;
+        }
         updateSummary();
       }
 
       function selectTime(time) {
         state.selectedTime = time;
         renderSlots();
-        stepPolicy.hidden = false;
-        stepPayment.hidden = false;
+
+        if (state.reschedulingBooking) {
+          btnConfirmReschedule.disabled = false;
+          rescheduleHint.textContent = `Nuevo horario seleccionado: ${state.selectedDateLabel} · ${time} hrs.`;
+        } else {
+          stepPolicy.hidden = false;
+          stepPayment.hidden = false;
+        }
         updateSummary();
       }
 
       function isNatalReady() {
         const service = getCurrentService();
         if (!service || !service.requiresNatalData) return true;
+        if (natalAlreadySent.checked) return true;
         return Boolean(natalDate.value && natalTime.value && natalPlace.value.trim());
       }
 
@@ -685,28 +873,36 @@
           ? `${state.selectedDateLabel} · ${state.selectedTime} hrs (America/Santiago)`
           : '—';
         sumModality.textContent = state.modality || (service ? service.modalityLabel : '—');
-        sumEmail.textContent = state.verifiedEmail || '—';
+        sumEmail.textContent = state.verifiedClient ? state.verifiedClient.displayLabel : '—';
         sumPrice.textContent = service ? service.priceLabel : '—';
 
         const natalOk = isNatalReady();
-        const ready = Boolean(service && state.authorized && state.selectedDate && state.selectedTime && state.policyAccepted && natalOk);
+        const ready = Boolean(
+          service
+          && !state.reschedulingBooking
+          && state.verifiedClient
+          && state.selectedDate
+          && state.selectedTime
+          && state.policyAccepted
+          && natalOk
+        );
         btnPayConfirm.disabled = !ready;
 
         if (!state.selectedDate || !state.selectedTime) {
           payValidationHint.textContent = 'Selecciona un día y una hora para continuar.';
         } else if (!natalOk) {
-          payValidationHint.textContent = 'Completa fecha, hora exacta y ciudad de nacimiento en el Paso II.';
+          payValidationHint.textContent = 'Completa fecha, hora exacta y ciudad de nacimiento, o indica que Alejandra ya tiene tus datos.';
         } else if (!state.policyAccepted) {
           payValidationHint.textContent = 'Acepta la política de 24 horas para continuar.';
         } else {
-          payValidationHint.textContent = 'Simulación lista: no se realizará ningún cobro real.';
+          payValidationHint.textContent = 'Confirmación local de prueba: no se realizará ningún cobro real.';
         }
       }
 
       // Eventos Bloque I
       document.querySelectorAll('[data-select-service]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectService(btn.getAttribute('data-select-service'));
+          selectService(btn.getAttribute('data-select-service'), true);
         });
       });
 
@@ -714,46 +910,134 @@
       tabReturning.addEventListener('click', () => switchTab('returning'));
       tabNew.addEventListener('click', () => switchTab('new'));
 
-      // Paso I · Verificar correo
+      // Paso I · Verificar correo o WhatsApp
       verifyForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const email = verifyInput.value.trim();
-        if (!email) return;
+        const identifier = verifyInput.value.trim();
+        if (!identifier) return;
 
-        state.lastTriedEmail = email;
+        state.lastTriedIdentifier = identifier;
         verifyBtn.disabled = true;
         verifyBtn.textContent = 'Verificando...';
         verifySuccess.hidden = true;
         verifyNotFound.hidden = true;
+        sessionActionFeedback.hidden = true;
 
-        const res = await api.checkClientStatus(email);
+        const res = await api.checkClientStatus(identifier);
 
         verifyBtn.disabled = false;
         verifyBtn.textContent = 'Verificar acceso';
 
         if (res.authorized) {
-          state.authorized = true;
-          state.verifiedEmail = res.email;
-          verifySuccess.textContent = `Acceso confirmado para ${res.email}. El calendario está disponible.`;
-          verifySuccess.hidden = false;
+          state.verifiedClient = res;
+          api.saveRememberedClient(res);
           returningConfirmation.hidden = true;
-          stepCalendar.hidden = false;
+          renderSessionUI();
+          verifySuccess.textContent = `Acceso confirmado para ${res.displayLabel}.`;
+          verifySuccess.hidden = false;
+          await renderUpcomingSessions();
           await loadCalendar(state.monthKey || undefined);
           updateSummary();
         } else {
-          state.authorized = false;
-          state.verifiedEmail = '';
-          stepCalendar.hidden = true;
-          stepPolicy.hidden = true;
-          stepPayment.hidden = true;
+          state.verifiedClient = null;
+          renderSessionUI();
           verifyNotFound.hidden = false;
         }
       });
 
+      btnChangeAccount.addEventListener('click', () => {
+        api.clearRememberedClient();
+        state.verifiedClient = null;
+        state.selectedDate = null;
+        state.selectedDateLabel = '';
+        state.selectedTime = null;
+        state.policyAccepted = false;
+        policyAccept.checked = false;
+        exitRescheduleMode();
+        sessionActionFeedback.hidden = true;
+        returningConfirmation.hidden = true;
+        verifyInput.value = '';
+        renderSessionUI();
+        verifyInput.focus();
+      });
+
       btnSwitchToNew.addEventListener('click', () => {
-        admEmail.value = state.lastTriedEmail || verifyInput.value.trim();
+        const tried = state.lastTriedIdentifier || verifyInput.value.trim();
+        if (tried.includes('@')) {
+          admEmail.value = tried;
+        } else {
+          admPhone.value = tried;
+        }
         switchTab('new');
         panelNew.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Acciones sobre "Tus próximas sesiones"
+      upcomingSessionsList.addEventListener('click', async (e) => {
+        const cancelBtn = e.target.closest('[data-cancel-code]');
+        if (cancelBtn) {
+          const code = cancelBtn.getAttribute('data-cancel-code');
+          cancelBtn.disabled = true;
+          cancelBtn.textContent = 'Cancelando...';
+          const res = await api.cancelBooking(code);
+          if (res.ok) {
+            sessionActionFeedback.textContent = `La sesión ${code} fue cancelada y el horario quedó liberado en la agenda.`;
+            sessionActionFeedback.hidden = false;
+            await renderUpcomingSessions();
+            await loadCalendar(state.monthKey || undefined);
+            renderBookingsDrawer();
+          } else {
+            cancelBtn.disabled = false;
+            cancelBtn.textContent = 'Cancelar';
+          }
+          return;
+        }
+
+        const reschBtn = e.target.closest('[data-reschedule-code]');
+        if (reschBtn) {
+          const code = reschBtn.getAttribute('data-reschedule-code');
+          const bookings = await api.getClientBookings(state.verifiedClient);
+          const target = bookings.find((b) => b.bookingCode === code);
+          if (target && target.canModify) {
+            await enterRescheduleMode(target);
+          }
+        }
+      });
+
+      btnCancelReschedule.addEventListener('click', async () => {
+        exitRescheduleMode();
+        state.selectedDate = null;
+        state.selectedDateLabel = '';
+        state.selectedTime = null;
+        await loadCalendar(state.monthKey || undefined);
+        updateSummary();
+      });
+
+      btnConfirmReschedule.addEventListener('click', async () => {
+        if (!state.reschedulingBooking || !state.selectedDate || !state.selectedTime) return;
+        btnConfirmReschedule.disabled = true;
+        btnConfirmReschedule.textContent = 'Guardando cambio...';
+
+        const code = state.reschedulingBooking.bookingCode;
+        const res = await api.rescheduleBooking(code, {
+          date: state.selectedDate,
+          dateLabel: state.selectedDateLabel,
+          time: state.selectedTime
+        });
+
+        btnConfirmReschedule.textContent = 'Confirmar nuevo horario →';
+        if (res.ok) {
+          exitRescheduleMode();
+          state.selectedDate = null;
+          state.selectedDateLabel = '';
+          state.selectedTime = null;
+          sessionActionFeedback.textContent = `Tu sesión quedó reagendada para el ${res.booking.dateLabel} a las ${res.booking.time} hrs. Sin cobro adicional.`;
+          sessionActionFeedback.hidden = false;
+          await renderUpcomingSessions();
+          await loadCalendar(state.monthKey || undefined);
+          renderBookingsDrawer();
+          upcomingSessionsWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
 
       // Paso II · Calendario y horarios
@@ -786,6 +1070,11 @@
         updateSummary();
       });
 
+      natalAlreadySent.addEventListener('change', () => {
+        updateNatalVisibility();
+        updateSummary();
+      });
+
       [natalDate, natalTime, natalPlace].forEach((el) => {
         el.addEventListener('input', updateSummary);
         el.addEventListener('change', updateSummary);
@@ -797,7 +1086,7 @@
         updateSummary();
       });
 
-      // Paso IV · Origen de pago y confirmación simulada
+      // Paso IV · Origen de pago y confirmación
       document.querySelectorAll('input[name="payment-origin"]').forEach((radio) => {
         radio.addEventListener('change', () => {
           state.paymentOrigin = radio.value;
@@ -810,14 +1099,21 @@
 
       btnPayConfirm.addEventListener('click', async () => {
         const service = getCurrentService();
-        if (!service || btnPayConfirm.disabled) return;
+        if (!service || btnPayConfirm.disabled || !state.verifiedClient) return;
 
         btnPayConfirm.disabled = true;
-        btnPayConfirm.textContent = 'Confirmando pago simulado...';
+        btnPayConfirm.textContent = 'Confirmando reserva...';
+
+        const natalData = service.requiresNatalData
+          ? (natalAlreadySent.checked
+            ? { alreadyProvided: true }
+            : { date: natalDate.value, time: natalTime.value, place: natalPlace.value.trim() })
+          : null;
 
         const booking = await api.simulatePaymentAndBook({
           serviceId: service.id,
-          email: state.verifiedEmail,
+          email: state.verifiedClient.email,
+          phone: state.verifiedClient.phone,
           date: state.selectedDate,
           dateLabel: state.selectedDateLabel,
           time: state.selectedTime,
@@ -825,10 +1121,15 @@
           modality: state.modality || service.modalityLabel,
           paymentOrigin: state.paymentOrigin,
           policyAccepted: state.policyAccepted,
-          natalData: service.requiresNatalData
-            ? { date: natalDate.value, time: natalTime.value, place: natalPlace.value.trim() }
-            : null
+          natalData
         });
+
+        btnPayConfirm.textContent = 'Continuar al pago seguro →';
+        if (!booking.ok) {
+          payValidationHint.textContent = 'Ese bloque horario ya fue tomado. Elige otra hora.';
+          await loadCalendar(state.monthKey || undefined);
+          return;
+        }
 
         stepVerify.hidden = true;
         stepCalendar.hidden = true;
@@ -841,15 +1142,15 @@
           `<div><strong>Fecha y hora:</strong> ${escapeHtml(booking.dateLabel)} · ${escapeHtml(booking.time)} hrs (America/Santiago)</div>`,
           `<div><strong>Modalidad:</strong> ${escapeHtml(booking.modality)}</div>`,
           `<div><strong>Medio de pago elegido:</strong> ${escapeHtml(booking.paymentOrigin)}</div>`,
-          `<div><strong>Correo:</strong> ${escapeHtml(booking.email)}</div>`
+          `<div><strong>Consultante:</strong> ${escapeHtml(state.verifiedClient.displayLabel)}</div>`
         ].join('');
 
         returningConfirmation.hidden = false;
-        btnPayConfirm.textContent = 'Continuar al pago seguro →';
+        renderBookingsDrawer();
         returningConfirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
-      btnNewBooking.addEventListener('click', () => {
+      btnNewBooking.addEventListener('click', async () => {
         state.selectedDate = null;
         state.selectedDateLabel = '';
         state.selectedTime = null;
@@ -857,9 +1158,10 @@
         policyAccept.checked = false;
         returningConfirmation.hidden = true;
         stepVerify.hidden = false;
-        if (state.authorized) {
-          stepCalendar.hidden = false;
-          loadCalendar(state.monthKey || undefined);
+        renderSessionUI();
+        if (state.verifiedClient) {
+          await renderUpcomingSessions();
+          await loadCalendar(state.monthKey || undefined);
         }
         updateSummary();
       });
@@ -890,6 +1192,7 @@
           `<div><strong>Referencia de solicitud:</strong> ${escapeHtml(result.id)}</div>`,
           `<div><strong>Espacio consultado:</strong> ${escapeHtml(result.record.serviceName)}</div>`,
           `<div><strong>Correo de contacto:</strong> ${escapeHtml(result.record.email)}</div>`,
+          result.record.phone ? `<div><strong>WhatsApp:</strong> ${escapeHtml(result.record.phone)}</div>` : '',
           `<div><strong>Estado:</strong> Pendiente de lectura por Alejandra (sin hora reservada)</div>`
         ].join('');
         admissionConfirmation.hidden = false;
@@ -907,8 +1210,7 @@
       // Mini-panel de prueba para Alejandra
       function formatDateShort(iso) {
         try {
-          const d = new Date(iso);
-          return d.toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+          return new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
         } catch (_err) {
           return iso;
         }
@@ -916,20 +1218,22 @@
 
       function renderAdmissionsDrawer() {
         const list = api.getAdmissions();
-        const authorized = api.getAuthorizedEmails();
+        const authorized = api.getAuthorizedSummary();
 
         if (!list.length) {
           admissionsListContainer.innerHTML = '<p class="slots-empty">Aún no hay solicitudes nuevas guardadas en este navegador. Envía una desde la pestaña «Es mi primera consulta» para probar el flujo.</p>';
         } else {
           const rows = list.map((item) => {
-            const isApproved = item.status === 'approved' || authorized.includes(item.email);
+            const isApproved = item.status === 'approved';
             const isRevealed = state.revealedReasons.has(item.id);
+            const phoneMeta = item.phone ? `<br><span style="font-size: 0.75rem; color: var(--text-light);">${escapeHtml(item.phone)}</span>` : '';
 
             const mainRow = `
               <tr>
                 <td>
                   <strong>${escapeHtml(item.fullName)}</strong><br>
                   <span style="font-size: 0.75rem; color: var(--text-light);">${escapeHtml(item.email)}</span>
+                  ${phoneMeta}
                 </td>
                 <td>${escapeHtml(item.serviceName)}</td>
                 <td>${escapeHtml(formatDateShort(item.createdAt))}</td>
@@ -940,7 +1244,7 @@
                     </button>
                     ${isApproved
                       ? '<span class="status-approved">Acceso autorizado</span>'
-                      : `<button type="button" class="table-btn table-btn-primary" data-approve-email="${escapeHtml(item.email)}">Autorizar acceso a agenda</button>`
+                      : `<button type="button" class="table-btn table-btn-primary" data-approve-email="${escapeHtml(item.email)}" data-approve-phone="${escapeHtml(item.phone || '')}">Autorizar acceso a agenda</button>`
                     }
                   </div>
                 </td>
@@ -976,25 +1280,96 @@
           `;
         }
 
-        authorizedEmailsSummary.textContent = `Correos actualmente autorizados en este navegador: ${authorized.join(', ')}`;
+        authorizedEmailsSummary.textContent = `Consultantes autorizados en este navegador: ${authorized.join(' · ')}`;
+      }
+
+      function renderBookingsDrawer() {
+        const list = api.getAllBookings();
+        if (!list.length) {
+          bookingsListContainer.innerHTML = '<p class="slots-empty">No hay horas agendadas registradas.</p>';
+          return;
+        }
+
+        const rows = list.map((b) => {
+          let stateLabel = 'Cancelada';
+          let actionHtml = '—';
+          if (b.status === 'confirmed') {
+            if (b.hoursUntil >= 24) {
+              stateLabel = `Confirmada (${formatHoursLabel(b.hoursUntil)})`;
+            } else if (b.exceptionApproved) {
+              stateLabel = 'Excepción (<24h) autorizada';
+            } else {
+              stateLabel = `Bloqueada <24h (${formatHoursLabel(b.hoursUntil)})`;
+              actionHtml = `<button type="button" class="table-btn table-btn-primary" data-exception-code="${escapeHtml(b.bookingCode)}">Autorizar excepción (&lt;24h)</button>`;
+            }
+          }
+
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(b.bookingCode)}</strong><br>
+                <span style="font-size: 0.75rem; color: var(--text-light);">${escapeHtml(b.email || b.phone || '—')}</span>
+              </td>
+              <td>${escapeHtml(b.serviceName)}</td>
+              <td>${escapeHtml(b.dateLabel)} · ${escapeHtml(b.time)} hrs</td>
+              <td>${escapeHtml(stateLabel)}</td>
+              <td>${actionHtml}</td>
+            </tr>
+          `;
+        }).join('');
+
+        bookingsListContainer.innerHTML = `
+          <div class="admissions-table-wrap">
+            <table class="admissions-table">
+              <thead>
+                <tr>
+                  <th>Referencia</th>
+                  <th>Servicio</th>
+                  <th>Fecha y hora</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function switchDrawerTab(tab) {
+        state.activeDrawerTab = tab;
+        const isAdm = tab === 'admissions';
+        dtabAdmissions.classList.toggle('is-active', isAdm);
+        dtabAdmissions.setAttribute('aria-selected', String(isAdm));
+        dpanelAdmissions.hidden = !isAdm;
+
+        dtabBookings.classList.toggle('is-active', !isAdm);
+        dtabBookings.setAttribute('aria-selected', String(!isAdm));
+        dpanelBookings.hidden = isAdm;
+
+        if (isAdm) renderAdmissionsDrawer();
+        else renderBookingsDrawer();
       }
 
       toggleTestDrawer.addEventListener('click', () => {
         const willOpen = testDrawerBody.hidden;
         testDrawerBody.hidden = !willOpen;
         toggleTestDrawer.setAttribute('aria-expanded', String(willOpen));
-        if (willOpen) renderAdmissionsDrawer();
+        if (willOpen) {
+          renderAdmissionsDrawer();
+          renderBookingsDrawer();
+        }
       });
+
+      dtabAdmissions.addEventListener('click', () => switchDrawerTab('admissions'));
+      dtabBookings.addEventListener('click', () => switchDrawerTab('bookings'));
 
       admissionsListContainer.addEventListener('click', async (e) => {
         const revealBtn = e.target.closest('[data-toggle-reason]');
         if (revealBtn) {
           const id = revealBtn.getAttribute('data-toggle-reason');
-          if (state.revealedReasons.has(id)) {
-            state.revealedReasons.delete(id);
-          } else {
-            state.revealedReasons.add(id);
-          }
+          if (state.revealedReasons.has(id)) state.revealedReasons.delete(id);
+          else state.revealedReasons.add(id);
           renderAdmissionsDrawer();
           return;
         }
@@ -1002,12 +1377,36 @@
         const approveBtn = e.target.closest('[data-approve-email]');
         if (approveBtn) {
           const email = approveBtn.getAttribute('data-approve-email');
+          const phone = approveBtn.getAttribute('data-approve-phone');
           approveBtn.disabled = true;
           approveBtn.textContent = 'Autorizando...';
-          await api.approveClient(email);
+          await api.approveClient(email, phone);
           renderAdmissionsDrawer();
         }
       });
+
+      bookingsListContainer.addEventListener('click', async (e) => {
+        const exBtn = e.target.closest('[data-exception-code]');
+        if (!exBtn) return;
+        const code = exBtn.getAttribute('data-exception-code');
+        exBtn.disabled = true;
+        exBtn.textContent = 'Autorizando...';
+        await api.grantBookingException(code);
+        renderBookingsDrawer();
+        if (state.verifiedClient) {
+          await renderUpcomingSessions();
+        }
+      });
+
+      // Restaurar sesión recordada al cargar la página
+      const remembered = api.getRememberedClient();
+      if (remembered) {
+        state.verifiedClient = remembered;
+        selectService('biografico', false);
+        renderSessionUI();
+        renderUpcomingSessions();
+        loadCalendar();
+      }
     })();
   </script>
 </body>

@@ -9,7 +9,7 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    courses: 'na_courses_state_v1',
+    courses: 'na_courses_state_v2',
     enrollments: 'na_courses_enrollments_v1',
     applications: 'na_courses_applications_v1',
     waitlist: 'na_courses_waitlist_v1'
@@ -30,7 +30,7 @@
       ],
       priceLabel: '$XX.XXX CLP',
       priceSub: 'Pago único · o $XX.XXX USD fuera de Chile',
-      schedule: 'Martes 14 de abril, 2026 · 19:30 a 21:30 hrs (Chile)',
+      schedule: 'Martes 13 de abril, 2027 · 19:30 a 21:30 hrs (Chile)',
       duration: '6 semanas',
       modality: 'Online en vivo (Zoom) + grabaciones',
       material: 'Lecturas en PDF y registro de sesiones',
@@ -52,7 +52,7 @@
       ],
       priceLabel: '$XX.XXX CLP / mes',
       priceSub: '4 mensualidades · o equivalente en USD fuera de Chile',
-      schedule: 'Jueves 7 de mayo, 2026 · 19:00 a 21:30 hrs (Chile)',
+      schedule: 'Jueves 6 de mayo, 2027 · 19:00 a 21:30 hrs (Chile)',
       duration: '4 meses (16 sesiones)',
       modality: 'Online en vivo (Zoom) + laboratorios prácticos',
       material: 'Guías en PDF y certificado de participación',
@@ -74,7 +74,7 @@
       ],
       priceLabel: '$XX.XXX CLP',
       priceSub: 'Pago único · incluye cuaderno de trabajo y materiales',
-      schedule: 'Sábado 23 de mayo, 2026 · 10:00 a 14:00 hrs',
+      schedule: 'Sábado 22 de mayo, 2027 · 10:00 a 14:00 hrs',
       duration: 'Jornada intensiva (4 horas)',
       modality: 'Presencial · Espacio Providencia, Santiago',
       material: 'Cuaderno de trabajo, café y conversación',
