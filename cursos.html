@@ -4,229 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cursos y Talleres · Nueva Alejandría</title>
-  <meta name="description" content="Catálogo de cursos y talleres de Nueva Alejandría. Simbología, mitología, tarot y astrología humanista. Reserva tu cupo.">
-  
+  <meta name="description" content="Catálogo de cursos y talleres de Nueva Alejandría. Inscripción directa, admisión supervisada y lista de espera.">
+
   <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="stylesheet" href="./assets/styles.css">
-
-  <style>
-    /* Catálogo de Cursos */
-    .courses-list {
-      display: flex;
-      flex-direction: column;
-      gap: 50px;
-    }
-    .course-item-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 50px;
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 50px;
-      align-items: start;
-      position: relative;
-    }
-    .course-badge {
-      display: inline-block;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--teal);
-      background: transparent;
-      padding: 0;
-      border-radius: 0;
-      margin-bottom: 18px;
-    }
-    .course-item-card h2 {
-      font-family: var(--font-serif);
-      font-size: 2.125rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-    .course-item-card p {
-      font-family: var(--font-serif);
-      font-size: 1.1875rem;
-      line-height: 1.75;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-    .syllabus-box {
-      border-top: 1px solid var(--line);
-      padding-top: 20px;
-      margin-top: 20px;
-    }
-    .syllabus-box h4 {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-    .syllabus-box ol {
-      padding-left: 18px;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    /* Columna de reserva / precio */
-    .course-sidebar-card {
-      background: var(--paper-warm);
-      border: 1px solid var(--line);
-      padding: 36px 30px;
-    }
-    .course-price-box {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-    }
-    .course-price-box .price-num {
-      font-family: var(--font-serif);
-      font-size: 2.375rem;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1;
-      font-variant-numeric: oldstyle-nums;
-      font-feature-settings: "onum" 1;
-    }
-    .course-price-box .price-sub {
-      font-size: 0.75rem;
-      color: var(--text-light);
-      margin-top: 6px;
-    }
-    .specs-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 0.8125rem;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-    }
-    .specs-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .specs-list strong { color: var(--ink); }
-    .btn-primary,
-    .btn-reserve,
-    .btn-reserve-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      background: var(--ink);
-      color: #fff;
-      padding: 14px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      text-align: center;
-      border: 1px solid var(--ink);
-      border-radius: 0;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-primary:hover,
-      .btn-reserve:hover,
-      .btn-reserve-action:hover {
-        background: var(--teal);
-        border-color: var(--teal);
-        color: #fff;
-      }
-    }
-
-    /* Modales */
-    dialog {
-      width: min(720px, 94vw);
-      max-height: 90vh;
-      background: var(--paper-warm);
-    }
-    .modal-head { background: var(--paper-warm); }
-    .modal-head h3 { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); }
-    .modal-content-area { padding: 35px 30px; overflow-y: auto; max-height: calc(90vh - 130px); background: var(--paper-warm); }
-    .mockup-form { display: flex; flex-direction: column; gap: 18px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 0.75rem; font-weight: 600; color: var(--ink); }
-    .form-group input, .form-group select, .form-group textarea {
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      font: 0.875rem var(--font-sans);
-      color: var(--ink);
-      border-radius: 0;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-summary { background: var(--paper); border: 1px solid var(--line); padding: 18px; border-radius: 0; font-size: 0.8125rem; color: var(--text-muted); }
-    .form-summary strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 0.9375rem; font-family: var(--font-serif); }
-    .mockup-notice {
-      font-size: 0.75rem;
-      font-family: var(--font-serif);
-      font-style: italic;
-      color: var(--text-muted);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 8px 0;
-      background: transparent;
-    }
-    .btn-submit-form {
-      background: var(--ink);
-      color: #fff;
-      padding: 14px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      border: 1px solid var(--ink);
-      border-radius: 0;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .btn-submit-form:hover { background: var(--teal); border-color: var(--teal); }
-    }
-    .confirmation-state {
-      display: none;
-      text-align: center;
-      padding: 35px 20px;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), display 200ms allow-discrete;
-    }
-    .confirmation-state.is-visible {
-      display: block;
-      opacity: 1;
-      transform: none;
-    }
-    @starting-style {
-      .confirmation-state.is-visible {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-    }
-    .confirmation-icon {
-      font-size: 2rem;
-      color: var(--teal);
-      margin: 0 auto 16px;
-      line-height: 1;
-    }
-    .confirmation-state h4 { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
-    .confirmation-state p { font-size: 0.9375rem; line-height: 1.6; color: var(--text-muted); max-width: 460px; margin: 0 auto 25px; }
-
-    @media (max-width: 900px) {
-      .course-item-card { grid-template-columns: 1fr; padding: 35px 25px; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/courses.css">
 </head>
 <body>
 
@@ -238,7 +20,7 @@
         <span class="brand-subtitle">Escuela para lo humano</span>
       </div>
     </a>
-    
+
     <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -262,175 +44,37 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="courses-list" id="courses-list">
-        <!-- CURSO 01 -->
-        <article class="course-item-card">
-          <div>
-            <span class="course-badge">Online en Vivo · 6 Semanas</span>
-            <h2>El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia</h2>
-            <p>Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Revisamos cómo ciertas imágenes antiguas siguen describiendo con nitidez experiencias actuales.</p>
-            
-            <div class="syllabus-box">
-              <h4>Contenidos principales del programa:</h4>
-              <ol>
-                <li>Qué es un símbolo: diferencia entre signo, metáfora y arquetipo.</li>
-                <li>Lectura de relatos clásicos y motivos míticos recurrentes.</li>
-                <li>Los 22 Arcanos Mayores del Tarot como secuencia de aprendizaje vital.</li>
-                <li>Principios básicos del imaginario alquímico aplicados a la lectura biográfica.</li>
-              </ol>
-            </div>
+    <div class="courses-wrap">
+      <!-- CATÁLOGO DINÁMICO -->
+      <section aria-label="Catálogo de cursos y talleres">
+        <div class="courses-list" id="courses-list"></div>
+      </section>
+
+      <!-- BLOQUE EDITORIAL INTEGRADO DE INSCRIPCIÓN / POSTULACIÓN / LISTA DE ESPERA -->
+      <section class="course-action-section" id="course-action-section" hidden aria-live="polite">
+        <div class="course-action-panel" id="course-action-panel"></div>
+      </section>
+
+      <!-- MINI-PANEL DE PRUEBA PARA ALEJANDRA (colapsado por defecto) -->
+      <section class="test-drawer" aria-label="Simulador de gestión de cursos">
+        <button type="button" class="drawer-link-btn" id="toggle-test-drawer" aria-expanded="false" aria-controls="test-drawer-body">
+          Modo de prueba · Gestionar cursos y encuestas como Alejandra
+        </button>
+
+        <div class="test-drawer-body" id="test-drawer-body" hidden>
+          <div class="drawer-tabs" role="tablist" aria-label="Secciones de gestión de prueba">
+            <button type="button" class="drawer-tab is-active" role="tab" id="dtab-seats" aria-selected="true" aria-controls="dpanel-seats">Cupos e Inscritos</button>
+            <button type="button" class="drawer-tab" role="tab" id="dtab-apps" aria-selected="false" aria-controls="dpanel-apps">Postulaciones y Lista de Espera</button>
+            <button type="button" class="drawer-tab" role="tab" id="dtab-survey" aria-selected="false" aria-controls="dpanel-survey">Encuesta post-curso</button>
           </div>
 
-          <aside class="course-sidebar-card">
-            <div class="course-price-box">
-              <div class="price-num">$XX.XXX CLP</div>
-              <div class="price-sub">o $XX.XXX USD (estudiantes fuera de Chile)</div>
-            </div>
-            <ul class="specs-list">
-              <li>— <strong>Inicio:</strong> Martes 14 de Abril, 2026</li>
-              <li>— <strong>Horario:</strong> 19:30 a 21:30 hrs (Chile)</li>
-              <li>— <strong>Plataforma:</strong> Zoom en directo</li>
-              <li>— <strong>Material:</strong> Grabaciones y lecturas en PDF</li>
-              <li>— <strong>Cupos:</strong> 15 vacantes por cohorte</li>
-            </ul>
-            <button type="button" class="btn-reserve-action" data-course="El Lenguaje de los Símbolos" data-price="$XX.XXX CLP / $XX.XXX USD">Reservar cupo en taller ↗</button>
-          </aside>
-        </article>
-
-        <!-- CURSO 02 -->
-        <article class="course-item-card">
-          <div>
-            <span class="course-badge">Programa Cuatrimestral · 16 Sesiones</span>
-            <h2>Astrología Humanista: Lectura de la Carta Natal</h2>
-            <p>Formación progresiva para aprender a leer una carta natal desde sus bases. Partimos por signos, planetas y casas, y avanzamos hacia aspectos, tránsitos y conversación con casos reales.</p>
-            
-            <div class="syllabus-box">
-              <h4>Contenidos principales del programa:</h4>
-              <ol>
-                <li>Los 12 signos del zodíaco: elementos, modalidades y polaridades.</li>
-                <li>Planetas personales, sociales y transpersonales como funciones psíquicas.</li>
-                <li>Las 12 casas astrológicas y la lectura básica de aspectos.</li>
-                <li>Taller práctico: interpretación guiada de cartas natales reales.</li>
-              </ol>
-            </div>
-          </div>
-
-          <aside class="course-sidebar-card">
-            <div class="course-price-box">
-              <div class="price-num">$XX.XXX CLP</div>
-              <div class="price-sub">Facilidades en 3 cuotas o $XX.XXX USD</div>
-            </div>
-            <ul class="specs-list">
-              <li>— <strong>Inicio:</strong> Jueves 7 de Mayo, 2026</li>
-              <li>— <strong>Horario:</strong> 19:00 a 21:30 hrs (Chile)</li>
-              <li>— <strong>Duración:</strong> 4 meses completos</li>
-              <li>— <strong>Práctica:</strong> Ejercicios guiados con casos</li>
-              <li>— <strong>Certificado:</strong> Participación Nueva Alejandría</li>
-            </ul>
-            <button type="button" class="btn-reserve-action" data-course="Astrología Humanista: Carta Natal" data-price="$XX.XXX CLP / $XX.XXX USD">Reservar cupo en programa ↗</button>
-          </aside>
-        </article>
-
-        <!-- CURSO 03 -->
-        <article class="course-item-card">
-          <div>
-            <span class="course-badge">Jornada Presencial · Santiago de Chile</span>
-            <h2>Escritura y Biografía: Taller presencial de lectura de ciclos</h2>
-            <p>Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Pensado para ordenar un momento de cambio sin depender de pantallas ni respuestas rápidas.</p>
-            
-            <div class="syllabus-box">
-              <h4>Dinámicas de la jornada:</h4>
-              <ol>
-                <li>Introducción breve: cómo mirar una etapa vital como capítulo con contexto.</li>
-                <li>Ejercicios guiados de escritura biográfica en silencio.</li>
-                <li>Mapa de cierres, permanencias y decisiones en curso.</li>
-                <li>Conversación grupal de cierre en círculo reducido.</li>
-              </ol>
-            </div>
-          </div>
-
-          <aside class="course-sidebar-card">
-            <div class="course-price-box">
-              <div class="price-num">$XX.XXX CLP</div>
-              <div class="price-sub">Incluye cuaderno de trabajo y materiales</div>
-            </div>
-            <ul class="specs-list">
-              <li>— <strong>Fecha:</strong> Sábado 23 de Mayo, 2026</li>
-              <li>— <strong>Horario:</strong> 10:00 a 14:00 hrs</li>
-              <li>— <strong>Lugar:</strong> Espacio Providencia, Santiago</li>
-              <li>— <strong>Pausa:</strong> Café y conversación</li>
-              <li>— <strong>Cupos:</strong> 12 participantes presenciales</li>
-            </ul>
-            <button type="button" class="btn-reserve-action" data-course="Taller: Escritura y Biografía" data-price="$XX.XXX CLP">Reservar cupo presencial ↗</button>
-          </aside>
-        </article>
-      </div>
-    </section>
+          <div class="drawer-tabpanel" id="dpanel-seats" role="tabpanel" aria-labelledby="dtab-seats"></div>
+          <div class="drawer-tabpanel" id="dpanel-apps" role="tabpanel" aria-labelledby="dtab-apps" hidden></div>
+          <div class="drawer-tabpanel" id="dpanel-survey" role="tabpanel" aria-labelledby="dtab-survey" hidden></div>
+        </div>
+      </section>
+    </div>
   </main>
-
-  <!-- MODAL DE RESERVA -->
-  <dialog id="modal-reserve">
-    <div class="modal-head">
-      <h3>Reserva de Cupo · Taller</h3>
-      <button class="modal-close-btn" id="close-reserve" aria-label="Cerrar modal">×</button>
-    </div>
-    <div class="modal-content-area">
-      <div id="reserve-form-step">
-        <form class="mockup-form" id="course-reservation-form">
-          <div class="form-summary">
-            <span style="font-size: 12px; text-transform: uppercase; letter-spacing: .18em; color: var(--teal); font-weight: 700;">Curso seleccionado:</span>
-            <strong id="summary-course-name">El Lenguaje de los Símbolos</strong>
-            <div id="summary-course-price" style="font-size: 13px; color: var(--ink);">Valor: $XX.XXX CLP / $XX.XXX USD</div>
-          </div>
-
-          <div class="mockup-notice">
-            <span><strong>Demostración interactiva:</strong> Simula el registro del cupo para validar la experiencia de reserva.</span>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="res-name">Nombre completo</label>
-              <input type="text" id="res-name" required placeholder="Ej: Marcela Morales">
-            </div>
-            <div class="form-group">
-              <label for="res-email">Correo electrónico</label>
-              <input type="email" id="res-email" required placeholder="correo@ejemplo.com">
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label for="res-phone">Teléfono / WhatsApp</label>
-              <input type="tel" id="res-phone" placeholder="+56 9 8765 4321">
-            </div>
-            <div class="form-group">
-              <label for="res-payment">Medio de pago</label>
-              <select id="res-payment">
-                <option value="transfer">Transferencia bancaria (CLP)</option>
-                <option value="webpay">Webpay / Débito o Crédito</option>
-                <option value="paypal">PayPal internacional (USD)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="res-notes">Expectativa o motivación (Opcional)</label>
-            <textarea id="res-notes" rows="2" placeholder="¿Qué te motivó a inscribirte?"></textarea>
-          </div>
-
-          <button type="submit" class="btn-submit-form">Confirmar solicitud de cupo →</button>
-        </form>
-      </div>
-
-      <div class="confirmation-state" id="reserve-confirmation">
-        <div class="confirmation-icon">❦</div>
-        <h4>¡Reserva solicitada con éxito!</h4>
-        <p>Hemos simulado el registro para <strong id="confirmed-course-name"></strong>. En la versión final, el participante recibe confirmación instantánea por correo electrónico con los accesos.</p>
-        <button class="btn-primary" id="btn-finish-reserve" style="margin: auto; width: auto; padding: 12px 28px;">Entendido, cerrar ventana</button>
-      </div>
-    </div>
-  </dialog>
 
   <footer>
     <div class="footer-inner">
@@ -467,96 +111,704 @@
   </footer>
 
   <script src="./data/content.js"></script>
+  <script src="./js/courses-mock.js"></script>
   <script>
-    const c = window.NA_CONTENT;
-    if (c && c.cursos) {
-      const setText = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
-      setText('#cursos-banner-eyebrow', c.cursos.banner.eyebrow);
-      setText('#cursos-banner-title', c.cursos.banner.title);
-      setText('#cursos-banner-lead', c.cursos.banner.lead);
-      setText('#footer-tagline', c.site.footerTagline);
+    (function () {
+      'use strict';
 
-      const listEl = document.querySelector('#courses-list');
-      if (listEl && Array.isArray(c.cursos.items)) {
-        listEl.innerHTML = c.cursos.items.map(item => `
-          <article class="course-item-card">
+      // Banner y tagline desde data/content.js
+      if (window.NA_CONTENT) {
+        const setText = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+        if (window.NA_CONTENT.cursos && window.NA_CONTENT.cursos.banner) {
+          setText('#cursos-banner-eyebrow', window.NA_CONTENT.cursos.banner.eyebrow);
+          setText('#cursos-banner-title', window.NA_CONTENT.cursos.banner.title);
+          setText('#cursos-banner-lead', window.NA_CONTENT.cursos.banner.lead);
+        }
+        if (window.NA_CONTENT.site) {
+          setText('#footer-tagline', window.NA_CONTENT.site.footerTagline);
+        }
+      }
+
+      // Menú móvil
+      const menuToggle = document.querySelector('#menu-toggle');
+      const mainNav = document.querySelector('#main-nav');
+      if (menuToggle && mainNav) {
+        menuToggle.onclick = () => {
+          const isOpen = mainNav.classList.toggle('nav-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        };
+      }
+
+      const api = window.CoursesMock;
+      if (!api) return;
+
+      const state = {
+        courses: [],
+        selectedCourseId: null,
+        drawerOpen: false,
+        activeDrawerTab: 'seats',
+        surveyRating: null
+      };
+
+      const coursesListEl = document.querySelector('#courses-list');
+      const actionSection = document.querySelector('#course-action-section');
+      const actionPanel = document.querySelector('#course-action-panel');
+
+      const toggleDrawerBtn = document.querySelector('#toggle-test-drawer');
+      const drawerBody = document.querySelector('#test-drawer-body');
+      const dtabSeats = document.querySelector('#dtab-seats');
+      const dtabApps = document.querySelector('#dtab-apps');
+      const dtabSurvey = document.querySelector('#dtab-survey');
+      const dpanelSeats = document.querySelector('#dpanel-seats');
+      const dpanelApps = document.querySelector('#dpanel-apps');
+      const dpanelSurvey = document.querySelector('#dpanel-survey');
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDateShort(iso) {
+        try {
+          return new Date(iso).toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+        } catch (_err) {
+          return iso;
+        }
+      }
+
+      function getModeLabel(course) {
+        if (course.effectiveMode === 'direct') {
+          const word = course.seatsLeft === 1 ? 'CUPO DISPONIBLE' : 'CUPOS DISPONIBLES';
+          return `MODALIDAD A · INSCRIPCIÓN DIRECTA · ${course.seatsLeft} ${word}`;
+        }
+        if (course.effectiveMode === 'application') {
+          return 'MODALIDAD B · ADMISIÓN SUPERVISADA · REQUISITO PREVIO';
+        }
+        return 'CUPOS COMPLETOS · LISTA DE ESPERA ACTIVA';
+      }
+
+      function getButtonLabel(course) {
+        if (course.effectiveMode === 'direct') return 'Inscribirme →';
+        if (course.effectiveMode === 'application') return 'Postular a esta formación →';
+        return 'Unirme a la lista de espera →';
+      }
+
+      function renderCatalog() {
+        coursesListEl.innerHTML = state.courses.map((course) => {
+          const isSelected = state.selectedCourseId === course.id;
+          const isWaitlist = course.effectiveMode === 'waitlist';
+          const btnClass = isWaitlist ? 'btn-editorial-outline' : 'btn-editorial';
+
+          const prereqHtml = course.effectiveMode === 'application' && course.prerequisite
+            ? `<div class="prereq-box"><strong>Requisito de ingreso</strong>${escapeHtml(course.prerequisite)}</div>`
+            : '';
+
+          const noChargeHtml = course.effectiveMode === 'application'
+            ? '<div class="course-no-charge">Sin cobro al postular</div>'
+            : '';
+
+          const waitlistNoteHtml = isWaitlist
+            ? '<div class="waitlist-note">Aviso prioritario por correo si se libera un cupo o se abre una nueva edición.</div>'
+            : '';
+
+          const seatSpec = course.effectiveMode === 'direct'
+            ? `<li>— <strong>Cupos:</strong> ${course.seatsLeft} disponibles de ${course.maxSeats}</li>`
+            : course.effectiveMode === 'application'
+              ? `<li>— <strong>Vacantes del grupo:</strong> ${course.maxSeats} participantes (${course.seatsLeft} por asignar)</li>`
+              : `<li>— <strong>Estado:</strong> Grupo completo (${course.maxSeats}/${course.maxSeats})</li>`;
+
+          return `
+            <article class="course-item-card${isSelected ? ' is-selected' : ''}" data-course-card="${escapeHtml(course.id)}">
+              <div>
+                <span class="course-mode-label${isWaitlist ? ' is-waitlist' : ''}">${escapeHtml(getModeLabel(course))}</span>
+                <h2>${escapeHtml(course.title)}</h2>
+                <p>${escapeHtml(course.description)}</p>
+                ${prereqHtml}
+                <div class="syllabus-box">
+                  <h4>${escapeHtml(course.syllabusTitle)}</h4>
+                  <ol>
+                    ${course.syllabus.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
+                  </ol>
+                </div>
+              </div>
+
+              <aside class="course-sidebar-card">
+                <div class="course-price-box">
+                  <div class="price-num">${escapeHtml(course.priceLabel)}</div>
+                  <div class="price-sub">${escapeHtml(course.priceSub)}</div>
+                  ${noChargeHtml}
+                </div>
+                <ul class="specs-list">
+                  <li>— <strong>Fecha:</strong> ${escapeHtml(course.schedule)}</li>
+                  <li>— <strong>Duración:</strong> ${escapeHtml(course.duration)}</li>
+                  <li>— <strong>Modalidad:</strong> ${escapeHtml(course.modality)}</li>
+                  <li>— <strong>Material:</strong> ${escapeHtml(course.material)}</li>
+                  ${seatSpec}
+                </ul>
+                ${waitlistNoteHtml}
+                <button type="button" class="${btnClass}" data-open-course="${escapeHtml(course.id)}">${escapeHtml(getButtonLabel(course))}</button>
+              </aside>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderActionPanel(course) {
+        if (!course) {
+          actionSection.hidden = true;
+          actionPanel.innerHTML = '';
+          return;
+        }
+
+        const headerHtml = `
+          <div class="action-header">
             <div>
-              <span class="course-badge">${item.badge}</span>
-              <h2>${item.title}</h2>
-              <p>${item.description}</p>
-              <div class="syllabus-box">
-                <h4>${item.syllabusTitle}</h4>
-                <ol>
-                  ${item.syllabus.map(line => `<li>${line}</li>`).join('')}
-                </ol>
+              <span class="action-kicker">${escapeHtml(getModeLabel(course))}</span>
+              <h2 class="action-title">${escapeHtml(course.title)}</h2>
+              <p class="action-subtitle">${escapeHtml(course.schedule)} · ${escapeHtml(course.modality)}</p>
+            </div>
+            <button type="button" class="inline-link-btn" id="btn-close-action">Cerrar panel</button>
+          </div>
+        `;
+
+        if (course.effectiveMode === 'direct') {
+          actionPanel.innerHTML = `
+            ${headerHtml}
+            <div class="summary-bar">
+              <div class="summary-bar-item">
+                <span>Modalidad</span>
+                <strong>Inscripción directa</strong>
+              </div>
+              <div class="summary-bar-item">
+                <span>Cupos disponibles</span>
+                <strong>${course.seatsLeft} de ${course.maxSeats}</strong>
+              </div>
+              <div class="summary-bar-item">
+                <span>Valor</span>
+                <strong>${escapeHtml(course.priceLabel)}</strong>
               </div>
             </div>
-            <aside class="course-sidebar-card">
-              <div class="course-price-box">
-                <div class="price-num">${item.priceClp}</div>
-                <div class="price-sub">${item.priceSub}</div>
+
+            <div class="hold-notice">Al pasar al pago, tu cupo queda reservado temporalmente por 15 minutos para evitar sobreinscripciones.</div>
+
+            <form id="direct-enroll-form">
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="dir-name">Nombre y apellido</label>
+                  <input type="text" id="dir-name" required placeholder="Tu nombre completo">
+                </div>
+                <div class="field-group">
+                  <label for="dir-email">Correo electrónico</label>
+                  <input type="email" id="dir-email" required placeholder="correo@ejemplo.cl">
+                </div>
+                <div class="field-group is-full">
+                  <label for="dir-phone">Teléfono / WhatsApp <span class="field-optional">(opcional)</span></label>
+                  <input type="tel" id="dir-phone" placeholder="+56 9 0000 0000">
+                </div>
               </div>
-              <ul class="specs-list">
-                ${item.specs.map(s => `<li>— <strong>${s.label}:</strong> ${s.value}</li>`).join('')}
-              </ul>
-              <button type="button" class="btn-reserve-action" data-course="${item.modalCourseName}" data-price="${item.priceModal}">${item.ctaLabel}</button>
-            </aside>
-          </article>
-        `).join('');
+
+              <label class="consent-label" for="dir-consent">
+                <input type="checkbox" id="dir-consent">
+                <span>Deseo recibir avisos sobre próximos cursos y actividades de Nueva Alejandría</span>
+              </label>
+
+              <div class="payment-block">
+                <span class="payment-label">Origen del pago</span>
+                <div class="origin-selector" role="radiogroup" aria-label="Origen del pago">
+                  <label class="origin-option is-selected">
+                    <input type="radio" name="course-payment-origin" value="Chile: Webpay / Transferencia" checked>
+                    <span>Chile: Webpay / Transferencia</span>
+                  </label>
+                  <label class="origin-option">
+                    <input type="radio" name="course-payment-origin" value="Extranjero: Tarjeta USD">
+                    <span>Extranjero: Tarjeta USD</span>
+                  </label>
+                </div>
+                <p class="dte-note">Se emite Boleta Electrónica Exenta (DTE 41) automáticamente al confirmarse el pago.</p>
+                <button type="submit" class="btn-editorial is-inline" id="btn-submit-direct">Confirmar inscripción y pagar →</button>
+              </div>
+            </form>
+          `;
+        } else if (course.effectiveMode === 'application') {
+          actionPanel.innerHTML = `
+            ${headerHtml}
+            <div class="hold-notice">Alejandra revisa los antecedentes de cada postulación antes de confirmar el ingreso. Enviar este formulario no genera ningún cobro ni reserva automática de cupo.</div>
+
+            <form id="application-form">
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="app-name">Nombre y apellido</label>
+                  <input type="text" id="app-name" required placeholder="Tu nombre completo">
+                </div>
+                <div class="field-group">
+                  <label for="app-email">Correo electrónico</label>
+                  <input type="email" id="app-email" required placeholder="correo@ejemplo.cl">
+                </div>
+                <div class="field-group is-full">
+                  <label for="app-phone">Teléfono / WhatsApp <span class="field-optional">(opcional)</span></label>
+                  <input type="tel" id="app-phone" placeholder="+56 9 0000 0000">
+                </div>
+                <div class="field-group is-full">
+                  <label for="app-background">Antecedentes o conocimientos previos en el tema</label>
+                  <textarea id="app-background" required placeholder="Cuéntanos brevemente qué has leído, cursado o practicado antes."></textarea>
+                </div>
+                <div class="field-group is-full">
+                  <label for="app-motivation">Motivación breve</label>
+                  <textarea id="app-motivation" required placeholder="¿Qué esperas trabajar o profundizar en esta formación?"></textarea>
+                </div>
+              </div>
+
+              <div class="action-submit-row">
+                <button type="submit" class="btn-editorial is-inline" id="btn-submit-app">Enviar postulación →</button>
+              </div>
+            </form>
+          `;
+        } else {
+          actionPanel.innerHTML = `
+            ${headerHtml}
+            <div class="hold-notice">Los cupos de esta edición están completos. Deja tu correo para recibir aviso prioritario si se libera una vacante o se abre una próxima fecha.</div>
+
+            <form id="waitlist-form">
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="wl-name">Nombre y apellido</label>
+                  <input type="text" id="wl-name" required placeholder="Tu nombre completo">
+                </div>
+                <div class="field-group">
+                  <label for="wl-email">Correo electrónico</label>
+                  <input type="email" id="wl-email" required placeholder="correo@ejemplo.cl">
+                </div>
+              </div>
+
+              <div class="action-submit-row">
+                <button type="submit" class="btn-editorial is-inline" id="btn-submit-wl">Avisarme si se libera un cupo →</button>
+              </div>
+            </form>
+          `;
+        }
+
+        actionSection.hidden = false;
+        wireActionPanelEvents(course);
       }
-    }
 
-    const menuToggle = document.querySelector('#menu-toggle');
-    const mainNav = document.querySelector('#main-nav');
-    if (menuToggle && mainNav) {
-      menuToggle.onclick = () => {
-        const isOpen = mainNav.classList.toggle('nav-open');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-      };
-    }
+      function renderConfirmation(kicker, title, paragraph, metaLines) {
+        actionPanel.innerHTML = `
+          <div class="confirmation-panel">
+            <span class="confirmation-kicker">${escapeHtml(kicker)}</span>
+            <h3>${escapeHtml(title)}</h3>
+            <p>${escapeHtml(paragraph)}</p>
+            <div class="confirmation-meta">
+              ${metaLines.map((line) => `<div>${line}</div>`).join('')}
+            </div>
+            <button type="button" class="btn-editorial-outline is-inline" id="btn-back-to-catalog">Volver al catálogo</button>
+          </div>
+        `;
+        const backBtn = document.querySelector('#btn-back-to-catalog');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            state.selectedCourseId = null;
+            actionSection.hidden = true;
+            renderCatalog();
+            coursesListEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
 
-    const modalReserve = document.querySelector('#modal-reserve');
-    const closeReserveBtn = document.querySelector('#close-reserve');
-    const reserveForm = document.querySelector('#course-reservation-form');
-    const reserveFormStep = document.querySelector('#reserve-form-step');
-    const reserveConfirmation = document.querySelector('#reserve-confirmation');
-    const btnFinishReserve = document.querySelector('#btn-finish-reserve');
-    const summaryCourseName = document.querySelector('#summary-course-name');
-    const summaryCoursePrice = document.querySelector('#summary-course-price');
-    const confirmedCourseName = document.querySelector('#confirmed-course-name');
+      function wireActionPanelEvents(course) {
+        const closeBtn = document.querySelector('#btn-close-action');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => {
+            state.selectedCourseId = null;
+            actionSection.hidden = true;
+            renderCatalog();
+          });
+        }
 
-    const coursesList = document.querySelector('#courses-list');
-    if (coursesList && modalReserve) {
-      coursesList.addEventListener('click', (e) => {
-        const btn = e.target.closest('.btn-reserve-action');
+        // Selector de origen de pago (Modalidad A)
+        document.querySelectorAll('input[name="course-payment-origin"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            document.querySelectorAll('.origin-option').forEach((opt) => {
+              const input = opt.querySelector('input[type="radio"]');
+              opt.classList.toggle('is-selected', Boolean(input && input.checked));
+            });
+          });
+        });
+
+        // Envío Modalidad A
+        const directForm = document.querySelector('#direct-enroll-form');
+        if (directForm) {
+          directForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.querySelector('#btn-submit-direct');
+            const selectedOrigin = document.querySelector('input[name="course-payment-origin"]:checked');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Confirmando inscripción...';
+
+            const res = await api.reserveSeatAndPay(course.id, {
+              fullName: document.querySelector('#dir-name').value,
+              email: document.querySelector('#dir-email').value,
+              phone: document.querySelector('#dir-phone').value,
+              marketingConsent: document.querySelector('#dir-consent').checked,
+              paymentOrigin: selectedOrigin ? selectedOrigin.value : 'Chile: Webpay / Transferencia'
+            });
+
+            if (!res.ok) {
+              await refreshAll();
+              const refreshed = state.courses.find((c) => c.id === course.id);
+              renderActionPanel(refreshed);
+              return;
+            }
+
+            await refreshAll();
+            const nextNote = res.seatsLeft === 0
+              ? 'Este curso completó sus cupos y pasó automáticamente a lista de espera.'
+              : `Quedan ${res.seatsLeft} cupo(s) disponibles en esta edición.`;
+
+            renderConfirmation(
+              'Inscripción confirmada (simulación)',
+              'Tu cupo quedó registrado',
+              'Recibirás un correo de bienvenida con el detalle del curso, las lecturas iniciales y el enlace de Zoom antes del inicio de clases.',
+              [
+                `<strong>Código de inscripción:</strong> ${escapeHtml(res.bookingCode)}`,
+                `<strong>Curso:</strong> ${escapeHtml(res.course.title)}`,
+                `<strong>Participante:</strong> ${escapeHtml(res.enrollment.fullName)} (${escapeHtml(res.enrollment.email)})`,
+                `<strong>Medio de pago:</strong> ${escapeHtml(res.enrollment.paymentOrigin)}`,
+                `<strong>Documento tributario:</strong> ${escapeHtml(res.enrollment.dteType)}`,
+                `<strong>Cupos restantes:</strong> ${escapeHtml(nextNote)}`
+              ]
+            );
+            actionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        // Envío Modalidad B
+        const appForm = document.querySelector('#application-form');
+        if (appForm) {
+          appForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.querySelector('#btn-submit-app');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando postulación...';
+
+            const res = await api.submitApplication(course.id, {
+              fullName: document.querySelector('#app-name').value,
+              email: document.querySelector('#app-email').value,
+              phone: document.querySelector('#app-phone').value,
+              background: document.querySelector('#app-background').value,
+              motivation: document.querySelector('#app-motivation').value
+            });
+
+            await refreshAll();
+            renderConfirmation(
+              'Postulación recibida',
+              'Gracias por enviar tus antecedentes',
+              'Alejandra leerá tu postulación personalmente y te responderá por correo. No se realizó ningún cobro ni se ha reservado un cupo todavía.',
+              [
+                `<strong>Referencia de postulación:</strong> ${escapeHtml(res.id)}`,
+                `<strong>Formación:</strong> ${escapeHtml(res.application.courseTitle)}`,
+                `<strong>Correo de contacto:</strong> ${escapeHtml(res.application.email)}`,
+                '<strong>Estado:</strong> En revisión por Alejandra (sin cobro)'
+              ]
+            );
+            actionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+
+        // Envío Lista de Espera
+        const wlForm = document.querySelector('#waitlist-form');
+        if (wlForm) {
+          wlForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.querySelector('#btn-submit-wl');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registrando...';
+
+            const res = await api.joinWaitlist(course.id, {
+              fullName: document.querySelector('#wl-name').value,
+              email: document.querySelector('#wl-email').value
+            });
+
+            await refreshAll();
+            renderConfirmation(
+              'Lista de espera confirmada',
+              'Quedaste registrado con aviso prioritario',
+              'Si se libera un cupo o se abre una nueva edición de este taller, te escribiremos antes de anunciar la apertura general.',
+              [
+                `<strong>Referencia:</strong> ${escapeHtml(res.id)}`,
+                `<strong>Taller:</strong> ${escapeHtml(res.entry.courseTitle)}`,
+                `<strong>Posición actual en espera:</strong> #${res.position}`,
+                `<strong>Correo:</strong> ${escapeHtml(res.entry.email)}`
+              ]
+            );
+            actionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        }
+      }
+
+      // Render del mini-panel de prueba para Alejandra
+      function renderDrawerSeats() {
+        const enrollments = api.getEnrollments();
+        const rows = state.courses.map((course) => {
+          const modeTxt = course.effectiveMode === 'direct'
+            ? 'Modalidad A'
+            : course.effectiveMode === 'application'
+              ? 'Modalidad B'
+              : 'Lista de espera';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(course.title)}</strong></td>
+              <td>${escapeHtml(modeTxt)}</td>
+              <td>${course.enrolledCount} / ${course.maxSeats}</td>
+              <td>${course.seatsLeft}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const enrolledHtml = enrollments.length
+          ? `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Participante</th><th>Curso</th><th>Fecha</th><th>Consentimiento</th></tr></thead>
+                <tbody>
+                  ${enrollments.map((item) => `
+                    <tr>
+                      <td><strong>${escapeHtml(item.fullName)}</strong><br><span style="font-size:0.75rem;color:var(--text-light);">${escapeHtml(item.email)}</span></td>
+                      <td>${escapeHtml(item.courseTitle)}</td>
+                      <td>${escapeHtml(formatDateShort(item.createdAt))}</td>
+                      <td>${item.marketingConsent ? 'Sí' : 'No'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `
+          : '<p class="empty-note">Aún no hay inscripciones registradas en esta sesión de prueba.</p>';
+
+        dpanelSeats.innerHTML = `
+          <div class="drawer-section-head">
+            <h3 class="drawer-subhead" style="margin:0;">Ocupación actual</h3>
+            <button type="button" class="table-btn" id="btn-reset-demo">Restablecer datos de prueba</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Curso</th><th>Estado</th><th>Ocupación</th><th>Cupos libres</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          <h3 class="drawer-subhead">Inscripciones recientes (Modalidad A)</h3>
+          ${enrolledHtml}
+        `;
+
+        const resetBtn = document.querySelector('#btn-reset-demo');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', async () => {
+            api.resetDemoData();
+            state.selectedCourseId = null;
+            actionSection.hidden = true;
+            await refreshAll();
+          });
+        }
+      }
+
+      function renderDrawerApps() {
+        const applications = api.getApplications();
+        const waitlist = api.getWaitlist();
+
+        const appsHtml = applications.length
+          ? `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Postulante</th><th>Formación</th><th>Fecha</th><th>Acción</th></tr></thead>
+                <tbody>
+                  ${applications.map((app) => `
+                    <tr>
+                      <td><strong>${escapeHtml(app.fullName)}</strong><br><span style="font-size:0.75rem;color:var(--text-light);">${escapeHtml(app.email)}</span></td>
+                      <td>${escapeHtml(app.courseTitle)}</td>
+                      <td>${escapeHtml(formatDateShort(app.createdAt))}</td>
+                      <td>
+                        ${app.status === 'approved'
+                          ? `<span class="status-text">Aprobada · Enlace enviado</span>`
+                          : `<button type="button" class="table-btn table-btn-primary" data-approve-app="${escapeHtml(app.id)}">Aprobar y generar enlace de matrícula</button>`
+                        }
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `
+          : '<p class="empty-note">Sin postulaciones pendientes.</p>';
+
+        const wlHtml = waitlist.length
+          ? `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Interesado</th><th>Taller</th><th>Estado</th><th>Acción</th></tr></thead>
+                <tbody>
+                  ${waitlist.map((w) => `
+                    <tr>
+                      <td><strong>${escapeHtml(w.fullName)}</strong><br><span style="font-size:0.75rem;color:var(--text-light);">${escapeHtml(w.email)}</span></td>
+                      <td>${escapeHtml(w.courseTitle)}</td>
+                      <td>${w.status === 'notified' ? '<span class="status-text">Aviso enviado</span>' : 'En espera'}</td>
+                      <td>
+                        ${w.status === 'waiting'
+                          ? `<button type="button" class="table-btn" data-release-course="${escapeHtml(w.courseId)}">Liberar 1 cupo y avisar al siguiente</button>`
+                          : '—'
+                        }
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `
+          : '<p class="empty-note">No hay personas en lista de espera.</p>';
+
+        dpanelApps.innerHTML = `
+          <h3 class="drawer-subhead">Postulaciones (Modalidad B)</h3>
+          ${appsHtml}
+          <h3 class="drawer-subhead">Lista de espera</h3>
+          ${wlHtml}
+        `;
+      }
+
+      function renderDrawerSurvey() {
+        const ratingButtons = [1, 2, 3, 4, 5].map((n) => (
+          `<button type="button" class="rating-btn${state.surveyRating === n ? ' is-selected' : ''}" data-rating="${n}" aria-pressed="${String(state.surveyRating === n)}">${n}</button>`
+        )).join('');
+
+        dpanelSurvey.innerHTML = `
+          <div class="survey-preview-box">
+            <span class="action-kicker">Vista previa · Encuesta post-curso</span>
+            <p class="survey-preview-lead">Así verá el alumno la encuesta breve al terminar un taller. Es anónima por defecto y el nombre es opcional.</p>
+
+            <div class="survey-question">
+              <label class="q-label">1. ¿Cómo evaluarías tu experiencia general en este taller?</label>
+              <div class="rating-scale" role="group" aria-label="Escala de 1 a 5">${ratingButtons}</div>
+              <div class="rating-anchors"><span>1 · Muy deficiente</span><span>5 · Excelente</span></div>
+            </div>
+
+            <div class="survey-question">
+              <label class="q-label" for="sv-q2">2. ¿Qué contenidos o experiencias fueron especialmente significativos para ti?</label>
+              <div class="field-group"><textarea id="sv-q2" placeholder="Respuesta abierta (vista previa)"></textarea></div>
+            </div>
+
+            <div class="survey-question">
+              <label class="q-label" for="sv-q3">3. ¿Cómo evaluarías la claridad, profundidad y metodología de los contenidos?</label>
+              <div class="field-group"><textarea id="sv-q3" placeholder="Respuesta abierta (vista previa)"></textarea></div>
+            </div>
+
+            <div class="survey-question">
+              <label class="q-label" for="sv-q4">4. ¿Qué aspectos consideras que podrían mejorarse?</label>
+              <div class="field-group"><textarea id="sv-q4" placeholder="Respuesta abierta (vista previa)"></textarea></div>
+            </div>
+
+            <div class="survey-question">
+              <label class="q-label" for="sv-q5">5. ¿Qué temas te gustaría seguir profundizando en Nueva Alejandría?</label>
+              <div class="field-group"><textarea id="sv-q5" placeholder="Respuesta abierta (vista previa)"></textarea></div>
+            </div>
+
+            <div class="survey-question">
+              <label class="q-label" for="sv-name">Nombre <span class="field-optional">(opcional — anónima por defecto)</span></label>
+              <div class="field-group" style="max-width:360px;"><input type="text" id="sv-name" placeholder="Dejar en blanco para mantener el anonimato"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDrawer() {
+        if (!state.drawerOpen) return;
+        renderDrawerSeats();
+        renderDrawerApps();
+        renderDrawerSurvey();
+      }
+
+      function switchDrawerTab(tab) {
+        state.activeDrawerTab = tab;
+        const map = [
+          { id: 'seats', btn: dtabSeats, panel: dpanelSeats },
+          { id: 'apps', btn: dtabApps, panel: dpanelApps },
+          { id: 'survey', btn: dtabSurvey, panel: dpanelSurvey }
+        ];
+        map.forEach((item) => {
+          const active = item.id === tab;
+          item.btn.classList.toggle('is-active', active);
+          item.btn.setAttribute('aria-selected', String(active));
+          item.panel.hidden = !active;
+        });
+        renderDrawer();
+      }
+
+      async function refreshAll() {
+        state.courses = await api.getCourses();
+        renderCatalog();
+        renderDrawer();
+      }
+
+      // Eventos catálogo
+      coursesListEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-course]');
         if (!btn) return;
-        const courseName = btn.getAttribute('data-course');
-        const coursePrice = btn.getAttribute('data-price');
-        if (courseName) {
-          summaryCourseName.textContent = courseName;
-          summaryCoursePrice.textContent = 'Valor: ' + coursePrice;
-          confirmedCourseName.textContent = courseName;
-          reserveFormStep.style.display = 'block';
-          reserveConfirmation.classList.remove('is-visible');
-          reserveConfirmation.style.display = 'none';
-          modalReserve.showModal();
+        const courseId = btn.getAttribute('data-open-course');
+        const course = state.courses.find((c) => c.id === courseId);
+        if (!course) return;
+
+        state.selectedCourseId = course.id;
+        renderCatalog();
+        renderActionPanel(course);
+        actionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Eventos mini-panel de prueba
+      toggleDrawerBtn.addEventListener('click', () => {
+        state.drawerOpen = !state.drawerOpen;
+        drawerBody.hidden = !state.drawerOpen;
+        toggleDrawerBtn.setAttribute('aria-expanded', String(state.drawerOpen));
+        if (state.drawerOpen) renderDrawer();
+      });
+
+      dtabSeats.addEventListener('click', () => switchDrawerTab('seats'));
+      dtabApps.addEventListener('click', () => switchDrawerTab('apps'));
+      dtabSurvey.addEventListener('click', () => switchDrawerTab('survey'));
+
+      drawerBody.addEventListener('click', async (e) => {
+        const approveBtn = e.target.closest('[data-approve-app]');
+        if (approveBtn) {
+          const appId = approveBtn.getAttribute('data-approve-app');
+          approveBtn.disabled = true;
+          approveBtn.textContent = 'Aprobando...';
+          await api.approveApplicant(appId);
+          await refreshAll();
+          return;
+        }
+
+        const releaseBtn = e.target.closest('[data-release-course]');
+        if (releaseBtn) {
+          const courseId = releaseBtn.getAttribute('data-release-course');
+          releaseBtn.disabled = true;
+          releaseBtn.textContent = 'Liberando...';
+          await api.releaseSeatToWaitlist(courseId);
+          await refreshAll();
+          if (state.selectedCourseId === courseId) {
+            const refreshed = state.courses.find((c) => c.id === courseId);
+            if (refreshed) renderActionPanel(refreshed);
+          }
+          return;
+        }
+
+        const ratingBtn = e.target.closest('[data-rating]');
+        if (ratingBtn) {
+          state.surveyRating = Number(ratingBtn.getAttribute('data-rating'));
+          renderDrawerSurvey();
         }
       });
-    }
 
-    if (closeReserveBtn) closeReserveBtn.onclick = () => modalReserve.close();
-    if (btnFinishReserve) btnFinishReserve.onclick = () => modalReserve.close();
-    if (reserveForm) {
-      reserveForm.onsubmit = (e) => {
-        e.preventDefault();
-        reserveFormStep.style.display = 'none';
-        reserveConfirmation.style.display = 'block';
-        reserveConfirmation.classList.add('is-visible');
-      };
-    }
-    if (modalReserve) {
-      modalReserve.addEventListener('click', (e) => { if (e.target === modalReserve) modalReserve.close(); });
-    }
+      refreshAll();
+    })();
   </script>
 </body>
 </html>
