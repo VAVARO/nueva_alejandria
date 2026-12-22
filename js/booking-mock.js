@@ -13,7 +13,16 @@
     approved: 'na_booking_approved_v2',
     admissions: 'na_booking_admissions_v2',
     reservations: 'na_booking_reservations_v2',
-    session: 'na_booking_session_v1'
+    session: 'na_booking_session_v1',
+    scheduleConfig: 'na_booking_schedule_config_v1',
+    removedSeeds: 'na_booking_removed_seeds_v1'
+  };
+
+  const DEFAULT_SCHEDULE_CONFIG = {
+    enabledWeekdays: [2, 3, 4, 5],
+    baseSlots: ['10:00', '11:30', '16:00', '17:30'],
+    maxSessionsPerDay: 4,
+    blockedDates: []
   };
 
   const SEED_AUTHORIZED_CLIENTS = [
@@ -227,14 +236,86 @@
   function getApprovedList() {
     return readArray(STORAGE_KEYS.approved, []).map((entry) => {
       if (typeof entry === 'string') {
-        return { email: normalizeEmail(entry), phone: '', phoneDisplay: '' };
+        return { name: '', email: normalizeEmail(entry), phone: '', phoneDisplay: '' };
       }
       return {
+        name: String(entry.name || '').trim(),
         email: normalizeEmail(entry.email),
         phone: normalizePhone(entry.phone),
         phoneDisplay: String(entry.phoneDisplay || entry.phone || '').trim()
       };
     });
+  }
+
+  function getRemovedSeeds() {
+    return readArray(STORAGE_KEYS.removedSeeds, []).map(normalizeEmail).filter(Boolean);
+  }
+
+  function getScheduleConfig() {
+    const raw = readStorage(STORAGE_KEYS.scheduleConfig, null);
+    if (!raw || typeof raw !== 'object') {
+      return JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_CONFIG));
+    }
+    const enabledWeekdays = Array.isArray(raw.enabledWeekdays)
+      ? Array.from(new Set(raw.enabledWeekdays.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))).sort((a, b) => a - b)
+      : DEFAULT_SCHEDULE_CONFIG.enabledWeekdays.slice();
+    const baseSlots = Array.isArray(raw.baseSlots) && raw.baseSlots.length
+      ? Array.from(new Set(raw.baseSlots.map((s) => String(s || '').trim()).filter((s) => /^\d{2}:\d{2}$/.test(s)))).sort()
+      : DEFAULT_SCHEDULE_CONFIG.baseSlots.slice();
+    const parsedMax = Number(raw.maxSessionsPerDay);
+    const maxSessionsPerDay = Number.isInteger(parsedMax) && parsedMax >= 1 && parsedMax <= 12
+      ? parsedMax
+      : DEFAULT_SCHEDULE_CONFIG.maxSessionsPerDay;
+    const blockedDates = Array.isArray(raw.blockedDates)
+      ? Array.from(new Set(raw.blockedDates.map((d) => String(d || '').trim()).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort()
+      : [];
+
+    return {
+      enabledWeekdays,
+      baseSlots,
+      maxSessionsPerDay,
+      blockedDates
+    };
+  }
+
+  function saveScheduleConfig(config) {
+    const current = getScheduleConfig();
+    const next = {
+      enabledWeekdays: Array.isArray(config && config.enabledWeekdays)
+        ? Array.from(new Set(config.enabledWeekdays.map(Number).filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))).sort((a, b) => a - b)
+        : current.enabledWeekdays,
+      baseSlots: Array.isArray(config && config.baseSlots) && config.baseSlots.length
+        ? Array.from(new Set(config.baseSlots.map((s) => String(s || '').trim()).filter((s) => /^\d{2}:\d{2}$/.test(s)))).sort()
+        : current.baseSlots,
+      maxSessionsPerDay: (config && Number.isInteger(Number(config.maxSessionsPerDay)) && Number(config.maxSessionsPerDay) >= 1 && Number(config.maxSessionsPerDay) <= 12)
+        ? Number(config.maxSessionsPerDay)
+        : current.maxSessionsPerDay,
+      blockedDates: Array.isArray(config && config.blockedDates)
+        ? Array.from(new Set(config.blockedDates.map((d) => String(d || '').trim()).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort()
+        : current.blockedDates
+    };
+    writeStorage(STORAGE_KEYS.scheduleConfig, next);
+    return next;
+  }
+
+  function toggleBlockedDate(dateKey) {
+    const clean = String(dateKey || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+      return { ok: false, error: 'invalid_date' };
+    }
+    const config = getScheduleConfig();
+    const exists = config.blockedDates.includes(clean);
+    const blockedDates = exists
+      ? config.blockedDates.filter((d) => d !== clean)
+      : config.blockedDates.concat([clean]).sort();
+    const updated = saveScheduleConfig(Object.assign({}, config, { blockedDates }));
+    return {
+      ok: true,
+      dateKey: clean,
+      blocked: !exists,
+      blockedDates: updated.blockedDates,
+      config: updated
+    };
   }
 
   function getAdmissionsList() {
@@ -261,21 +342,28 @@
   }
 
   function getAllAuthorizedRecords() {
-    const seeded = SEED_AUTHORIZED_CLIENTS.map((c) => ({
-      name: c.name,
-      email: normalizeEmail(c.email),
-      phone: normalizePhone(c.phone),
-      phoneDisplay: c.phone,
-      source: 'seed'
-    }));
+    const removed = getRemovedSeeds();
+    const seeded = SEED_AUTHORIZED_CLIENTS
+      .filter((c) => !removed.includes(normalizeEmail(c.email)))
+      .map((c) => ({
+        name: c.name,
+        email: normalizeEmail(c.email),
+        phone: normalizePhone(c.phone),
+        phoneDisplay: c.phone,
+        source: 'seed'
+      }));
     const approved = getApprovedList().map((c) => ({
-      name: '',
+      name: c.name || '',
       email: c.email,
       phone: c.phone,
       phoneDisplay: c.phoneDisplay,
       source: 'approved'
     }));
     return seeded.concat(approved);
+  }
+
+  function getAuthorizedClients() {
+    return getAllAuthorizedRecords();
   }
 
   function findAuthorizedRecord(identifier) {
@@ -373,9 +461,15 @@
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const baseSlots = service.id === 'carta-natal'
-      ? ['10:00', '11:30', '16:00']
-      : ['10:00', '11:30', '16:00', '17:30'];
+    const scheduleConfig = getScheduleConfig();
+    const configBaseSlots = scheduleConfig.baseSlots.length
+      ? scheduleConfig.baseSlots
+      : DEFAULT_SCHEDULE_CONFIG.baseSlots;
+    const baseSlots = service.id === 'carta-natal' && configBaseSlots.length > 3
+      ? configBaseSlots.filter((t) => t !== '17:30')
+      : configBaseSlots;
+
+    const allReservations = getReservationsList();
 
     const days = [];
     for (let dayNum = 1; dayNum <= daysInMonth; dayNum += 1) {
@@ -385,11 +479,19 @@
       const dateKey = formatDateKey(current);
 
       const isFuture = current.getTime() > today.getTime();
-      const isBusinessDay = dayOfWeek >= 2 && dayOfWeek <= 5; // Martes a viernes
+      const isBusinessDay = scheduleConfig.enabledWeekdays.includes(dayOfWeek);
+      const isBlocked = scheduleConfig.blockedDates.includes(dateKey);
+
+      const bookedOnDay = allReservations.filter((item) => (
+        item.status === 'confirmed'
+        && item.date === dateKey
+        && (!excludeBookingCode || item.bookingCode !== excludeBookingCode)
+      )).length;
+      const atCapacity = bookedOnDay >= scheduleConfig.maxSessionsPerDay;
 
       let slots = [];
-      if (isFuture && isBusinessDay) {
-        const daySlots = (dayNum + (service.id === 'carta-natal' ? 1 : 0)) % 3 === 0
+      if (isFuture && isBusinessDay && !isBlocked && !atCapacity) {
+        const daySlots = baseSlots.length >= 3 && (dayNum + (service.id === 'carta-natal' ? 1 : 0)) % 3 === 0
           ? baseSlots.filter((t) => t !== '11:30')
           : baseSlots;
 
@@ -402,6 +504,8 @@
         weekdayShort: WEEKDAY_SHORT_ES[dayOfWeek],
         label: `${dayNum} de ${MONTH_NAMES_ES[monthIndex].toLowerCase()}`,
         available: slots.length > 0,
+        blocked: isBlocked,
+        atCapacity: isFuture && isBusinessDay && !isBlocked && atCapacity,
         slots
       });
     }
@@ -453,12 +557,28 @@
   /**
    * Autoriza correo y teléfono (si se proporcionó) para acceder al Camino A.
    */
-  async function approveClient(email, phone) {
+  async function approveClient(email, phone, name) {
     await delay(130);
     const normEmail = normalizeEmail(email);
     const normPhone = normalizePhone(phone);
     const phoneDisplay = String(phone || '').trim();
+    const cleanName = String(name || '').trim();
     if (!normEmail && !normPhone) return { ok: false };
+
+    const matchingAdmission = getAdmissionsList().find((item) => {
+      const sameEmail = normEmail && normalizeEmail(item.email) === normEmail;
+      const samePhone = normPhone && normalizePhone(item.phone) === normPhone;
+      return sameEmail || samePhone;
+    });
+    const resolvedName = cleanName || (matchingAdmission ? String(matchingAdmission.fullName || '').trim() : '');
+
+    // Si era un cliente semilla removido anteriormente, volver a habilitarlo
+    if (normEmail) {
+      const removed = getRemovedSeeds();
+      if (removed.includes(normEmail)) {
+        writeStorage(STORAGE_KEYS.removedSeeds, removed.filter((e) => e !== normEmail));
+      }
+    }
 
     const approved = getApprovedList();
     const existingIdx = approved.findIndex(
@@ -467,12 +587,14 @@
 
     if (existingIdx !== -1) {
       approved[existingIdx] = {
+        name: resolvedName || approved[existingIdx].name,
         email: normEmail || approved[existingIdx].email,
         phone: normPhone || approved[existingIdx].phone,
         phoneDisplay: phoneDisplay || approved[existingIdx].phoneDisplay
       };
     } else {
       approved.push({
+        name: resolvedName,
         email: normEmail,
         phone: normPhone,
         phoneDisplay
@@ -491,9 +613,104 @@
 
     return {
       ok: true,
+      name: resolvedName,
       email: normEmail,
       phone: normPhone
     };
+  }
+
+  /**
+   * Agrega manualmente un consultante antiguo al directorio autorizado.
+   */
+  function addAuthorizedClient(payload) {
+    const cleanName = String((payload && payload.name) || '').trim();
+    const normEmail = normalizeEmail(payload && payload.email);
+    const phoneDisplay = String((payload && payload.phone) || '').trim();
+    const normPhone = normalizePhone(phoneDisplay);
+
+    if (!normEmail && normPhone.length < 8) {
+      return { ok: false, error: 'missing_contact' };
+    }
+    if (normEmail && !normEmail.includes('@')) {
+      return { ok: false, error: 'invalid_email' };
+    }
+
+    // Re-habilitar si correspondía a una semilla removida
+    if (normEmail) {
+      const removed = getRemovedSeeds();
+      if (removed.includes(normEmail)) {
+        writeStorage(STORAGE_KEYS.removedSeeds, removed.filter((e) => e !== normEmail));
+      }
+    }
+
+    const approved = getApprovedList();
+    const existingIdx = approved.findIndex(
+      (item) => (normEmail && item.email === normEmail) || (normPhone && item.phone === normPhone)
+    );
+    const entry = {
+      name: cleanName,
+      email: normEmail,
+      phone: normPhone,
+      phoneDisplay
+    };
+
+    if (existingIdx !== -1) {
+      approved[existingIdx] = {
+        name: cleanName || approved[existingIdx].name,
+        email: normEmail || approved[existingIdx].email,
+        phone: normPhone || approved[existingIdx].phone,
+        phoneDisplay: phoneDisplay || approved[existingIdx].phoneDisplay
+      };
+    } else {
+      approved.push(entry);
+    }
+    writeStorage(STORAGE_KEYS.approved, approved);
+
+    return { ok: true, client: entry };
+  }
+
+  /**
+   * Quita a un consultante del directorio autorizado (incluyendo semillas).
+   */
+  function removeAuthorizedClient(emailOrPhone) {
+    const raw = String(emailOrPhone || '').trim();
+    if (!raw) return { ok: false, error: 'invalid_identifier' };
+
+    const isEmail = raw.includes('@');
+    const normEmail = isEmail ? normalizeEmail(raw) : '';
+    const normPhone = !isEmail ? normalizePhone(raw) : '';
+
+    const approved = getApprovedList();
+    const nextApproved = approved.filter((item) => {
+      if (isEmail && normEmail && item.email === normEmail) return false;
+      if (!isEmail && normPhone && item.phone === normPhone) return false;
+      return true;
+    });
+    writeStorage(STORAGE_KEYS.approved, nextApproved);
+
+    const matchingSeed = SEED_AUTHORIZED_CLIENTS.find((s) => (
+      (isEmail && normEmail && normalizeEmail(s.email) === normEmail)
+      || (!isEmail && normPhone && normalizePhone(s.phone) === normPhone)
+    ));
+    if (matchingSeed) {
+      const removed = getRemovedSeeds();
+      const seedEmail = normalizeEmail(matchingSeed.email);
+      if (!removed.includes(seedEmail)) {
+        removed.push(seedEmail);
+        writeStorage(STORAGE_KEYS.removedSeeds, removed);
+      }
+    }
+
+    const session = readStorage(STORAGE_KEYS.session, null);
+    if (session) {
+      const sameSessionEmail = isEmail && normEmail && normalizeEmail(session.email) === normEmail;
+      const sameSessionPhone = !isEmail && normPhone && normalizePhone(session.phone) === normPhone;
+      if (sameSessionEmail || sameSessionPhone) {
+        clearRememberedClient();
+      }
+    }
+
+    return { ok: true };
   }
 
   /**
@@ -576,21 +793,24 @@
   }
 
   /**
-   * Cancela una cita si cumple la regla de 24 horas o tiene excepción autorizada.
+   * Cancela una cita si cumple la regla de 24 horas, tiene excepción autorizada
+   * o es cancelada directamente por la terapeuta desde admin.html.
    */
-  async function cancelBooking(bookingCode) {
+  async function cancelBooking(bookingCode, options) {
     await delay(160);
+    const byTherapist = Boolean(options && options.byTherapist);
     const reservations = getReservationsList();
     const idx = reservations.findIndex((item) => item.bookingCode === bookingCode);
     if (idx === -1) return { ok: false, error: 'not_found' };
 
     const decorated = decorateBooking(reservations[idx]);
-    if (!decorated.canModify) {
+    if (!byTherapist && !decorated.canModify) {
       return { ok: false, error: 'policy_locked' };
     }
 
     reservations[idx] = Object.assign({}, reservations[idx], {
       status: 'cancelled',
+      cancelledBy: byTherapist ? 'therapist' : 'client',
       cancelledAt: new Date().toISOString()
     });
     writeStorage(STORAGE_KEYS.reservations, reservations);
@@ -657,6 +877,15 @@
     });
   }
 
+  function resetDemoData() {
+    writeStorage(STORAGE_KEYS.approved, []);
+    writeStorage(STORAGE_KEYS.admissions, []);
+    writeStorage(STORAGE_KEYS.reservations, buildSeedReservations());
+    writeStorage(STORAGE_KEYS.scheduleConfig, DEFAULT_SCHEDULE_CONFIG);
+    writeStorage(STORAGE_KEYS.removedSeeds, []);
+    removeStorage(STORAGE_KEYS.session);
+  }
+
   ensureReservationsSeeded();
 
   global.BookingMock = {
@@ -667,9 +896,15 @@
     getRememberedClient,
     saveRememberedClient,
     clearRememberedClient,
+    getScheduleConfig,
+    saveScheduleConfig,
+    toggleBlockedDate,
     getAvailableSlots,
     submitAdmission,
     approveClient,
+    addAuthorizedClient,
+    removeAuthorizedClient,
+    getAuthorizedClients,
     simulatePaymentAndBook,
     getClientBookings,
     getAllBookings,
@@ -677,6 +912,7 @@
     rescheduleBooking,
     grantBookingException,
     getAdmissions,
-    getAuthorizedSummary
+    getAuthorizedSummary,
+    resetDemoData
   };
 })(window);

@@ -70,8 +70,8 @@
 .prereq-box {
   margin: 18px 0 22px;
   padding: 14px 16px;
-  background: var(--paper-warm);
-  border: 1px solid var(--line);
+  background: transparent;
+  border: none;
   border-left: 2px solid var(--ink);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -115,9 +115,10 @@
 
 /* Columna derecha de cada curso */
 .course-sidebar-card {
-  background: var(--paper-warm);
-  border: 1px solid var(--line);
-  padding: 32px 28px;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--line);
+  padding: 8px 0 8px 32px;
   min-width: 0;
 }
 
@@ -807,7 +808,9 @@
     gap: 28px;
   }
   .course-sidebar-card {
-    padding: 24px 20px;
+    padding: 20px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
   }
   .course-action-panel {
     padding: 26px 20px;

@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesa de Trabajo · Nueva Alejandría</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Espacio privado de gestión para Alejandra Silva Pérez en Nueva Alejandría.">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/admin.css">
+</head>
+<body class="admin-page">
+
+  <header class="admin-header" role="banner">
+    <div class="admin-header-inner">
+      <div>
+        <span class="admin-kicker">Nueva Alejandría · Uso interno</span>
+        <h1 class="admin-title">Mesa de Trabajo · Alejandra Silva Pérez</h1>
+        <p class="admin-subtitle">Agenda, admisiones, talleres y encuestas.</p>
+      </div>
+      <div class="admin-header-actions">
+        <a class="admin-nav-link" href="./consultas.html">Ver Consultas ↗</a>
+        <a class="admin-nav-link" href="./cursos.html">Ver Cursos ↗</a>
+        <div class="admin-reset-wrap">
+          <button type="button" class="admin-reset-btn" id="btn-reset-request">Restablecer datos de prueba</button>
+          <div class="admin-reset-confirm" id="reset-confirm-box" hidden>
+            <span>¿Restaurar todo a valores iniciales?</span>
+            <button type="button" class="btn-solid" id="btn-reset-confirm">Confirmar</button>
+            <button type="button" class="btn-subtle" id="btn-reset-cancel">Volver</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden>
+      <span id="admin-toast-text"></span>
+      <button type="button" class="admin-toast-close" id="admin-toast-close">Cerrar</button>
+    </div>
+
+    <!-- Franja de resumen -->
+    <section class="metrics-strip" aria-label="Resumen operativo">
+      <button type="button" class="metric-cell" data-goto-tab="admisiones" id="metric-admissions">
+        <span class="metric-value" id="count-admissions">0</span>
+        <span class="metric-label">Admisiones pendientes</span>
+      </button>
+      <button type="button" class="metric-cell is-current" data-goto-tab="agenda" id="metric-bookings">
+        <span class="metric-value" id="count-bookings">0</span>
+        <span class="metric-label">Próximas sesiones</span>
+      </button>
+      <button type="button" class="metric-cell" data-goto-tab="escuela" id="metric-applications">
+        <span class="metric-value" id="count-applications">0</span>
+        <span class="metric-label">Postulaciones a cursos</span>
+      </button>
+      <button type="button" class="metric-cell" data-goto-tab="escuela" data-scroll-target="waitlist-section" id="metric-waitlist">
+        <span class="metric-value" id="count-waitlist">0</span>
+        <span class="metric-label">Lista de espera</span>
+      </button>
+    </section>
+
+    <!-- Navegación por 4 pestañas -->
+    <div class="admin-tabs-wrap">
+      <div class="admin-tabs" role="tablist" aria-label="Secciones de gestión">
+        <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" aria-controls="panel-agenda" id="tab-agenda" data-tab="agenda">I · Agenda y Disponibilidad</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-admisiones" id="tab-admisiones" data-tab="admisiones">II · Admisiones y Consultantes</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-escuela" id="tab-escuela" data-tab="escuela">III · Escuela y Postulantes</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" aria-controls="panel-encuestas" id="tab-encuestas" data-tab="encuestas">IV · Encuestas y Registro Operativo</button>
+      </div>
+    </div>
+
+    <!-- Pestaña I · Agenda y Disponibilidad -->
+    <section class="admin-panel" role="tabpanel" id="panel-agenda" aria-labelledby="tab-agenda">
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Próximas sesiones</h2>
+          </div>
+        </div>
+        <div id="bookings-container"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Configurar disponibilidad y bloqueos</h2>
+          </div>
+        </div>
+        <div class="availability-grid">
+          <div class="availability-col">
+            <div>
+              <span class="field-group-label">Días de atención habilitados</span>
+              <div class="weekday-checks" id="weekday-checks">
+                <label class="check-tile"><input type="checkbox" value="1"> Lun</label>
+                <label class="check-tile"><input type="checkbox" value="2"> Mar</label>
+                <label class="check-tile"><input type="checkbox" value="3"> Mié</label>
+                <label class="check-tile"><input type="checkbox" value="4"> Jue</label>
+                <label class="check-tile"><input type="checkbox" value="5"> Vie</label>
+                <label class="check-tile"><input type="checkbox" value="6"> Sáb</label>
+              </div>
+            </div>
+            <div>
+              <label class="field-group-label" for="daily-cap-select">Tope diario de consultas</label>
+              <div class="inline-field-row">
+                <select id="daily-cap-select" class="admin-select">
+                  <option value="1">1 sesión por día</option>
+                  <option value="2">2 sesiones por día</option>
+                  <option value="3">3 sesiones por día</option>
+                  <option value="4">4 sesiones por día</option>
+                  <option value="5">5 sesiones por día</option>
+                  <option value="6">6 sesiones por día</option>
+                </select>
+                <button type="button" class="btn-outline" id="btn-save-schedule">Guardar horario base</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="availability-col">
+            <div>
+              <label class="field-group-label" for="block-date-input">Bloquear fecha o vacaciones</label>
+              <div class="inline-field-row">
+                <input type="date" id="block-date-input" class="admin-input">
+                <button type="button" class="btn-solid" id="btn-block-date">Bloquear fecha</button>
+              </div>
+            </div>
+            <div>
+              <span class="field-group-label">Fechas bloqueadas actualmente</span>
+              <div id="blocked-dates-list"></div>
+            </div>
+          </div>
+        </div>
+        <p class="sync-note">Los cambios se reflejan de inmediato en la agenda de Consultas.</p>
+      </div>
+    </section>
+
+    <!-- Pestaña II · Admisiones y Consultantes -->
+    <section class="admin-panel" role="tabpanel" id="panel-admisiones" aria-labelledby="tab-admisiones" hidden>
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Solicitudes de primera consulta pendientes</h2>
+            <p class="section-note">El motivo de consulta se lee solo bajo demanda.</p>
+          </div>
+        </div>
+        <div id="admissions-container"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Directorio de consultantes autorizados</h2>
+            <p class="section-note">Agrega a quienes ya trabajan contigo por WhatsApp para que entren directo al calendario.</p>
+          </div>
+        </div>
+
+        <form class="manual-client-form" id="manual-client-form" novalidate>
+          <div class="compact-field">
+            <label for="manual-name">Nombre</label>
+            <input type="text" id="manual-name" class="admin-input" placeholder="Ej. Martín López" autocomplete="name">
+          </div>
+          <div class="compact-field">
+            <label for="manual-email">Correo</label>
+            <input type="email" id="manual-email" class="admin-input" placeholder="nombre@ejemplo.cl" autocomplete="email">
+          </div>
+          <div class="compact-field">
+            <label for="manual-phone">Teléfono / WhatsApp</label>
+            <input type="tel" id="manual-phone" class="admin-input" placeholder="+56 9 1234 5678" autocomplete="tel">
+          </div>
+          <button type="submit" class="btn-solid">Agregar a agenda</button>
+        </form>
+        <div id="manual-client-feedback" class="form-inline-feedback" hidden></div>
+
+        <div class="directory-toolbar">
+          <input type="search" id="directory-search" class="admin-input directory-search" placeholder="Buscar por nombre, correo o teléfono">
+          <span class="cell-secondary" id="directory-count">0 consultantes autorizados</span>
+        </div>
+        <div id="directory-container"></div>
+      </div>
+    </section>
+
+    <!-- Pestaña III · Escuela y Postulantes -->
+    <section class="admin-panel" role="tabpanel" id="panel-escuela" aria-labelledby="tab-escuela" hidden>
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Cursos y control de cupos</h2>
+          </div>
+        </div>
+        <div id="courses-container"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Postulaciones</h2>
+          </div>
+        </div>
+        <div id="applications-container"></div>
+      </div>
+
+      <div class="panel-section" id="waitlist-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Lista de espera</h2>
+          </div>
+        </div>
+        <div id="waitlist-container"></div>
+      </div>
+    </section>
+
+    <!-- Pestaña IV · Encuestas y Registro Operativo -->
+    <section class="admin-panel" role="tabpanel" id="panel-encuestas" aria-labelledby="tab-encuestas" hidden>
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Resultados de encuestas post-curso</h2>
+          </div>
+          <button type="button" class="btn-outline" id="btn-export-surveys">Exportar resultados (CSV)</button>
+        </div>
+
+        <div class="survey-toolbar">
+          <div class="compact-field" style="min-width: 260px; flex: 1 1 260px; max-width: 440px;">
+            <label for="survey-course-select">Filtrar por taller</label>
+            <select id="survey-course-select" class="admin-select">
+              <option value="all">Todos los talleres</option>
+            </select>
+          </div>
+          <div class="survey-summary">
+            <div>
+              <span class="survey-avg" id="survey-average">—</span>
+              <span class="survey-avg-label" id="survey-count-label">Sin respuestas</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="surveys-container"></div>
+      </div>
+
+      <div class="panel-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Registro operativo reciente</h2>
+          </div>
+        </div>
+        <div id="operations-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    <span>Mesa de Trabajo · Nueva Alejandría</span>
+    <span>Versión local de prueba (sin conexión a plataformas externas) · <a href="./index.html" style="border-bottom: 1px solid var(--line);">Volver al sitio</a></span>
+  </footer>
+
+  <script src="./js/booking-mock.js"></script>
+  <script src="./js/courses-mock.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var activeTab = 'agenda';
+      var revealedAdmissionIds = {};
+      var pendingCancelBookingCode = '';
+      var pendingRemoveClientKey = '';
+      var lastLoadedCourses = [];
+      var toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        var day = String(d.getDate()).padStart(2, '0');
+        var month = String(d.getMonth() + 1).padStart(2, '0');
+        var year = d.getFullYear();
+        return day + '/' + month + '/' + year;
+      }
+
+      function formatDateKeyEs(dateKey) {
+        if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return String(dateKey || '—');
+        var parts = dateKey.split('-');
+        return parts[2] + '/' + parts[1] + '/' + parts[0];
+      }
+
+      function showToast(message) {
+        var box = document.getElementById('admin-toast');
+        var text = document.getElementById('admin-toast-text');
+        if (!box || !text) return;
+        text.textContent = message;
+        box.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          box.hidden = true;
+        }, 5500);
+      }
+
+      function csvCell(value) {
+        var text = String(value == null ? '' : value).replace(/\r?\n/g, ' ');
+        if (text.indexOf('"') !== -1 || text.indexOf(';') !== -1 || text.indexOf(',') !== -1) {
+          return '"' + text.replace(/"/g, '""') + '"';
+        }
+        return text;
+      }
+
+      function downloadCsv(filename, headers, rows) {
+        var lines = [headers.map(csvCell).join(';')];
+        rows.forEach(function (row) {
+          lines.push(row.map(csvCell).join(';'));
+        });
+        var bom = '\uFEFF';
+        var blob = new Blob([bom + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      /* Navegación de pestañas y métricas */
+      function switchTab(tabName, scrollTargetId) {
+        activeTab = tabName;
+        var tabs = document.querySelectorAll('.admin-tab');
+        tabs.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        var panels = document.querySelectorAll('.admin-panel');
+        panels.forEach(function (panel) {
+          panel.hidden = panel.id !== 'panel-' + tabName;
+        });
+
+        var metrics = document.querySelectorAll('.metric-cell');
+        metrics.forEach(function (cell) {
+          var targetTab = cell.getAttribute('data-goto-tab');
+          cell.classList.toggle('is-current', targetTab === tabName);
+        });
+
+        if (scrollTargetId) {
+          var el = document.getElementById(scrollTargetId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      }
+
+      function updateSummaryMetrics() {
+        var admissions = BookingMock.getAdmissions().filter(function (a) { return a.status === 'pending'; });
+        var bookings = BookingMock.getAllBookings().filter(function (b) { return b.status === 'confirmed'; });
+        var applications = CoursesMock.getApplications().filter(function (a) { return a.status === 'pending'; });
+        var waitlist = CoursesMock.getWaitlist().filter(function (w) { return w.status === 'waiting'; });
+
+        document.getElementById('count-admissions').textContent = String(admissions.length);
+        document.getElementById('count-bookings').textContent = String(bookings.length);
+        document.getElementById('count-applications').textContent = String(applications.length);
+        document.getElementById('count-waitlist').textContent = String(waitlist.length);
+      }
+
+      /* Pestaña I · Agenda y Disponibilidad */
+      function renderBookings() {
+        var container = document.getElementById('bookings-container');
+        var bookings = BookingMock.getAllBookings();
+
+        if (!bookings.length) {
+          container.innerHTML = '<div class="empty-state">No hay sesiones registradas por ahora.</div>';
+          return;
+        }
+
+        var rowsHtml = bookings.map(function (b) {
+          var isConfirmed = b.status === 'confirmed';
+          var isUnder24h = isConfirmed && b.hoursUntil < 24 && b.hoursUntil > -2;
+          var clientLabel = b.email || (b.phone ? ('WhatsApp ' + b.phone) : 'Consultante');
+          var clientSub = (b.email && b.phone) ? ('WhatsApp: ' + b.phone) : b.bookingCode;
+
+          var statusHtml = '';
+          if (!isConfirmed) {
+            var cancelNote = b.cancelledBy === 'therapist' ? 'Cancelada (terapeuta)' : 'Cancelada';
+            statusHtml = '<span class="status-tag is-muted">' + escapeHtml(cancelNote) + '</span>';
+          } else if (b.exceptionApproved) {
+            statusHtml = '<span class="status-tag is-accent">Excepción autorizada</span>';
+          } else if (isUnder24h) {
+            statusHtml = '<span class="status-tag is-locked">Menos de 24 h</span>';
+          } else {
+            statusHtml = '<span class="status-tag is-accent">Confirmada</span>';
+          }
+
+          var actionsHtml = '<span class="cell-secondary">—</span>';
+          if (isConfirmed) {
+            var parts = [];
+            if (isUnder24h && !b.exceptionApproved) {
+              parts.push(
+                '<button type="button" class="btn-outline" data-action="grant-exception" data-code="' + escapeHtml(b.bookingCode) + '">Autorizar excepción (&lt;24h)</button>'
+              );
+            }
+            if (pendingCancelBookingCode === b.bookingCode) {
+              parts.push(
+                '<span class="inline-confirm">' +
+                  '<span>¿Cancelar esta sesión?</span>' +
+                  '<button type="button" class="btn-solid" data-action="confirm-cancel-booking" data-code="' + escapeHtml(b.bookingCode) + '">Confirmar</button>' +
+                  '<button type="button" class="btn-subtle" data-action="abort-cancel-booking">Volver</button>' +
+                '</span>'
+              );
+            } else {
+              parts.push(
+                '<button type="button" class="btn-subtle" data-action="request-cancel-booking" data-code="' + escapeHtml(b.bookingCode) + '">Cancelar por terapeuta</button>'
+              );
+            }
+            actionsHtml = '<div class="row-actions">' + parts.join('') + '</div>';
+          }
+
+          return (
+            '<tr>' +
+              '<td class="cell-mono">' +
+                '<span class="cell-primary">' + escapeHtml(b.dateLabel || formatDateKeyEs(b.date)) + '</span>' +
+                '<span class="cell-secondary">' + escapeHtml(b.time) + ' hrs · ' + escapeHtml(formatDateKeyEs(b.date)) + '</span>' +
+              '</td>' +
+              '<td>' +
+                '<span class="cell-primary">' + escapeHtml(b.serviceName) + '</span>' +
+                '<span class="cell-secondary">' + escapeHtml(b.bookingCode) + '</span>' +
+              '</td>' +
+              '<td>' +
+                '<span class="cell-primary">' + escapeHtml(clientLabel) + '</span>' +
+                '<span class="cell-secondary">' + escapeHtml(clientSub) + '</span>' +
+              '</td>' +
+              '<td>' + escapeHtml(b.modality || 'Online (Zoom)') + '</td>' +
+              '<td>' + statusHtml + '</td>' +
+              '<td>' + actionsHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        container.innerHTML =
+          '<div class="table-wrap">' +
+            '<table class="admin-table">' +
+              '<thead><tr>' +
+                '<th>Fecha y hora</th>' +
+                '<th>Servicio</th>' +
+                '<th>Consultante</th>' +
+                '<th>Modalidad</th>' +
+                '<th>Estado</th>' +
+                '<th>Acciones</th>' +
+              '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      function renderScheduleConfig() {
+        var config = BookingMock.getScheduleConfig();
+        var checkboxes = document.querySelectorAll('#weekday-checks input[type="checkbox"]');
+        checkboxes.forEach(function (cb) {
+          cb.checked = config.enabledWeekdays.indexOf(Number(cb.value)) !== -1;
+        });
+
+        var capSelect = document.getElementById('daily-cap-select');
+        if (capSelect) {
+          capSelect.value = String(config.maxSessionsPerDay);
+        }
+
+        var blockedContainer = document.getElementById('blocked-dates-list');
+        if (!config.blockedDates.length) {
+          blockedContainer.innerHTML = '<p class="cell-secondary">No hay fechas bloqueadas por ahora.</p>';
+          return;
+        }
+
+        blockedContainer.innerHTML =
+          '<div class="blocked-list">' +
+            config.blockedDates.map(function (dateKey) {
+              return (
+                '<span class="blocked-item">' +
+                  '<span>' + escapeHtml(formatDateKeyEs(dateKey)) + '</span>' +
+                  '<button type="button" class="blocked-remove" data-action="unblock-date" data-date="' + escapeHtml(dateKey) + '">Quitar</button>' +
+                '</span>'
+              );
+            }).join('') +
+          '</div>';
+      }
+
+      /* Pestaña II · Admisiones y Consultantes */
+      function renderAdmissions() {
+        var container = document.getElementById('admissions-container');
+        var list = BookingMock.getAdmissions();
+
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">No hay solicitudes de primera consulta registradas todavía. Cuando alguien envíe el formulario en Consultas aparecerá aquí.</div>';
+          return;
+        }
+
+        container.innerHTML = '<div class="admission-stack">' + list.map(function (item) {
+          var isPending = item.status === 'pending';
+          var isRevealed = Boolean(revealedAdmissionIds[item.id]);
+          var contactParts = [];
+          if (item.email) contactParts.push(item.email);
+          if (item.phone) contactParts.push(item.phone);
+          var contactText = contactParts.join(' · ') || 'Sin contacto';
+
+          return (
+            '<article class="admission-item">' +
+              '<div class="admission-top">' +
+                '<div>' +
+                  '<span class="cell-primary" style="font-size: 1.05rem;">' + escapeHtml(item.fullName || 'Solicitante sin nombre') + '</span>' +
+                  '<div class="admission-meta">' +
+                    '<span><strong>Espacio:</strong> ' + escapeHtml(item.serviceName || item.serviceId) + '</span>' +
+                    '<span><strong>Fecha:</strong> ' + escapeHtml(formatShortDate(item.createdAt)) + '</span>' +
+                    '<span><strong>Contacto:</strong> ' + escapeHtml(contactText) + '</span>' +
+                  '</div>' +
+                  (item.referral ? '<div class="cell-secondary" style="margin-top:6px;">Derivación / origen: ' + escapeHtml(item.referral) + '</div>' : '') +
+                '</div>' +
+                '<div class="row-actions">' +
+                  (isPending
+                    ? '<span class="status-tag">Pendiente</span>'
+                    : '<span class="status-tag is-accent">Autorizado</span>') +
+                  '<button type="button" class="btn-subtle" data-action="toggle-reason" data-id="' + escapeHtml(item.id) + '" aria-expanded="' + (isRevealed ? 'true' : 'false') + '">' +
+                    (isRevealed ? 'Ocultar motivo' : 'Leer motivo (confidencial)') +
+                  '</button>' +
+                  (isPending
+                    ? '<button type="button" class="btn-solid" data-action="approve-admission" data-id="' + escapeHtml(item.id) + '" data-email="' + escapeHtml(item.email || '') + '" data-phone="' + escapeHtml(item.phone || '') + '" data-name="' + escapeHtml(item.fullName || '') + '">Autorizar acceso a agenda</button>'
+                    : '') +
+                '</div>' +
+              '</div>' +
+              '<div class="confidential-box" ' + (isRevealed ? '' : 'hidden') + '>' +
+                '<span class="confidential-label">Motivo de consulta · Lectura confidencial</span>' +
+                '<div class="confidential-text">' + escapeHtml(item.reason || 'Sin texto registrado.') + '</div>' +
+                '<p class="confidential-note">Este contenido se muestra solo bajo solicitud y nunca se incluye en tablas generales ni en el registro operativo.</p>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('') + '</div>';
+      }
+
+      function renderDirectory() {
+        var container = document.getElementById('directory-container');
+        var searchInput = document.getElementById('directory-search');
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var all = BookingMock.getAuthorizedClients();
+
+        var filtered = all.filter(function (c) {
+          if (!query) return true;
+          var blob = [c.name, c.email, c.phoneDisplay, c.phone].join(' ').toLowerCase();
+          return blob.indexOf(query) !== -1;
+        });
+
+        var countEl = document.getElementById('directory-count');
+        if (countEl) {
+          countEl.textContent = filtered.length + (filtered.length === 1 ? ' consultante autorizado' : ' consultantes autorizados');
+        }
+
+        if (!filtered.length) {
+          container.innerHTML = '<div class="empty-state">No se encontraron consultantes con ese filtro.</div>';
+          return;
+        }
+
+        var rowsHtml = filtered.map(function (c) {
+          var removeKey = c.email || c.phone || c.phoneDisplay;
+          var sourceLabel = c.source === 'seed' ? 'Precargado' : 'Autorizado';
+          var actionHtml = '';
+          if (pendingRemoveClientKey === removeKey) {
+            actionHtml =
+              '<span class="inline-confirm">' +
+                '<span>¿Quitar acceso?</span>' +
+                '<button type="button" class="btn-solid" data-action="confirm-remove-client" data-key="' + escapeHtml(removeKey) + '">Confirmar</button>' +
+                '<button type="button" class="btn-subtle" data-action="abort-remove-client">Volver</button>' +
+              '</span>';
+          } else {
+            actionHtml = '<button type="button" class="btn-subtle" data-action="request-remove-client" data-key="' + escapeHtml(removeKey) + '">Quitar</button>';
+          }
+
+          return (
+            '<tr>' +
+              '<td><span class="cell-primary">' + escapeHtml(c.name || 'Sin nombre registrado') + '</span></td>' +
+              '<td>' + escapeHtml(c.email || '—') + '</td>' +
+              '<td class="cell-mono">' + escapeHtml(c.phoneDisplay || '—') + '</td>' +
+              '<td><span class="status-tag ' + (c.source === 'approved' ? 'is-accent' : '') + '">' + escapeHtml(sourceLabel) + '</span></td>' +
+              '<td>' + actionHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        container.innerHTML =
+          '<div class="table-wrap">' +
+            '<table class="admin-table">' +
+              '<thead><tr>' +
+                '<th>Nombre</th>' +
+                '<th>Correo</th>' +
+                '<th>Teléfono / WhatsApp</th>' +
+                '<th>Origen</th>' +
+                '<th>Acciones</th>' +
+              '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      /* Pestaña III · Escuela y Postulantes */
+      function renderCoursesSection() {
+        var container = document.getElementById('courses-container');
+        CoursesMock.getCourses().then(function (courses) {
+          lastLoadedCourses = courses;
+          populateSurveySelect(courses);
+
+          var rowsHtml = courses.map(function (c) {
+            var modeLabel = c.baseMode === 'application' ? 'Modalidad B · Admisión' : 'Modalidad A · Directa';
+            var stateLabel = c.seatsLeft > 0
+              ? (c.seatsLeft + ' disponibles')
+              : 'Lista de espera';
+
+            return (
+              '<tr>' +
+                '<td>' +
+                  '<span class="cell-primary">' + escapeHtml(c.title) + '</span>' +
+                  '<span class="cell-secondary">' + escapeHtml(c.schedule) + '</span>' +
+                '</td>' +
+                '<td><span class="status-tag">' + escapeHtml(modeLabel) + '</span></td>' +
+                '<td class="cell-mono">' +
+                  '<span class="cell-primary">' + escapeHtml(c.enrolledCount + ' / ' + c.maxSeats) + '</span>' +
+                  '<span class="cell-secondary">' + escapeHtml(stateLabel) + '</span>' +
+                '</td>' +
+                '<td>' +
+                  '<div class="capacity-control">' +
+                    '<input type="number" class="capacity-input" min="' + escapeHtml(String(Math.max(1, c.enrolledCount))) + '" max="200" value="' + escapeHtml(String(c.maxSeats)) + '" id="cap-input-' + escapeHtml(c.id) + '" aria-label="Cupo máximo de ' + escapeHtml(c.title) + '">' +
+                    '<button type="button" class="btn-outline" data-action="save-capacity" data-course-id="' + escapeHtml(c.id) + '">Guardar cupo</button>' +
+                  '</div>' +
+                '</td>' +
+                '<td>' +
+                  '<button type="button" class="btn-subtle" data-action="export-course-csv" data-course-id="' + escapeHtml(c.id) + '">Exportar inscritos (CSV)</button>' +
+                '</td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          container.innerHTML =
+            '<div class="table-wrap">' +
+              '<table class="admin-table">' +
+                '<thead><tr>' +
+                  '<th>Curso o taller</th>' +
+                  '<th>Modalidad</th>' +
+                  '<th>Ocupación</th>' +
+                  '<th>Cupo máximo</th>' +
+                  '<th>Listado</th>' +
+                '</tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>';
+        });
+      }
+
+      function renderApplicationsSection() {
+        var container = document.getElementById('applications-container');
+        var list = CoursesMock.getApplications();
+
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">No hay postulaciones a cursos en Modalidad B.</div>';
+          return;
+        }
+
+        var rowsHtml = list.map(function (a) {
+          var badgeHtml = '';
+          if (a.status === 'approved') {
+            badgeHtml = '<span class="status-tag is-accent">Aprobada</span>';
+          } else if (a.status === 'archived') {
+            badgeHtml = '<span class="status-tag is-muted">Archivada</span>';
+          } else {
+            badgeHtml = '<span class="status-tag">Pendiente</span>';
+          }
+
+          var actionsHtml = '';
+          if (a.status === 'pending') {
+            actionsHtml =
+              '<div class="row-actions">' +
+                '<button type="button" class="btn-solid" data-action="approve-app" data-id="' + escapeHtml(a.id) + '">Aprobar y generar enlace</button>' +
+                '<button type="button" class="btn-subtle" data-action="archive-app" data-id="' + escapeHtml(a.id) + '">Archivar</button>' +
+              '</div>';
+          } else if (a.status === 'approved' && a.enrollmentLink) {
+            actionsHtml =
+              '<div class="enrollment-link-box">' +
+                '<span class="enrollment-link-url">' + escapeHtml(a.enrollmentLink) + '</span>' +
+                '<button type="button" class="btn-outline" data-action="copy-link" data-link="' + escapeHtml(a.enrollmentLink) + '">Copiar enlace</button>' +
+              '</div>';
+          } else {
+            actionsHtml = '<span class="cell-secondary">Sin acciones pendientes</span>';
+          }
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<span class="cell-primary">' + escapeHtml(a.fullName) + '</span>' +
+                '<span class="cell-secondary">' + escapeHtml(a.email) + (a.phone ? ' · ' + escapeHtml(a.phone) : '') + '</span>' +
+              '</td>' +
+              '<td>' + escapeHtml(a.courseTitle) + '</td>' +
+              '<td>' +
+                '<div class="applicant-text"><strong>Antecedentes:</strong> ' + escapeHtml(a.background || '—') + '</div>' +
+                '<div class="applicant-text" style="margin-top:6px;"><strong>Motivación:</strong> ' + escapeHtml(a.motivation || '—') + '</div>' +
+              '</td>' +
+              '<td>' + badgeHtml + '</td>' +
+              '<td>' + actionsHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        container.innerHTML =
+          '<div class="table-wrap">' +
+            '<table class="admin-table">' +
+              '<thead><tr>' +
+                '<th>Postulante</th>' +
+                '<th>Curso</th>' +
+                '<th>Antecedentes y motivación</th>' +
+                '<th>Estado</th>' +
+                '<th>Acciones</th>' +
+              '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      function renderWaitlistSection() {
+        var container = document.getElementById('waitlist-container');
+        var list = CoursesMock.getWaitlist();
+
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state">No hay personas en lista de espera actualmente.</div>';
+          return;
+        }
+
+        // Ordenar por llegada ascendente
+        var sorted = list.slice().sort(function (a, b) {
+          return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+        });
+
+        var firstWaitingByCourse = {};
+        sorted.forEach(function (w) {
+          if (w.status === 'waiting' && !firstWaitingByCourse[w.courseId]) {
+            firstWaitingByCourse[w.courseId] = w.id;
+          }
+        });
+
+        var rowsHtml = sorted.map(function (w, idx) {
+          var isNext = w.status === 'waiting' && firstWaitingByCourse[w.courseId] === w.id;
+          var badgeHtml = w.status === 'notified'
+            ? '<span class="status-tag is-accent">Avisada</span>'
+            : '<span class="status-tag">En espera</span>';
+
+          var actionHtml = isNext
+            ? '<button type="button" class="btn-solid" data-action="release-seat" data-course-id="' + escapeHtml(w.courseId) + '">Liberar 1 cupo y avisar al siguiente</button>'
+            : (w.status === 'notified'
+              ? '<span class="cell-secondary">Aviso enviado el ' + escapeHtml(formatShortDate(w.notifiedAt)) + '</span>'
+              : '<span class="cell-secondary">En fila</span>');
+
+          return (
+            '<tr>' +
+              '<td class="cell-mono">' + escapeHtml(String(idx + 1)) + '</td>' +
+              '<td>' +
+                '<span class="cell-primary">' + escapeHtml(w.fullName) + '</span>' +
+                '<span class="cell-secondary">' + escapeHtml(w.email) + '</span>' +
+              '</td>' +
+              '<td>' + escapeHtml(w.courseTitle) + '</td>' +
+              '<td class="cell-mono">' + escapeHtml(formatShortDate(w.createdAt)) + '</td>' +
+              '<td>' + badgeHtml + '</td>' +
+              '<td>' + actionHtml + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        container.innerHTML =
+          '<div class="table-wrap">' +
+            '<table class="admin-table">' +
+              '<thead><tr>' +
+                '<th>Orden</th>' +
+                '<th>Persona interesada</th>' +
+                '<th>Curso</th>' +
+                '<th>Llegada</th>' +
+                '<th>Estado</th>' +
+                '<th>Acciones</th>' +
+              '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      /* Pestaña IV · Encuestas y Registro Operativo */
+      function populateSurveySelect(courses) {
+        var select = document.getElementById('survey-course-select');
+        if (!select) return;
+        var prev = select.value || 'all';
+        var optionsHtml = '<option value="all">Todos los talleres</option>' +
+          courses.map(function (c) {
+            return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.title) + '</option>';
+          }).join('');
+        select.innerHTML = optionsHtml;
+        select.value = prev;
+        if (select.value !== prev) {
+          select.value = 'all';
+        }
+      }
+
+      function renderSurveysSection() {
+        var select = document.getElementById('survey-course-select');
+        var courseId = select ? select.value : 'all';
+        var result = CoursesMock.getSurveyResults(courseId);
+
+        var avgEl = document.getElementById('survey-average');
+        var countLabel = document.getElementById('survey-count-label');
+        if (result.count > 0) {
+          avgEl.textContent = String(result.average).replace('.', ',') + ' / 5';
+          countLabel.textContent = result.count + (result.count === 1 ? ' respuesta registrada' : ' respuestas registradas');
+        } else {
+          avgEl.textContent = '—';
+          countLabel.textContent = 'Sin respuestas para este filtro';
+        }
+
+        var container = document.getElementById('surveys-container');
+        if (!result.responses.length) {
+          container.innerHTML = '<div class="empty-state">No hay respuestas de encuesta registradas para este taller.</div>';
+          return;
+        }
+
+        container.innerHTML = '<div class="survey-list">' + result.responses.map(function (r) {
+          return (
+            '<article class="survey-card">' +
+              '<div class="survey-card-head">' +
+                '<div>' +
+                  '<span class="cell-primary">' + escapeHtml(r.courseTitle) + '</span>' +
+                  '<span class="cell-secondary">' + escapeHtml(r.author || 'Anónimo') + ' · ' + escapeHtml(formatShortDate(r.createdAt)) + '</span>' +
+                '</div>' +
+                '<span class="survey-rating">' + escapeHtml(String(r.rating)) + ' / 5</span>' +
+              '</div>' +
+              '<dl class="survey-qa-grid">' +
+                '<div class="survey-qa"><dt>Lo más significativo</dt><dd>' + escapeHtml(r.q2 || '—') + '</dd></div>' +
+                '<div class="survey-qa"><dt>Claridad y metodología</dt><dd>' + escapeHtml(r.q3 || '—') + '</dd></div>' +
+                '<div class="survey-qa"><dt>Aspectos por mejorar</dt><dd>' + escapeHtml(r.q4 || '—') + '</dd></div>' +
+                '<div class="survey-qa"><dt>Temas para profundizar</dt><dd>' + escapeHtml(r.q5 || '—') + '</dd></div>' +
+              '</dl>' +
+            '</article>'
+          );
+        }).join('') + '</div>';
+      }
+
+      /**
+       * Registro operativo: consolida reservas e inscripciones confirmadas.
+       * Por separación de privacidad, nunca incluye motivos de consulta terapéuticos.
+       */
+      function renderOperationsSection() {
+        var container = document.getElementById('operations-container');
+        var bookings = BookingMock.getAllBookings().filter(function (b) { return b.status === 'confirmed'; });
+        var enrollments = CoursesMock.getEnrollments().filter(function (e) { return e.status === 'confirmed'; });
+
+        var entries = [];
+        bookings.forEach(function (b) {
+          entries.push({
+            createdAt: b.createdAt || b.scheduledAt,
+            label: b.serviceName,
+            participant: b.email || (b.phone ? ('WhatsApp ' + b.phone) : 'Consultante'),
+            paymentOrigin: b.paymentOrigin || 'Chile: Webpay / Transferencia',
+            dte: 'DTE 39'
+          });
+        });
+        enrollments.forEach(function (e) {
+          entries.push({
+            createdAt: e.createdAt,
+            label: e.courseTitle,
+            participant: e.fullName || e.email || 'Inscrito',
+            paymentOrigin: e.paymentOrigin || 'Chile: Webpay / Transferencia',
+            dte: 'DTE 41'
+          });
+        });
+
+        entries.sort(function (a, b) {
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        });
+
+        if (!entries.length) {
+          container.innerHTML = '<div class="empty-state">No hay movimientos confirmados registrados todavía.</div>';
+          return;
+        }
+
+        var rowsHtml = entries.map(function (item) {
+          return (
+            '<tr>' +
+              '<td class="cell-mono">' + escapeHtml(formatShortDate(item.createdAt)) + '</td>' +
+              '<td><span class="cell-primary">' + escapeHtml(item.label) + '</span></td>' +
+              '<td>' + escapeHtml(item.participant) + '</td>' +
+              '<td>' + escapeHtml(item.paymentOrigin) + '</td>' +
+              '<td><span class="status-tag is-accent">' + escapeHtml(item.dte) + '</span></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        container.innerHTML =
+          '<div class="table-wrap">' +
+            '<table class="admin-table">' +
+              '<thead><tr>' +
+                '<th>Fecha</th>' +
+                '<th>Servicio / Curso</th>' +
+                '<th>Participante</th>' +
+                '<th>Origen de pago</th>' +
+                '<th>Documento</th>' +
+              '</tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+
+      function renderAll() {
+        updateSummaryMetrics();
+        renderBookings();
+        renderScheduleConfig();
+        renderAdmissions();
+        renderDirectory();
+        renderCoursesSection();
+        renderApplicationsSection();
+        renderWaitlistSection();
+        renderSurveysSection();
+        renderOperationsSection();
+      }
+
+      /* Manejadores de eventos */
+      document.querySelectorAll('.admin-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('.metric-cell').forEach(function (cell) {
+        cell.addEventListener('click', function () {
+          switchTab(cell.getAttribute('data-goto-tab'), cell.getAttribute('data-scroll-target'));
+        });
+      });
+
+      document.getElementById('admin-toast-close').addEventListener('click', function () {
+        document.getElementById('admin-toast').hidden = true;
+      });
+
+      /* Restablecer datos de prueba con confirmación en línea */
+      document.getElementById('btn-reset-request').addEventListener('click', function () {
+        document.getElementById('reset-confirm-box').hidden = false;
+      });
+      document.getElementById('btn-reset-cancel').addEventListener('click', function () {
+        document.getElementById('reset-confirm-box').hidden = true;
+      });
+      document.getElementById('btn-reset-confirm').addEventListener('click', function () {
+        BookingMock.resetDemoData();
+        CoursesMock.resetDemoData();
+        revealedAdmissionIds = {};
+        pendingCancelBookingCode = '';
+        pendingRemoveClientKey = '';
+        document.getElementById('reset-confirm-box').hidden = true;
+        renderAll();
+        showToast('Se restablecieron los datos de prueba iniciales.');
+      });
+
+      /* Guardar configuración de días y tope diario */
+      document.getElementById('btn-save-schedule').addEventListener('click', function () {
+        var checked = [];
+        document.querySelectorAll('#weekday-checks input[type="checkbox"]:checked').forEach(function (cb) {
+          checked.push(Number(cb.value));
+        });
+        var cap = Number(document.getElementById('daily-cap-select').value);
+        BookingMock.saveScheduleConfig({
+          enabledWeekdays: checked,
+          maxSessionsPerDay: cap
+        });
+        renderScheduleConfig();
+        showToast('Horario base guardado. Los cambios ya rigen en Consultas.');
+      });
+
+      /* Bloquear fecha */
+      document.getElementById('btn-block-date').addEventListener('click', function () {
+        var input = document.getElementById('block-date-input');
+        var val = (input.value || '').trim();
+        if (!val) {
+          showToast('Selecciona una fecha antes de bloquearla.');
+          return;
+        }
+        var current = BookingMock.getScheduleConfig();
+        if (current.blockedDates.indexOf(val) !== -1) {
+          showToast('La fecha ' + formatDateKeyEs(val) + ' ya estaba bloqueada.');
+          return;
+        }
+        BookingMock.toggleBlockedDate(val);
+        input.value = '';
+        renderScheduleConfig();
+        showToast('Fecha ' + formatDateKeyEs(val) + ' bloqueada en la agenda de Consultas.');
+      });
+
+      /* Agregar consultante antiguo manualmente */
+      document.getElementById('manual-client-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var nameInput = document.getElementById('manual-name');
+        var emailInput = document.getElementById('manual-email');
+        var phoneInput = document.getElementById('manual-phone');
+        var feedback = document.getElementById('manual-client-feedback');
+
+        var res = BookingMock.addAuthorizedClient({
+          name: nameInput.value,
+          email: emailInput.value,
+          phone: phoneInput.value
+        });
+
+        if (!res.ok) {
+          feedback.hidden = false;
+          feedback.className = 'form-inline-feedback is-note';
+          feedback.textContent = res.error === 'invalid_email'
+            ? 'Ingresa un correo válido o déjalo vacío si solo registrarás su WhatsApp.'
+            : 'Ingresa al menos un correo electrónico o un número de WhatsApp válido (8 dígitos o más).';
+          return;
+        }
+
+        nameInput.value = '';
+        emailInput.value = '';
+        phoneInput.value = '';
+        feedback.hidden = false;
+        feedback.className = 'form-inline-feedback';
+        feedback.textContent = 'Consultante agregado. Ya puede ingresar directo al calendario desde Consultas.';
+        renderDirectory();
+      });
+
+      document.getElementById('directory-search').addEventListener('input', function () {
+        renderDirectory();
+      });
+
+      /* Filtro de encuestas */
+      document.getElementById('survey-course-select').addEventListener('change', function () {
+        renderSurveysSection();
+      });
+
+      /* Exportar resultados de encuestas (CSV) */
+      document.getElementById('btn-export-surveys').addEventListener('click', function () {
+        var select = document.getElementById('survey-course-select');
+        var courseId = select ? select.value : 'all';
+        var result = CoursesMock.getSurveyResults(courseId);
+        var rows = result.responses.map(function (r) {
+          return [
+            formatShortDate(r.createdAt),
+            r.courseTitle,
+            r.author || 'Anónimo',
+            r.rating,
+            r.q2 || '',
+            r.q3 || '',
+            r.q4 || '',
+            r.q5 || ''
+          ];
+        });
+        downloadCsv(
+          'encuestas-' + courseId + '.csv',
+          ['Fecha', 'Taller', 'Participante', 'Nota (1-5)', 'Lo más significativo', 'Claridad y metodología', 'Aspectos por mejorar', 'Temas para profundizar'],
+          rows
+        );
+        showToast('Archivo CSV de encuestas descargado.');
+      });
+
+      /* Delegación de acciones dentro del main */
+      document.querySelector('main.admin-shell').addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+
+        if (action === 'grant-exception') {
+          var code = btn.getAttribute('data-code');
+          BookingMock.grantBookingException(code).then(function () {
+            renderBookings();
+            showToast('Excepción (<24h) autorizada para la cita ' + code + '.');
+          });
+          return;
+        }
+
+        if (action === 'request-cancel-booking') {
+          pendingCancelBookingCode = btn.getAttribute('data-code');
+          renderBookings();
+          return;
+        }
+
+        if (action === 'abort-cancel-booking') {
+          pendingCancelBookingCode = '';
+          renderBookings();
+          return;
+        }
+
+        if (action === 'confirm-cancel-booking') {
+          var cancelCode = btn.getAttribute('data-code');
+          pendingCancelBookingCode = '';
+          BookingMock.cancelBooking(cancelCode, { byTherapist: true }).then(function () {
+            renderBookings();
+            renderOperationsSection();
+            updateSummaryMetrics();
+            showToast('Sesión ' + cancelCode + ' cancelada. El horario volvió a quedar disponible.');
+          });
+          return;
+        }
+
+        if (action === 'unblock-date') {
+          var dateKey = btn.getAttribute('data-date');
+          BookingMock.toggleBlockedDate(dateKey);
+          renderScheduleConfig();
+          showToast('Se quitó el bloqueo del ' + formatDateKeyEs(dateKey) + '.');
+          return;
+        }
+
+        if (action === 'toggle-reason') {
+          var admId = btn.getAttribute('data-id');
+          revealedAdmissionIds[admId] = !revealedAdmissionIds[admId];
+          renderAdmissions();
+          return;
+        }
+
+        if (action === 'approve-admission') {
+          var email = btn.getAttribute('data-email');
+          var phone = btn.getAttribute('data-phone');
+          var name = btn.getAttribute('data-name');
+          BookingMock.approveClient(email, phone, name).then(function () {
+            renderAdmissions();
+            renderDirectory();
+            updateSummaryMetrics();
+            showToast('Acceso autorizado. El correo y WhatsApp registrados ya abren el calendario en Consultas.');
+          });
+          return;
+        }
+
+        if (action === 'request-remove-client') {
+          pendingRemoveClientKey = btn.getAttribute('data-key');
+          renderDirectory();
+          return;
+        }
+
+        if (action === 'abort-remove-client') {
+          pendingRemoveClientKey = '';
+          renderDirectory();
+          return;
+        }
+
+        if (action === 'confirm-remove-client') {
+          var key = btn.getAttribute('data-key');
+          pendingRemoveClientKey = '';
+          BookingMock.removeAuthorizedClient(key);
+          renderDirectory();
+          showToast('Se retiró el acceso directo del consultante.');
+          return;
+        }
+
+        if (action === 'save-capacity') {
+          var courseId = btn.getAttribute('data-course-id');
+          var input = document.getElementById('cap-input-' + courseId);
+          var newVal = input ? Number(input.value) : NaN;
+          var res = CoursesMock.updateCourseCapacity(courseId, newVal);
+          if (!res.ok) {
+            showToast(res.error === 'below_enrolled'
+              ? 'El cupo no puede ser menor a los inscritos actuales (' + res.minSeats + ').'
+              : 'Ingresa un número entero válido de cupos (entre 1 y 200).');
+            return;
+          }
+          renderCoursesSection();
+          showToast('Cupo máximo actualizado a ' + res.course.maxSeats + '. Ya se refleja en Cursos.');
+          return;
+        }
+
+        if (action === 'export-course-csv') {
+          var exportCourseId = btn.getAttribute('data-course-id');
+          var course = lastLoadedCourses.find(function (c) { return c.id === exportCourseId; });
+          var enrollments = CoursesMock.getEnrollments().filter(function (e) { return e.courseId === exportCourseId; });
+          var rows = enrollments.map(function (e) {
+            return [
+              e.bookingCode,
+              formatShortDate(e.createdAt),
+              e.fullName,
+              e.email,
+              e.phone || '',
+              e.paymentOrigin || '',
+              e.marketingConsent ? 'Sí' : 'No',
+              e.dteType || 'DTE 41'
+            ];
+          });
+          if (!rows.length) {
+            rows.push(['—', '—', 'Sin inscripciones registradas en este navegador', '', '', '', '', 'DTE 41']);
+          }
+          downloadCsv(
+            'inscritos-' + exportCourseId + '.csv',
+            ['Código', 'Fecha', 'Nombre', 'Correo', 'Teléfono', 'Origen de pago', 'Acepta avisos', 'Documento'],
+            rows
+          );
+          showToast('Listado CSV descargado' + (course ? ' (' + course.title + ').' : '.'));
+          return;
+        }
+
+        if (action === 'approve-app') {
+          var appId = btn.getAttribute('data-id');
+          CoursesMock.approveApplicant(appId).then(function (res) {
+            if (res.ok) {
+              renderApplicationsSection();
+              updateSummaryMetrics();
+              showToast('Postulación aprobada. Ya puedes copiar el enlace de matrícula.');
+            }
+          });
+          return;
+        }
+
+        if (action === 'archive-app') {
+          var archiveId = btn.getAttribute('data-id');
+          CoursesMock.rejectApplicant(archiveId).then(function (res) {
+            if (res.ok) {
+              renderApplicationsSection();
+              updateSummaryMetrics();
+              showToast('Postulación archivada.');
+            }
+          });
+          return;
+        }
+
+        if (action === 'copy-link') {
+          var link = btn.getAttribute('data-link');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(function () {
+              showToast('Enlace de matrícula copiado al portapapeles.');
+            }).catch(function () {
+              showToast('Enlace listo: ' + link);
+            });
+          } else {
+            showToast('Enlace listo: ' + link);
+          }
+          return;
+        }
+
+        if (action === 'release-seat') {
+          var targetCourseId = btn.getAttribute('data-course-id');
+          CoursesMock.releaseSeatToWaitlist(targetCourseId).then(function (res) {
+            if (res.ok) {
+              renderCoursesSection();
+              renderWaitlistSection();
+              updateSummaryMetrics();
+              if (res.notifiedEntry) {
+                showToast('Se liberó 1 cupo y se marcó como avisada a ' + res.notifiedEntry.fullName + '.');
+              } else {
+                showToast('Se liberó 1 cupo en el curso.');
+              }
+            }
+          });
+          return;
+        }
+      });
+
+      /* Sincronización automática si otra pestaña modifica Consultas o Cursos */
+      window.addEventListener('storage', function (ev) {
+        if (!ev.key || ev.key.indexOf('na_') === 0) {
+          renderAll();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

@@ -20,7 +20,7 @@ window.NA_CONTENT = {
   home: {
     eyebrow: 'Arte · pensamiento · vida interior',
     headlineHtml: 'Una puerta<br>al conocimiento.<br><em>Un camino<br>hacia lo humano.</em>',
-    intro: 'Un espacio de estudio y conversación en torno a los mitos, la astrología humanista y los lenguajes simbólicos, para mirar la propia historia con calma y criterio.',
+    intro: 'Un espacio de estudio y conversación en torno a los mitos, la astrología humanista y los lenguajes simbólicos, para leer la propia historia con herramientas antiguas y criterio actual.',
     primaryCta: { label: 'Ver cursos y talleres', href: './cursos.html' },
     secondaryCta: { label: 'Conocer la escuela', href: './escuela.html' },
     plateCaption: 'H. KHUNRATH · ORATORIO–LABORATORIO · 1609',
@@ -52,7 +52,7 @@ window.NA_CONTENT = {
       {
         num: 'IV.',
         title: 'Escritos y Reflexiones',
-        description: 'Notas, ensayos breves y lecturas comentadas sobre mitos, ciclos astrológicos y el oficio de pensar sin apuro.',
+        description: 'Notas, ensayos breves y lecturas comentadas sobre mitos, ciclos astrológicos y el oficio de leer despacio.',
         linkLabel: 'Leer escritos →',
         href: './escritos.html'
       }
@@ -71,7 +71,7 @@ window.NA_CONTENT = {
     banner: {
       eyebrow: '§ I — La Escuela',
       title: 'Estudio serio, conversación honesta.',
-      lead: 'Nueva Alejandría nace para ofrecer un lugar donde la mitología, los símbolos y la astrología humanista se estudian con calma, contexto histórico y sentido práctico.'
+      lead: 'Nueva Alejandría nace para ofrecer un lugar donde la mitología, los símbolos y la astrología humanista se estudian con contexto histórico y sentido práctico.'
     },
     manifestoParagraphs: [
       'Vivimos rodeados de información rápida y respuestas en serie. Sin embargo, cuando aparece una pregunta personal de fondo —un cambio de etapa, un duelo, una decisión que cuesta tomar—, casi nunca basta un dato suelto ni un consejo apurado.',
@@ -126,16 +126,16 @@ window.NA_CONTENT = {
 
   cursos: {
     banner: {
-      eyebrow: '§ II — Programas de Estudio · 2026',
+      eyebrow: '§ II — Programas de Estudio · 2027',
       title: 'Cursos y Talleres',
-      lead: 'Clases en vivo y jornadas presenciales en grupos acotados, pensadas para leer con calma, tomar apuntes y conversar sin apuro.'
+      lead: 'Clases en vivo y jornadas presenciales en grupos reducidos, con lecturas guiadas y tiempo para conversar.'
     },
     items: [
       {
         id: 'simbolos',
         badge: 'Online en Vivo · 6 Semanas',
         title: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
-        description: 'Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Revisamos cómo ciertas imágenes antiguas siguen describiendo con nitidez experiencias actuales.',
+        description: 'Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Leemos cada imagen junto a su fuente y la contrastamos con situaciones de hoy.',
         syllabusTitle: 'Contenidos principales del programa:',
         syllabus: [
           'Qué es un símbolo: diferencia entre signo, metáfora y arquetipo.',
@@ -147,7 +147,7 @@ window.NA_CONTENT = {
         priceSub: 'o $XX.XXX USD (estudiantes fuera de Chile)',
         priceModal: '$XX.XXX CLP / $XX.XXX USD',
         specs: [
-          { label: 'Inicio', value: 'Martes 14 de Abril, 2026' },
+          { label: 'Inicio', value: 'Martes 13 de Abril, 2027' },
           { label: 'Horario', value: '19:30 a 21:30 hrs (Chile)' },
           { label: 'Plataforma', value: 'Zoom en directo' },
           { label: 'Material', value: 'Grabaciones y lecturas en PDF' },
@@ -172,7 +172,7 @@ window.NA_CONTENT = {
         priceSub: 'Facilidades en 3 cuotas o $XX.XXX USD',
         priceModal: '$XX.XXX CLP / $XX.XXX USD',
         specs: [
-          { label: 'Inicio', value: 'Jueves 7 de Mayo, 2026' },
+          { label: 'Inicio', value: 'Jueves 6 de Mayo, 2027' },
           { label: 'Horario', value: '19:00 a 21:30 hrs (Chile)' },
           { label: 'Duración', value: '4 meses completos' },
           { label: 'Práctica', value: 'Ejercicios guiados con casos' },
@@ -185,10 +185,10 @@ window.NA_CONTENT = {
         id: 'escritura',
         badge: 'Jornada Presencial · Santiago de Chile',
         title: 'Escritura y Biografía: Taller presencial de lectura de ciclos',
-        description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Pensado para ordenar un momento de cambio sin depender de pantallas ni respuestas rápidas.',
+        description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Escritura a mano, lectura en voz alta y conversación en círculo para ordenar un momento de cambio.',
         syllabusTitle: 'Dinámicas de la jornada:',
         syllabus: [
-          'Introducción breve: cómo mirar una etapa vital como capítulo con contexto.',
+          'Introducción breve: cómo leer una etapa vital con su antes y su después.',
           'Ejercicios guiados de escritura biográfica en silencio.',
           'Mapa de cierres, permanencias y decisiones en curso.',
           'Conversación grupal de cierre en círculo reducido.'
@@ -197,7 +197,7 @@ window.NA_CONTENT = {
         priceSub: 'Incluye cuaderno de trabajo y materiales',
         priceModal: '$XX.XXX CLP',
         specs: [
-          { label: 'Fecha', value: 'Sábado 23 de Mayo, 2026' },
+          { label: 'Fecha', value: 'Sábado 22 de Mayo, 2027' },
           { label: 'Horario', value: '10:00 a 14:00 hrs' },
           { label: 'Lugar', value: 'Espacio Providencia, Santiago' },
           { label: 'Pausa', value: 'Café y conversación' },

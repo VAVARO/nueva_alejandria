@@ -12,7 +12,8 @@
     courses: 'na_courses_state_v2',
     enrollments: 'na_courses_enrollments_v1',
     applications: 'na_courses_applications_v1',
-    waitlist: 'na_courses_waitlist_v1'
+    waitlist: 'na_courses_waitlist_v1',
+    surveys: 'na_courses_surveys_v1'
   };
 
   const DEFAULT_COURSES = [
@@ -20,7 +21,7 @@
       id: 'simbolos',
       baseMode: 'direct',
       title: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
-      description: 'Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Revisamos cómo ciertas imágenes antiguas siguen describiendo con nitidez experiencias actuales.',
+      description: 'Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Leemos cada imagen junto a su fuente y la contrastamos con situaciones de hoy.',
       syllabusTitle: 'Contenidos principales del programa:',
       syllabus: [
         'Qué es un símbolo: diferencia entre signo, metáfora y arquetipo.',
@@ -64,10 +65,10 @@
       id: 'escritura',
       baseMode: 'direct',
       title: 'Escritura y Biografía: Taller presencial de lectura de ciclos',
-      description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Pensado para ordenar un momento de cambio sin depender de pantallas ni respuestas rápidas.',
+      description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Escritura a mano, lectura en voz alta y conversación en círculo para ordenar un momento de cambio.',
       syllabusTitle: 'Dinámicas de la jornada:',
       syllabus: [
-        'Introducción breve: cómo mirar una etapa vital como capítulo con contexto.',
+        'Introducción breve: cómo leer una etapa vital con su antes y su después.',
         'Ejercicios guiados de escritura biográfica en silencio.',
         'Mapa de cierres, permanencias y decisiones en curso.',
         'Conversación grupal de cierre en círculo reducido.'
@@ -110,6 +111,57 @@
       createdAt: '2026-12-19T11:10:00.000Z',
       status: 'waiting',
       notifiedAt: ''
+    }
+  ];
+
+  const DEFAULT_SURVEYS = [
+    {
+      id: 'ENC-DEMO1',
+      courseId: 'simbolos',
+      courseTitle: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
+      author: 'Anónimo',
+      rating: 5,
+      q2: 'La lectura pausada de los mitos y cómo se relacionaron con etapas biográficas cotidianas.',
+      q3: 'Muy claro y riguroso, con lecturas bien escogidas para cada sesión.',
+      q4: 'Quizá sumar una guía breve con el vocabulario inicial antes de la primera clase.',
+      q5: 'Simbolismo de los sueños e iconografía del Renacimiento.',
+      createdAt: '2026-12-10T18:40:00.000Z'
+    },
+    {
+      id: 'ENC-DEMO2',
+      courseId: 'simbolos',
+      courseTitle: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
+      author: 'Francisca Muñoz',
+      rating: 4,
+      q2: 'Los arcanos mayores tratados como secuencia narrativa y no como receta.',
+      q3: 'Profundidad muy cuidada; el ritmo de dos horas funciona bien.',
+      q4: 'Dejar diez minutos más al cierre para preguntas del grupo.',
+      q5: 'Lectura de relatos clásicos aplicados a transiciones adultas.',
+      createdAt: '2026-12-12T15:15:00.000Z'
+    },
+    {
+      id: 'ENC-DEMO3',
+      courseId: 'astrologia',
+      courseTitle: 'Astrología Humanista: Lectura de la Carta Natal',
+      author: 'Anónimo',
+      rating: 5,
+      q2: 'Los laboratorios prácticos con cartas reales fueron decisivos para soltar el miedo a leer.',
+      q3: 'Metodología ordenada paso a paso, sin atajos ni fórmulas rápidas.',
+      q4: 'Mantener las grabaciones disponibles por unas semanas adicionales.',
+      q5: 'Tránsitos y progresiones en profundidad.',
+      createdAt: '2026-12-14T21:05:00.000Z'
+    },
+    {
+      id: 'ENC-DEMO4',
+      courseId: 'escritura',
+      courseTitle: 'Escritura y Biografía: Taller presencial de lectura de ciclos',
+      author: 'Anónimo',
+      rating: 5,
+      q2: 'El silencio inicial y escribir a mano sin interrupciones permitió ordenar meses de dispersión.',
+      q3: 'Consignas precisas y acompañamiento respetuoso durante la conversación final.',
+      q4: 'Ojalá ofrecer una segunda jornada en otoño para dar continuidad al proceso.',
+      q5: 'Continuación de escritura biográfica y diarios de etapa.',
+      createdAt: '2026-12-17T13:30:00.000Z'
     }
   ];
 
@@ -157,6 +209,9 @@
       }
       if (!global.localStorage.getItem(STORAGE_KEYS.waitlist)) {
         writeStorage(STORAGE_KEYS.waitlist, DEFAULT_WAITLIST);
+      }
+      if (!global.localStorage.getItem(STORAGE_KEYS.surveys)) {
+        writeStorage(STORAGE_KEYS.surveys, DEFAULT_SURVEYS);
       }
     } catch (_err) {
       // Sin persistencia
@@ -406,22 +461,96 @@
     };
   }
 
+  /**
+   * Ajusta el cupo máximo de un curso desde admin.html.
+   * No permite bajar de la cantidad de personas ya inscritas.
+   */
+  function updateCourseCapacity(courseId, newMaxSeats) {
+    const courses = readCoursesRaw();
+    const idx = courses.findIndex((c) => c.id === courseId);
+    if (idx === -1) {
+      return { ok: false, error: 'not_found' };
+    }
+    const raw = courses[idx];
+    const parsed = Number(newMaxSeats);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 200) {
+      return { ok: false, error: 'invalid_number', minSeats: raw.enrolledCount };
+    }
+    if (parsed < raw.enrolledCount) {
+      return { ok: false, error: 'below_enrolled', minSeats: raw.enrolledCount };
+    }
+    courses[idx] = Object.assign({}, raw, { maxSeats: parsed });
+    writeStorage(STORAGE_KEYS.courses, courses);
+    return {
+      ok: true,
+      course: computeCourseView(courses[idx], getApplications(), getWaitlist())
+    };
+  }
+
+  /**
+   * Archiva una postulación de Modalidad B sin aprobarla.
+   */
+  async function rejectApplicant(applicationId) {
+    await delay(140);
+    const applications = getApplications();
+    const idx = applications.findIndex((a) => a.id === applicationId);
+    if (idx === -1) {
+      return { ok: false, error: 'not_found' };
+    }
+    applications[idx] = Object.assign({}, applications[idx], {
+      status: 'archived',
+      archivedAt: new Date().toISOString()
+    });
+    writeStorage(STORAGE_KEYS.applications, applications);
+    return {
+      ok: true,
+      application: applications[idx]
+    };
+  }
+
+  /**
+   * Devuelve las respuestas anónimas (o con nombre opcional) de la encuesta post-curso.
+   */
+  function getSurveyResults(courseId) {
+    ensureSeeded();
+    const all = readStorage(STORAGE_KEYS.surveys, DEFAULT_SURVEYS);
+    const target = !courseId || courseId === 'all' ? 'all' : courseId;
+    const filtered = target === 'all'
+      ? all.slice()
+      : all.filter((r) => r.courseId === target);
+    filtered.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    const count = filtered.length;
+    const avg = count > 0
+      ? Math.round((filtered.reduce((acc, r) => acc + Number(r.rating || 0), 0) / count) * 10) / 10
+      : 0;
+    return {
+      courseId: target,
+      count,
+      average: avg,
+      responses: filtered
+    };
+  }
+
   function resetDemoData() {
     writeStorage(STORAGE_KEYS.courses, DEFAULT_COURSES);
     writeStorage(STORAGE_KEYS.enrollments, []);
     writeStorage(STORAGE_KEYS.applications, DEFAULT_APPLICATIONS);
     writeStorage(STORAGE_KEYS.waitlist, DEFAULT_WAITLIST);
+    writeStorage(STORAGE_KEYS.surveys, DEFAULT_SURVEYS);
   }
 
   ensureSeeded();
 
   global.CoursesMock = {
     getCourses,
+    updateCourseCapacity,
     reserveSeatAndPay,
     submitApplication,
     joinWaitlist,
     approveApplicant,
+    rejectApplicant,
     releaseSeatToWaitlist,
+    getSurveyResults,
     getEnrollments,
     getApplications,
     getWaitlist,
