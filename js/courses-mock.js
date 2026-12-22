@@ -268,7 +268,7 @@
   }
 
   /**
-   * Descuenta 1 cupo en Modalidad A y registra la inscripción pagada simulada.
+   * Descuenta 1 cupo en inscripción directa y registra el pago simulado.
    * Futuro reemplazo: transacción en Supabase (reserva 15 min) + orden Flow + Resend.
    */
   async function reserveSeatAndPay(courseId, payload) {
@@ -324,7 +324,7 @@
   }
 
   /**
-   * Guarda una postulación de Modalidad B sin cobrar ni descontar cupos.
+   * Guarda una postulación previa sin cobrar ni descontar cupos.
    * Futuro reemplazo: inserción en `course_applications` en Supabase + correo Resend.
    */
   async function submitApplication(courseId, payload) {
@@ -398,7 +398,7 @@
   }
 
   /**
-   * Aprueba una postulación de Modalidad B y genera un enlace simulado de matrícula.
+   * Aprueba una postulación previa y genera un enlace simulado de matrícula.
    * Futuro reemplazo: actualización en Supabase + envío de enlace de pago vía Resend.
    */
   async function approveApplicant(applicationId) {
@@ -488,7 +488,7 @@
   }
 
   /**
-   * Archiva una postulación de Modalidad B sin aprobarla.
+   * Archiva una postulación previa sin aprobarla.
    */
   async function rejectApplicant(applicationId) {
     await delay(140);

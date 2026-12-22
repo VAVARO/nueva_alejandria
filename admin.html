@@ -613,7 +613,7 @@
           populateSurveySelect(courses);
 
           var rowsHtml = courses.map(function (c) {
-            var modeLabel = c.baseMode === 'application' ? 'Modalidad B · Admisión' : 'Modalidad A · Directa';
+            var modeLabel = c.baseMode === 'application' ? 'Postulación previa' : 'Inscripción directa';
             var stateLabel = c.seatsLeft > 0
               ? (c.seatsLeft + ' disponibles')
               : 'Lista de espera';
@@ -663,7 +663,7 @@
         var list = CoursesMock.getApplications();
 
         if (!list.length) {
-          container.innerHTML = '<div class="empty-state">No hay postulaciones a cursos en Modalidad B.</div>';
+          container.innerHTML = '<div class="empty-state">No hay postulaciones a formaciones registradas.</div>';
           return;
         }
 

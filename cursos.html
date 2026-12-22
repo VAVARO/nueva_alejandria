@@ -183,10 +183,10 @@
       function getModeLabel(course) {
         if (course.effectiveMode === 'direct') {
           const word = course.seatsLeft === 1 ? 'CUPO DISPONIBLE' : 'CUPOS DISPONIBLES';
-          return `MODALIDAD A · INSCRIPCIÓN DIRECTA · ${course.seatsLeft} ${word}`;
+          return `INSCRIPCIÓN DIRECTA · ${course.seatsLeft} ${word}`;
         }
         if (course.effectiveMode === 'application') {
-          return 'MODALIDAD B · ADMISIÓN SUPERVISADA · REQUISITO PREVIO';
+          return 'CON POSTULACIÓN PREVIA · REQUISITO DE INGRESO';
         }
         return 'CUPOS COMPLETOS · LISTA DE ESPERA ACTIVA';
       }
@@ -554,9 +554,9 @@
         const enrollments = api.getEnrollments();
         const rows = state.courses.map((course) => {
           const modeTxt = course.effectiveMode === 'direct'
-            ? 'Modalidad A'
+            ? 'Inscripción directa'
             : course.effectiveMode === 'application'
-              ? 'Modalidad B'
+              ? 'Postulación previa'
               : 'Lista de espera';
           return `
             <tr>
@@ -599,7 +599,7 @@
               <tbody>${rows}</tbody>
             </table>
           </div>
-          <h3 class="drawer-subhead">Inscripciones recientes (Modalidad A)</h3>
+          <h3 class="drawer-subhead">Inscripciones directas recientes</h3>
           ${enrolledHtml}
         `;
 
@@ -669,7 +669,7 @@
           : '<p class="empty-note">No hay personas en lista de espera.</p>';
 
         dpanelApps.innerHTML = `
-          <h3 class="drawer-subhead">Postulaciones (Modalidad B)</h3>
+          <h3 class="drawer-subhead">Postulaciones a formaciones</h3>
           ${appsHtml}
           <h3 class="drawer-subhead">Lista de espera</h3>
           ${wlHtml}

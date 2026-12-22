@@ -147,7 +147,7 @@
               <span class="step-roman">II.</span>
               <h3 class="step-title" id="calendar-step-title">Elige día y hora</h3>
             </div>
-            <p class="step-desc">Solo aparecen clicables los días con horas reales disponibles. Los horarios ocupados se bloquean para todos los servicios según la referencia <strong>America/Santiago</strong>.</p>
+            <p class="step-desc">Solo aparecen clicables los días con horas reales disponibles. Los horarios ocupados se bloquean para todos los servicios según la referencia <strong id="chile-tz-inline">Hora de Chile (GMT-3)</strong>.</p>
 
             <div class="reschedule-banner" id="reschedule-banner" hidden>
               <span id="reschedule-banner-text">Reagendando tu sesión.</span>
@@ -173,7 +173,7 @@
 
               <div class="slots-panel">
                 <h4 class="slots-heading" id="slots-heading">Selecciona un día</h4>
-                <p class="timezone-note" id="timezone-note">Referencia: America/Santiago</p>
+                <p class="timezone-note" id="timezone-note">Horarios de referencia: Hora de Chile (GMT-3).</p>
                 <div class="slots-grid" id="slots-grid">
                   <p class="slots-empty">Elige una fecha en el calendario para ver las horas disponibles.</p>
                 </div>
@@ -452,6 +452,10 @@
         }
       })();
 
+      const chileTimeLabel = (api && typeof api.getChileTimeLabel === 'function')
+        ? api.getChileTimeLabel()
+        : 'Hora de Chile (GMT-3)';
+
       function pad(n) { return String(n).padStart(2, '0'); }
       function currentMonthKey() {
         const now = new Date();
@@ -567,9 +571,14 @@
       const bookingsListContainer = document.querySelector('#bookings-list-container');
       const authorizedEmailsSummary = document.querySelector('#authorized-emails-summary');
 
+      const chileTzInline = document.querySelector('#chile-tz-inline');
+      if (chileTzInline) {
+        chileTzInline.textContent = chileTimeLabel;
+      }
+
       timezoneNote.textContent = detectedTz === 'America/Santiago'
-        ? 'Zona horaria detectada: America/Santiago'
-        : `Zona horaria detectada: ${detectedTz} · Referencia de agenda: America/Santiago`;
+        ? `Horarios de referencia: ${chileTimeLabel}.`
+        : `Horarios de referencia: ${chileTimeLabel}. Si estás en otro país, tu zona horaria local es ${detectedTz}.`;
 
       function getCurrentService() {
         return state.serviceId ? api.SERVICES[state.serviceId] : null;
@@ -870,7 +879,7 @@
         const service = getCurrentService();
         sumService.textContent = service ? `${service.name} (${service.duration})` : '—';
         sumDatetime.textContent = state.selectedDateLabel && state.selectedTime
-          ? `${state.selectedDateLabel} · ${state.selectedTime} hrs (America/Santiago)`
+          ? `${state.selectedDateLabel} · ${state.selectedTime} hrs (${chileTimeLabel})`
           : '—';
         sumModality.textContent = state.modality || (service ? service.modalityLabel : '—');
         sumEmail.textContent = state.verifiedClient ? state.verifiedClient.displayLabel : '—';
@@ -1139,7 +1148,7 @@
         returningConfirmationMeta.innerHTML = [
           `<div><strong>Código de referencia:</strong> ${escapeHtml(booking.bookingCode)}</div>`,
           `<div><strong>Servicio:</strong> ${escapeHtml(booking.serviceName)} (${escapeHtml(service.duration)})</div>`,
-          `<div><strong>Fecha y hora:</strong> ${escapeHtml(booking.dateLabel)} · ${escapeHtml(booking.time)} hrs (America/Santiago)</div>`,
+          `<div><strong>Fecha y hora:</strong> ${escapeHtml(booking.dateLabel)} · ${escapeHtml(booking.time)} hrs (${escapeHtml(chileTimeLabel)})</div>`,
           `<div><strong>Modalidad:</strong> ${escapeHtml(booking.modality)}</div>`,
           `<div><strong>Medio de pago elegido:</strong> ${escapeHtml(booking.paymentOrigin)}</div>`,
           `<div><strong>Consultante:</strong> ${escapeHtml(state.verifiedClient.displayLabel)}</div>`

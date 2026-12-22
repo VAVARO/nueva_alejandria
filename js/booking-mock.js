@@ -70,6 +70,28 @@
 
   const WEEKDAY_SHORT_ES = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
+  /**
+   * Devuelve una etiqueta horaria legible para Chile (ej. "Hora de Chile (GMT-3)"),
+   * adaptándose automáticamente a horario de verano/invierno.
+   */
+  function getChileTimeLabel(date) {
+    try {
+      const refDate = date instanceof Date ? date : new Date();
+      const parts = new Intl.DateTimeFormat('es-CL', {
+        timeZone: 'America/Santiago',
+        timeZoneName: 'shortOffset'
+      }).formatToParts(refDate);
+      const offsetPart = parts.find((p) => p.type === 'timeZoneName');
+      const rawOffset = offsetPart ? String(offsetPart.value || '').trim() : '';
+      if (rawOffset) {
+        return `Hora de Chile (${rawOffset})`;
+      }
+    } catch (_err) {
+      // Respaldo para navegadores sin soporte de shortOffset
+    }
+    return 'Hora de Chile (GMT-3)';
+  }
+
   function normalizeEmail(value) {
     return String(value || '').trim().toLowerCase();
   }
@@ -892,6 +914,7 @@
     SERVICES,
     SEED_AUTHORIZED_CLIENTS,
     normalizePhone,
+    getChileTimeLabel,
     checkClientStatus,
     getRememberedClient,
     saveRememberedClient,
