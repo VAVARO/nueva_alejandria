@@ -65,7 +65,7 @@
       id: 'escritura',
       baseMode: 'direct',
       title: 'Escritura y Biografía: Taller presencial de lectura de ciclos',
-      description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Escritura a mano, lectura en voz alta y conversación en círculo para ordenar un momento de cambio.',
+      description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Santiago. Escritura a mano, lectura en voz alta y conversación en círculo para ordenar un momento de cambio.',
       syllabusTitle: 'Dinámicas de la jornada:',
       syllabus: [
         'Introducción breve: cómo leer una etapa vital con su antes y su después.',
@@ -77,7 +77,7 @@
       priceSub: 'Pago único · incluye cuaderno de trabajo y materiales',
       schedule: 'Sábado 22 de mayo, 2027 · 10:00 a 14:00 hrs',
       duration: 'Jornada intensiva (4 horas)',
-      modality: 'Presencial · Espacio Providencia, Santiago',
+      modality: 'Presencial · Santiago',
       material: 'Cuaderno de trabajo, café y conversación',
       prerequisite: '',
       maxSeats: 12,

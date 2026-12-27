@@ -12,7 +12,7 @@ window.NA_CONTENT = {
     subtitle: 'Escuela para lo humano',
     email: 'contacto@lanuevaalejandria.com',
     location: 'Santiago de Chile',
-    footerTagline: 'Escuela de estudio y conversación sobre mitología, símbolos, astrología humanista y biografía. Clases en grupos reducidos y atención individual, online y presencial en Santiago.',
+    footerTagline: 'Escuela de estudio y conversación sobre mitología, símbolos, astrología y biografía. Clases, talleres y atención individual, online y presencial en Santiago.',
     copyright: '© 2026 Nueva Alejandría · Escuela para lo humano · Todos los derechos reservados.',
     footerNote: 'Santiago de Chile · Online y presencial'
   },
@@ -20,7 +20,7 @@ window.NA_CONTENT = {
   home: {
     eyebrow: 'Arte · pensamiento · vida interior',
     headlineHtml: 'Una puerta<br>al conocimiento.<br><em>Un camino<br>hacia lo humano.</em>',
-    intro: 'Un espacio de estudio y conversación en torno a los mitos, la astrología humanista y los lenguajes simbólicos, para leer la propia historia con herramientas antiguas y criterio actual.',
+    intro: 'Un espacio de estudio y conversación en torno a los mitos, la astrología y los lenguajes simbólicos, para leer la propia historia con herramientas antiguas y criterio actual.',
     primaryCta: { label: 'Ver cursos y talleres', href: './cursos.html' },
     secondaryCta: { label: 'Conocer la escuela', href: './escuela.html' },
     plateCaption: 'H. KHUNRATH · ORATORIO–LABORATORIO · 1609',
@@ -31,21 +31,21 @@ window.NA_CONTENT = {
       {
         num: 'I.',
         title: 'La Escuela',
-        description: 'Quiénes somos, de dónde viene el nombre Nueva Alejandría y cómo entendemos el cruce entre mitología clásica, filosofía hermética y astrología humanista.',
+        description: 'Quiénes somos, de dónde viene el nombre Nueva Alejandría y qué tradiciones confluyen en el estudio de la mitología, los símbolos y la astrología.',
         linkLabel: 'Entrar a La Escuela →',
         href: './escuela.html'
       },
       {
         num: 'II.',
         title: 'Cursos y Talleres',
-        description: 'Ciclos de estudio online en vivo y jornadas presenciales en Santiago, con grupos reducidos, lecturas comentadas y espacio real para preguntar.',
+        description: 'Ciclos de estudio online en vivo y jornadas presenciales en Santiago, con lecturas comentadas y espacio para preguntar.',
         linkLabel: 'Ver catálogo de cursos →',
         href: './cursos.html'
       },
       {
         num: 'III.',
         title: 'Consultas Individuales',
-        description: 'Lectura de Carta Natal y Acompañamiento Biográfico con Alejandra Silva Pérez. Sesiones confidenciales, presenciales en Providencia y online.',
+        description: 'Lectura de Carta Natal y Acompañamiento Biográfico con Alejandra Silva Pérez. Sesiones confidenciales, presenciales en Santiago y online.',
         linkLabel: 'Ver consultas individuales →',
         href: './consultas.html'
       },
@@ -60,40 +60,40 @@ window.NA_CONTENT = {
     founderStrip: {
       eyebrow: '§ II — Fundadora y Dirección',
       name: 'Alejandra Silva Pérez',
-      bio: 'Periodista, astróloga y terapeuta biográfica. Su trabajo cruza el rigor de la lectura y el relato con el estudio simbólico, acompañando a personas y grupos a reconocer las preguntas que ordenan su momento vital.',
-      linkLabel: 'Leer biografía y trayectoria →',
+      bio: 'Terapeuta y fundadora de Nueva Alejandría. Reúne clases, talleres y atención individual en torno a la astrología, la mitología, los símbolos y distintas tradiciones contemplativas.',
+      linkLabel: 'Ver La Escuela y trayectoria →',
       linkHref: './escuela.html#fundadora',
-      quote: '«Acompañar a una persona es abrir un tiempo de escucha y lucidez para que pueda leer con honestidad su propia historia.»'
+      quote: '«Acompañar a una persona es abrir un tiempo de escucha para leer con honestidad su propia historia.»'
     }
   },
 
   escuela: {
     banner: {
       eyebrow: '§ I — La Escuela',
-      title: 'Estudio serio, conversación honesta.',
-      lead: 'Nueva Alejandría nace para ofrecer un lugar donde la mitología, los símbolos y la astrología humanista se estudian con contexto histórico y sentido práctico.'
+      title: 'Mitología, símbolos, astrología y biografía.',
+      lead: 'Nueva Alejandría reúne clases, talleres y sesiones individuales en torno a distintas tradiciones simbólicas y espirituales.'
     },
     manifestoParagraphs: [
-      'Vivimos rodeados de información rápida y respuestas en serie. Sin embargo, cuando aparece una pregunta personal de fondo —un cambio de etapa, un duelo, una decisión que cuesta tomar—, casi nunca basta un dato suelto ni un consejo apurado.',
-      'El nombre Nueva Alejandría evoca la antigua biblioteca mediterránea donde convivían el pensamiento griego, la tradición egipcia y las letras de Oriente. Recuperamos esa disposición abierta: leer los grandes relatos y lenguajes simbólicos como herramientas para entender mejor cómo vivimos hoy.',
-      'Aquí la astrología no es un horóscopo predictivo ni una promesa cerrada sobre el futuro: trabajamos la carta natal como un mapa simbólico de tendencias, preguntas y ciclos. Del mismo modo, los mitos clásicos no son curiosidades de museo, sino relatos precisos sobre los conflictos y aprendizajes que se repiten en toda biografía humana.'
+      'El nombre Nueva Alejandría recuerda a la antigua biblioteca del Mediterráneo, donde convivían el pensamiento griego, la tradición egipcia y las letras de Oriente. Aquí reunimos tradiciones distintas para leerlas con contexto y llevarlas a la experiencia cotidiana.',
+      'En los cursos y sesiones trabajamos la astrología como mapa simbólico de tendencias y ciclos, junto a los mitos clásicos, el tarot, el hermetismo y las tradiciones contemplativas.',
+      'Cada lectura apunta a ordenar preguntas reales: un cambio de etapa, un duelo o una decisión que requiere tiempo y contexto.'
     ],
-    manifestoQuote: '«No estudiamos para acumular citas, sino para afinar la mirada con que leemos nuestra propia vida.»',
+    manifestoQuote: '«Estudiamos estos lenguajes antiguos para leer con mayor claridad lo que vivimos hoy.»',
     pillars: [
       {
         num: 'I.',
         title: 'El símbolo como lengua común',
-        description: 'Las imágenes míticas, los arcanos y los símbolos planetarios dicen en síntesis lo que a veces el discurso técnico aplana. Aprender a leerlos amplía la comprensión de la experiencia cotidiana.'
+        description: 'Los mitos, los arcanos y los símbolos planetarios ofrecen imágenes precisas para nombrar experiencias cotidianas que el lenguaje técnico suele dejar cortas.'
       },
       {
         num: 'II.',
-        title: 'La biografía como lectura consciente',
-        description: 'Toda vida tiene ritmos, cortes y etapas de maduración. Revisar la propia historia con perspectiva permite atravesar crisis y decisiones con mayor claridad y responsabilidad.'
+        title: 'Lectura de la propia historia',
+        description: 'Toda vida atraviesa ritmos, cierres y etapas de cambio. Mirar la biografía con perspectiva ayuda a ordenar decisiones y transiciones.'
       },
       {
         num: 'III.',
-        title: 'Estudio y vida cotidiana',
-        description: 'Alternamos el tiempo de lectura y silencio con la conversación concreta y el trabajo diario. Lo que se estudia en clase tiene valor cuando dialoga con lo que pasa fuera de la pantalla.'
+        title: 'Estudio y vida diaria',
+        description: 'Alternamos lectura, conversación y trabajo personal. Lo que se revisa en clase o en sesión tiene sentido cuando dialoga con lo que ocurre fuera de la pantalla.'
       }
     ],
     archiveNote: {
@@ -102,25 +102,112 @@ window.NA_CONTENT = {
       subtitle: 'Lámina de Heinrich Khunrath atribuida a Paullus van der Doort · Dominio público',
       ctaLabel: 'Ver lámina de archivo ↗'
     },
+    afluentesSection: {
+      eyebrow: '§ II — Afluentes y archivo visual',
+      title: 'Referencias visuales de la escuela.',
+      lead: 'Algunas de las tradiciones e imágenes de archivo que acompañan el trabajo en Nueva Alejandría.'
+    },
+    afluentes: [
+      {
+        num: 'I',
+        stream: 'Mitología griega',
+        title: 'Circe Invidiosa',
+        artist: 'John William Waterhouse',
+        year: '1892',
+        source: 'Dominio público',
+        image: './assets/afluentes/mitologia_circe.jpg',
+        position: 'center 22%'
+      },
+      {
+        num: 'II',
+        stream: 'Alquimia y hermetismo',
+        title: 'Splendor Solis · Sol naciente',
+        artist: 'Splendor Solis (atrib. Salomon Trismosin)',
+        year: '1582',
+        source: 'Dominio público',
+        image: './assets/afluentes/alquimia_splendor_solis.jpg',
+        position: 'center center'
+      },
+      {
+        num: 'III',
+        stream: 'Tarot simbólico',
+        title: 'La Estrella (Arcano XVII)',
+        artist: 'Baraja Visconti-Sforza',
+        year: 'c. 1450',
+        source: 'Dominio público',
+        image: './assets/afluentes/tarot_visconti_estrella.jpg',
+        position: 'center 25%'
+      },
+      {
+        num: 'IV',
+        stream: 'Tradición medieval',
+        title: 'El Hombre Zodiacal',
+        artist: 'Hermanos Limbourg · Très Riches Heures',
+        year: 's. XV',
+        source: 'Dominio público',
+        image: './assets/afluentes/medieval_hombre_zodiacal.jpg',
+        position: 'center 20%'
+      },
+      {
+        num: 'V',
+        stream: 'Cristianismo',
+        title: 'La Magdalena de la llama humeante',
+        artist: 'Georges de La Tour',
+        year: 'c. 1640',
+        source: 'Dominio público',
+        image: './assets/afluentes/cristianismo_magdalena.jpg',
+        position: 'center 18%'
+      },
+      {
+        num: 'VI',
+        stream: 'Budismo',
+        title: 'Descenso de Amida Buda',
+        artist: 'Pintura japonesa (Raigō)',
+        year: 'Período Kamakura',
+        source: 'Dominio público',
+        image: './assets/afluentes/budismo_amida.jpg',
+        position: 'center 20%'
+      },
+      {
+        num: 'VII',
+        stream: 'Humanismo y estudio',
+        title: 'Melencolia I',
+        artist: 'Alberto Durero',
+        year: '1514',
+        source: 'Dominio público',
+        image: './assets/afluentes/humanismo_melencolia.jpg',
+        position: 'center 20%'
+      },
+      {
+        num: 'VIII',
+        stream: 'Astrología y cielos',
+        title: 'Planisphaerium Ptolemaicum',
+        artist: 'Andreas Cellarius · Harmonia Macrocosmica',
+        year: '1660',
+        source: 'Dominio público',
+        image: './assets/afluentes/astrologia_cellarius.jpg',
+        position: 'center center'
+      }
+    ],
     founder: {
       name: 'Alejandra Silva Pérez',
       role: 'Fundadora y Directora',
       monogram: 'A · S · P',
       caption: 'Alejandra Silva Pérez · Santiago de Chile',
       bioParagraphs: [
-        'Periodista de la Universidad de Chile, astróloga y terapeuta biográfica. Durante más de una década ha unido la investigación, la escritura y el estudio simbólico en clases, talleres y sesiones individuales.',
-        'Su trabajo pone el acento en la claridad del lenguaje y en el respeto por los procesos de cada persona: detenerse a mirar, formular buenas preguntas y sostener una conversación sin fórmulas prefabricadas.'
+        'Fundadora de Nueva Alejandría. Dirige clases, talleres y sesiones individuales en modalidad online y presencial en Santiago.',
+        'Su trabajo reúne astrología, terapia, mitología y estudio de distintas tradiciones espirituales y simbólicas. (Texto biográfico definitivo en preparación con Alejandra.)'
       ],
       credentials: [
-        '— Periodista titulada (Universidad de Chile)',
-        '— Astróloga humanista y arquetípica',
-        '— Terapeuta de acompañamiento biográfico',
-        '— Docente de mitología y simbología'
+        '— Clases y talleres',
+        '— Atención individual (online y presencial en Santiago)',
+        '— Terapia e investigación espiritual',
+        '— Podcast y divulgación'
       ]
     },
     cta: {
-      title: 'El camino comienza con una pregunta.',
-      lead: 'Puedes revisar los próximos cursos y talleres o consultar la modalidad de sesiones individuales con Alejandra.'
+      title: 'Clases, talleres y consultas.',
+      lead: 'Revisa el catálogo de cursos o las opciones de sesión individual con Alejandra.'
     }
   },
 
@@ -128,7 +215,7 @@ window.NA_CONTENT = {
     banner: {
       eyebrow: '§ II — Programas de Estudio · 2027',
       title: 'Cursos y Talleres',
-      lead: 'Clases en vivo y jornadas presenciales en grupos reducidos, con lecturas guiadas y tiempo para conversar.'
+      lead: 'Clases en vivo y jornadas presenciales, con lecturas guiadas y tiempo para conversar.'
     },
     items: [
       {
@@ -185,7 +272,7 @@ window.NA_CONTENT = {
         id: 'escritura',
         badge: 'Jornada Presencial · Santiago de Chile',
         title: 'Escritura y Biografía: Taller presencial de lectura de ciclos',
-        description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Providencia. Escritura a mano, lectura en voz alta y conversación en círculo para ordenar un momento de cambio.',
+        description: 'Una mañana de escritura a mano, lectura compartida y revisión de etapas personales en Santiago. Escritura a mano, lectura en voz alta y conversación en círculo para ordenar un momento de cambio.',
         syllabusTitle: 'Dinámicas de la jornada:',
         syllabus: [
           'Introducción breve: cómo leer una etapa vital con su antes y su después.',
@@ -199,7 +286,7 @@ window.NA_CONTENT = {
         specs: [
           { label: 'Fecha', value: 'Sábado 22 de Mayo, 2027' },
           { label: 'Horario', value: '10:00 a 14:00 hrs' },
-          { label: 'Lugar', value: 'Espacio Providencia, Santiago' },
+          { label: 'Lugar', value: 'Santiago' },
           { label: 'Pausa', value: 'Café y conversación' },
           { label: 'Cupos', value: '12 participantes presenciales' }
         ],
@@ -213,7 +300,7 @@ window.NA_CONTENT = {
     banner: {
       eyebrow: '§ III — Consultas Individuales',
       title: 'Lectura de Carta Natal y Acompañamiento Biográfico',
-      lead: 'Dos formas de trabajo individual y confidencial con Alejandra Silva Pérez, en modalidad online o presencial en Providencia, Santiago.'
+      lead: 'Dos formas de trabajo individual y confidencial con Alejandra Silva Pérez, en modalidad online o presencial en Santiago.'
     },
     introTitle: 'Dos servicios para mirar tu momento vital con perspectiva',
     introParagraphs: [
@@ -239,7 +326,7 @@ window.NA_CONTENT = {
       },
       {
         title: 'II. Sesión en Profundidad',
-        description: 'Encuentro de 75 a 90 minutos por Zoom (Chile y el extranjero) o presencial en Providencia, Santiago.'
+        description: 'Encuentro de 75 a 90 minutos por Zoom (Chile y el extranjero) o presencial en Santiago.'
       },
       {
         title: 'III. Registro de Audio',
@@ -271,7 +358,7 @@ window.NA_CONTENT = {
     banner: {
       eyebrow: '§ IV — Bitácora',
       title: 'Escritos y Reflexiones',
-      lead: 'El Cuaderno de Alejandría: ensayos breves, apuntes de clase y lecturas sobre mitología, astrología biográfica y el oficio de leer despacio.'
+      lead: 'El Cuaderno de Alejandría: ensayos breves, apuntes de clase y lecturas sobre mitología, astrología y el oficio de leer despacio.'
     },
     essays: [
       {
@@ -291,11 +378,11 @@ window.NA_CONTENT = {
       },
       {
         id: 'saturno',
-        category: 'Astrología Biográfica',
+        category: 'Astrología',
         date: '02 Feb 2026',
         readingTime: 'Tiempo estimado de lectura: ~5 min',
         title: 'Saturno y el retorno de los 29 años: el peso del tiempo como oficio',
-        meta: 'Astrología Biográfica · Por Alejandra Silva Pérez',
+        meta: 'Astrología · Por Alejandra Silva Pérez',
         snippet: 'La tradición antigua describió a Saturno con dureza. Mirado desde la biografía, su primer retorno marca el paso de las expectativas heredadas a las decisiones propias.',
         bodyHtml: `
           <p>Entre los veintiocho y los treinta años, Saturno completa su primera vuelta alrededor del Sol y regresa al grado zodiacal que ocupaba al momento de nacer. En los textos antiguos solía llamárselo el planeta del límite, del invierno o de la demora.</p>

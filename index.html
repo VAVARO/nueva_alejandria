@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nueva Alejandría · Escuela para lo humano</title>
-  <meta name="description" content="Nueva Alejandría · Escuela para lo humano, fundada por Alejandra Silva Pérez. Arte, pensamiento, astrología humanista y vida interior.">
+  <meta name="description" content="Nueva Alejandría · Escuela para lo humano, fundada por Alejandra Silva Pérez. Arte, pensamiento, astrología y vida interior.">
   
   <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="stylesheet" href="./assets/styles.css">
@@ -14,14 +14,15 @@
     .hero {
       background: var(--paper-alt);
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
     }
     .hero-grid {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 52px 5% 48px;
+      padding: 44px 5% 40px;
       display: grid;
-      grid-template-columns: minmax(340px, 0.9fr) minmax(0, 1.3fr);
-      gap: 52px;
+      grid-template-columns: minmax(340px, 0.88fr) minmax(0, 1.12fr);
+      gap: 48px;
       align-items: center;
     }
     .hero-copy {
@@ -99,52 +100,53 @@
 
     .hero-plate {
       margin: 0;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      padding: 12px;
-      border-radius: 0;
-      box-shadow: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
     .hero-plate-img {
       width: 100%;
+      max-width: 590px;
       height: auto;
       display: block;
       object-fit: contain;
-      border-radius: 0;
-      filter: contrast(1.06);
-      transition: filter 200ms var(--ease-out);
-    }
-    .hero.high-contrast .hero-plate-img {
-      filter: grayscale(1) contrast(1.45) brightness(0.95);
+      mix-blend-mode: multiply;
+      opacity: 0.88;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.65) 6%, #000 16%, #000 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.65) 6%, #000 16%, #000 100%);
     }
     .hero-plate-caption {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      margin-top: 10px;
+      width: 100%;
+      max-width: 590px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px 16px;
       font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: .16em;
+      font-weight: 500;
+      letter-spacing: .12em;
       color: var(--text-light);
     }
-    .tools { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tools button {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 7px 12px;
+    .hero-plate-open {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 2px 0;
       font-size: 0.75rem;
-      letter-spacing: .02em;
+      font-weight: 500;
+      letter-spacing: .03em;
       color: var(--ink);
-      border-radius: 0;
+      cursor: pointer;
     }
     @media (hover: hover) and (pointer: fine) {
-      .tools button:hover {
-        border-color: var(--ink);
-        background: var(--paper-warm);
+      .hero-plate-open:hover {
+        color: var(--teal);
+        border-color: var(--teal);
       }
     }
 
@@ -271,8 +273,11 @@
     .modal-head h3 { font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; color: var(--ink); }
 
     @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 32px; padding: 36px 5% 40px; }
-      .hero-plate { padding: 8px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; padding: 32px 5% 36px; }
+      .hero-plate-img {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
       .hero-plate-caption { flex-direction: column; align-items: flex-start; }
       .portal-grid { grid-template-columns: 1fr; }
       .founder-strip-inner { grid-template-columns: 1fr; gap: 30px; }
@@ -313,7 +318,7 @@
         <div class="hero-copy">
           <div class="eyebrow" id="home-eyebrow">Arte · pensamiento · vida interior</div>
           <h1 id="home-headline">Una puerta<br>al conocimiento.<br><em>Un camino<br>hacia lo humano.</em></h1>
-          <p class="intro" id="home-intro">Un espacio de estudio y conversación en torno a los mitos, la astrología humanista y los lenguajes simbólicos, para leer la propia historia con herramientas antiguas y criterio actual.</p>
+          <p class="intro" id="home-intro">Un espacio de estudio y conversación en torno a los mitos, la astrología y los lenguajes simbólicos, para leer la propia historia con herramientas antiguas y criterio actual.</p>
           <div class="actions">
             <a class="btn-primary" id="home-cta-primary" href="./cursos.html">Ver cursos y talleres <span aria-hidden="true">↗</span></a>
             <a class="btn-secondary" id="home-cta-secondary" href="./escuela.html">Conocer la escuela</a>
@@ -322,18 +327,15 @@
 
         <figure class="hero-plate">
           <img
-            src="./assets/Rar9441_Labor.jpg"
+            src="./assets/khunrath_hero.jpg"
             alt="Grabado completo del Oratorio y el Laboratorio de Heinrich Khunrath (1609), del Amphitheatrum Sapientiae Aeternae"
             class="hero-plate-img"
-            width="938"
-            height="826"
+            width="648"
+            height="668"
           >
           <figcaption class="hero-plate-caption">
             <span id="home-plate-caption">H. KHUNRATH · ORATORIO–LABORATORIO · 1609</span>
-            <div class="tools">
-              <button type="button" id="toggle-tone" aria-pressed="false">Más contraste ◐</button>
-              <button type="button" id="open-art">Ver lámina completa ↗</button>
-            </div>
+            <button type="button" class="hero-plate-open" id="open-art">Ver lámina original ↗</button>
           </figcaption>
         </figure>
       </div>
@@ -353,7 +355,7 @@
           <div>
             <span class="card-num">I.</span>
             <h3>La Escuela</h3>
-            <p>Quiénes somos, de dónde viene el nombre Nueva Alejandría y cómo entendemos el cruce entre mitología clásica, filosofía hermética y astrología humanista.</p>
+            <p>Quiénes somos, de dónde viene el nombre Nueva Alejandría y qué tradiciones confluyen en el estudio de la mitología, los símbolos y la astrología.</p>
           </div>
           <a class="portal-link" href="./escuela.html">Entrar a La Escuela →</a>
         </article>
@@ -363,7 +365,7 @@
           <div>
             <span class="card-num">II.</span>
             <h3>Cursos y Talleres</h3>
-            <p>Ciclos de estudio online en vivo y jornadas presenciales en Santiago, con grupos reducidos, lecturas comentadas y espacio real para preguntar.</p>
+            <p>Ciclos de estudio online en vivo y jornadas presenciales en Santiago, con lecturas comentadas y espacio para preguntar.</p>
           </div>
           <a class="portal-link" href="./cursos.html">Ver catálogo de cursos →</a>
         </article>
@@ -373,7 +375,7 @@
           <div>
             <span class="card-num">III.</span>
             <h3>Consultas Individuales</h3>
-            <p>Lectura de Carta Natal y Acompañamiento Biográfico con Alejandra Silva Pérez. Sesiones confidenciales, presenciales en Providencia y online.</p>
+            <p>Lectura de Carta Natal y Acompañamiento Biográfico con Alejandra Silva Pérez. Sesiones confidenciales, presenciales en Santiago y online.</p>
           </div>
           <a class="portal-link" href="./consultas.html">Ver consultas individuales →</a>
         </article>
@@ -396,7 +398,7 @@
         <div>
           <span class="section-eyebrow" id="home-founder-eyebrow">§ II — Fundadora y Dirección</span>
           <h3 id="home-founder-name">Alejandra Silva Pérez</h3>
-          <p id="home-founder-bio">Periodista, astróloga y terapeuta biográfica. Su trabajo cruza el rigor de la lectura y el relato con el estudio simbólico, acompañando a personas y grupos a reconocer las preguntas que ordenan su momento vital.</p>
+          <p id="home-founder-bio">Terapeuta y fundadora de Nueva Alejandría. Reúne clases, talleres y atención individual en torno a la astrología, la mitología, los símbolos y distintas tradiciones contemplativas.</p>
           <a class="portal-link" id="home-founder-link" href="./escuela.html#fundadora">Leer biografía y trayectoria →</a>
         </div>
         <blockquote class="founder-quote-box" id="home-founder-quote">
@@ -412,7 +414,7 @@
       <div class="footer-brand">
         <div class="brand-title">Nueva Alejandría</div>
         <div class="brand-subtitle">Escuela para lo humano</div>
-        <p id="footer-tagline">Escuela de estudio y conversación sobre mitología, símbolos, astrología humanista y biografía. Clases en grupos reducidos y atención individual, online y presencial en Santiago.</p>
+        <p id="footer-tagline">Escuela de estudio y conversación sobre mitología, símbolos, astrología y biografía. Clases, talleres y atención individual, online y presencial en Santiago.</p>
       </div>
 
       <div class="footer-col">
@@ -440,7 +442,7 @@
 
     <div class="footer-bottom">
       <span>© 2026 Nueva Alejandría · Escuela para lo humano · Todos los derechos reservados.</span>
-      <a href="#open-art" id="footer-art-link" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Grabado: H. Khunrath (1609) · Dominio Público</a>
+      <span>Santiago de Chile · Online y presencial</span>
     </div>
   </footer>
 
@@ -507,21 +509,10 @@
       };
     }
 
-    const hero = document.querySelector('.hero');
-    const toneBtn = document.querySelector('#toggle-tone');
-    if (toneBtn && hero) {
-      toneBtn.onclick = () => {
-        const active = hero.classList.toggle('high-contrast');
-        toneBtn.setAttribute('aria-pressed', String(active));
-        toneBtn.textContent = active ? 'Contraste normal ◐' : 'Más contraste ◐';
-      };
-    }
-
     const modalArt = document.querySelector('#modal-art');
     const openArtBtn = document.querySelector('#open-art');
     const closeArtBtn = document.querySelector('#close-art');
     const btnCloseArtBottom = document.querySelector('#btn-close-art-bottom');
-    const footerArtLink = document.querySelector('#footer-art-link');
     if (modalArt) {
       const openArt = () => { if (!modalArt.open) modalArt.showModal(); };
       const closeArt = () => { if (modalArt.open) modalArt.close(); };
@@ -529,7 +520,6 @@
       if (openArtBtn) openArtBtn.onclick = openArt;
       if (closeArtBtn) closeArtBtn.onclick = closeArt;
       if (btnCloseArtBottom) btnCloseArtBottom.onclick = closeArt;
-      if (footerArtLink) footerArtLink.onclick = (e) => { e.preventDefault(); openArt(); };
       modalArt.addEventListener('click', (e) => { if (e.target === modalArt) closeArt(); });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modalArt.open) closeArt();

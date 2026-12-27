@@ -48,7 +48,7 @@
       priceLabel: '$XX.XXX CLP',
       description: 'Proceso de escucha y acompañamiento personal para ordenar un momento vital o una decisión en curso. No solicita datos astrológicos.',
       requiresNatalData: false,
-      modalities: ['Online (Zoom)', 'Presencial (Providencia, Santiago)']
+      modalities: ['Online (Zoom)', 'Presencial (Santiago)']
     },
     'carta-natal': {
       id: 'carta-natal',
