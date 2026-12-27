@@ -70,12 +70,12 @@ window.NA_CONTENT = {
   escuela: {
     banner: {
       eyebrow: '§ I — La Escuela',
-      title: 'Mitología, símbolos, astrología y biografía.',
+      title: 'Mitología, símbolos y astrología.',
       lead: 'Nueva Alejandría reúne clases, talleres y sesiones individuales en torno a distintas tradiciones simbólicas y espirituales.'
     },
     manifestoParagraphs: [
       'El nombre Nueva Alejandría recuerda a la antigua biblioteca del Mediterráneo, donde convivían el pensamiento griego, la tradición egipcia y las letras de Oriente. Aquí reunimos tradiciones distintas para leerlas con contexto y llevarlas a la experiencia cotidiana.',
-      'En los cursos y sesiones trabajamos la astrología como mapa simbólico de tendencias y ciclos, junto a los mitos clásicos, el tarot, el hermetismo y las tradiciones contemplativas.',
+      'En los cursos y sesiones trabajamos la astrología como mapa simbólico de tendencias y ciclos, junto a los mitos clásicos, el tarot y tradiciones como el cristianismo y el budismo.',
       'Cada lectura apunta a ordenar preguntas reales: un cambio de etapa, un duelo o una decisión que requiere tiempo y contexto.'
     ],
     manifestoQuote: '«Estudiamos estos lenguajes antiguos para leer con mayor claridad lo que vivimos hoy.»',
@@ -96,16 +96,10 @@ window.NA_CONTENT = {
         description: 'Alternamos lectura, conversación y trabajo personal. Lo que se revisa en clase o en sesión tiene sentido cuando dialoga con lo que ocurre fuera de la pantalla.'
       }
     ],
-    archiveNote: {
-      eyebrow: 'Archivo gráfico · 1609',
-      title: 'Amphitheatrum Sapientiae Aeternae — edición en libro abierto',
-      subtitle: 'Lámina de Heinrich Khunrath atribuida a Paullus van der Doort · Dominio público',
-      ctaLabel: 'Ver lámina de archivo ↗'
-    },
     afluentesSection: {
-      eyebrow: '§ II — Afluentes y archivo visual',
-      title: 'Referencias visuales de la escuela.',
-      lead: 'Algunas de las tradiciones e imágenes de archivo que acompañan el trabajo en Nueva Alejandría.'
+      eyebrow: '§ II',
+      title: 'Afluentes',
+      lead: ''
     },
     afluentes: [
       {
@@ -120,17 +114,7 @@ window.NA_CONTENT = {
       },
       {
         num: 'II',
-        stream: 'Alquimia y hermetismo',
-        title: 'Splendor Solis · Sol naciente',
-        artist: 'Splendor Solis (atrib. Salomon Trismosin)',
-        year: '1582',
-        source: 'Dominio público',
-        image: './assets/afluentes/alquimia_splendor_solis.jpg',
-        position: 'center center'
-      },
-      {
-        num: 'III',
-        stream: 'Tarot simbólico',
+        stream: 'Tarot',
         title: 'La Estrella (Arcano XVII)',
         artist: 'Baraja Visconti-Sforza',
         year: 'c. 1450',
@@ -139,7 +123,7 @@ window.NA_CONTENT = {
         position: 'center 25%'
       },
       {
-        num: 'IV',
+        num: 'III',
         stream: 'Tradición medieval',
         title: 'El Hombre Zodiacal',
         artist: 'Hermanos Limbourg · Très Riches Heures',
@@ -149,7 +133,7 @@ window.NA_CONTENT = {
         position: 'center 20%'
       },
       {
-        num: 'V',
+        num: 'IV',
         stream: 'Cristianismo',
         title: 'La Magdalena de la llama humeante',
         artist: 'Georges de La Tour',
@@ -159,7 +143,7 @@ window.NA_CONTENT = {
         position: 'center 18%'
       },
       {
-        num: 'VI',
+        num: 'V',
         stream: 'Budismo',
         title: 'Descenso de Amida Buda',
         artist: 'Pintura japonesa (Raigō)',
@@ -169,18 +153,8 @@ window.NA_CONTENT = {
         position: 'center 20%'
       },
       {
-        num: 'VII',
-        stream: 'Humanismo y estudio',
-        title: 'Melencolia I',
-        artist: 'Alberto Durero',
-        year: '1514',
-        source: 'Dominio público',
-        image: './assets/afluentes/humanismo_melencolia.jpg',
-        position: 'center 20%'
-      },
-      {
-        num: 'VIII',
-        stream: 'Astrología y cielos',
+        num: 'VI',
+        stream: 'Astrología',
         title: 'Planisphaerium Ptolemaicum',
         artist: 'Andreas Cellarius · Harmonia Macrocosmica',
         year: '1660',
@@ -221,14 +195,14 @@ window.NA_CONTENT = {
       {
         id: 'simbolos',
         badge: 'Online en Vivo · 6 Semanas',
-        title: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
+        title: 'El Lenguaje de los Símbolos: Mitología y Tarot',
         description: 'Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Leemos cada imagen junto a su fuente y la contrastamos con situaciones de hoy.',
         syllabusTitle: 'Contenidos principales del programa:',
         syllabus: [
           'Qué es un símbolo: diferencia entre signo, metáfora y arquetipo.',
           'Lectura de relatos clásicos y motivos míticos recurrentes.',
           'Los 22 Arcanos Mayores del Tarot como secuencia de aprendizaje vital.',
-          'Principios básicos del imaginario alquímico aplicados a la lectura biográfica.'
+          'Lectura de imágenes clásicas aplicadas a la experiencia cotidiana.'
         ],
         priceClp: '$XX.XXX CLP',
         priceSub: 'o $XX.XXX USD (estudiantes fuera de Chile)',

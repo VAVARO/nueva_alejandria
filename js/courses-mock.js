@@ -9,25 +9,25 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    courses: 'na_courses_state_v2',
+    courses: 'na_courses_state_v3',
     enrollments: 'na_courses_enrollments_v1',
     applications: 'na_courses_applications_v1',
     waitlist: 'na_courses_waitlist_v1',
-    surveys: 'na_courses_surveys_v1'
+    surveys: 'na_courses_surveys_v2'
   };
 
   const DEFAULT_COURSES = [
     {
       id: 'simbolos',
       baseMode: 'direct',
-      title: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
+      title: 'El Lenguaje de los Símbolos: Mitología y Tarot',
       description: 'Un curso de lectura guiada por relatos clásicos, arcanos mayores e iconografía renacentista. Leemos cada imagen junto a su fuente y la contrastamos con situaciones de hoy.',
       syllabusTitle: 'Contenidos principales del programa:',
       syllabus: [
         'Qué es un símbolo: diferencia entre signo, metáfora y arquetipo.',
         'Lectura de relatos clásicos y motivos míticos recurrentes.',
         'Los 22 Arcanos Mayores del Tarot como secuencia de aprendizaje vital.',
-        'Principios básicos del imaginario alquímico aplicados a la lectura biográfica.'
+        'Lectura de imágenes clásicas aplicadas a la experiencia cotidiana.'
       ],
       priceLabel: '$XX.XXX CLP',
       priceSub: 'Pago único · o $XX.XXX USD fuera de Chile',
@@ -118,7 +118,7 @@
     {
       id: 'ENC-DEMO1',
       courseId: 'simbolos',
-      courseTitle: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
+      courseTitle: 'El Lenguaje de los Símbolos: Mitología y Tarot',
       author: 'Anónimo',
       rating: 5,
       q2: 'La lectura pausada de los mitos y cómo se relacionaron con etapas biográficas cotidianas.',
@@ -130,7 +130,7 @@
     {
       id: 'ENC-DEMO2',
       courseId: 'simbolos',
-      courseTitle: 'El Lenguaje de los Símbolos: Mitología, Tarot y Alquimia',
+      courseTitle: 'El Lenguaje de los Símbolos: Mitología y Tarot',
       author: 'Francisca Muñoz',
       rating: 4,
       q2: 'Los arcanos mayores tratados como secuencia narrativa y no como receta.',

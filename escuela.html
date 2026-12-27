@@ -82,33 +82,6 @@
       color: var(--text-muted);
       margin-bottom: 0 !important;
     }
-    .manifesto-archive-link {
-      margin-top: 36px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line-subtle);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    .manifesto-archive-link button {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      border-bottom: 1px solid var(--line);
-      padding: 3px 0;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .manifesto-archive-link button:hover {
-        color: var(--teal);
-        border-color: var(--teal);
-      }
-    }
-
     /* Franja Editorial Fundadora (horizontal, cierra el recorrido antes del CTA) */
     .founder-section {
       background: var(--paper);
@@ -280,8 +253,8 @@
     }
     .afluentes-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
     .afluente-plate {
       position: relative;
@@ -521,7 +494,7 @@
     <section class="page-banner">
       <div class="banner-inner">
         <div class="banner-eyebrow" id="escuela-banner-eyebrow">§ I — La Escuela</div>
-        <h1 class="banner-title" id="escuela-banner-title">Mitología, símbolos, astrología y biografía.</h1>
+        <h1 class="banner-title" id="escuela-banner-title">Mitología, símbolos y astrología.</h1>
         <p class="banner-lead" id="escuela-banner-lead">Nueva Alejandría reúne clases, talleres y sesiones individuales en torno a distintas tradiciones simbólicas y espirituales.</p>
       </div>
     </section>
@@ -531,7 +504,7 @@
         <div class="manifesto-text">
           <div id="escuela-manifesto-body">
             <p>El nombre Nueva Alejandría recuerda a la antigua biblioteca del Mediterráneo, donde convivían el pensamiento griego, la tradición egipcia y las letras de Oriente. Aquí reunimos tradiciones distintas para leerlas con contexto y llevarlas a la experiencia cotidiana.</p>
-            <p>En los cursos y sesiones trabajamos la astrología como mapa simbólico de tendencias y ciclos, junto a los mitos clásicos, el tarot, el hermetismo y las tradiciones contemplativas.</p>
+            <p>En los cursos y sesiones trabajamos la astrología como mapa simbólico de tendencias y ciclos, junto a los mitos clásicos, el tarot y tradiciones como el cristianismo y el budismo.</p>
             <blockquote id="escuela-manifesto-quote">«Estudiamos estos lenguajes antiguos para leer con mayor claridad lo que vivimos hoy.»</blockquote>
             <p>Cada lectura apunta a ordenar preguntas reales: un cambio de etapa, un duelo o una decisión que requiere tiempo y contexto.</p>
           </div>
@@ -559,22 +532,16 @@
               </div>
             </div>
           </div>
-
-          <div class="manifesto-archive-link">
-            <span><strong id="escuela-archive-eyebrow" style="color: var(--ink); font-weight: 600;">Archivo gráfico · 1609</strong> — <span id="escuela-archive-title">Amphitheatrum Sapientiae Aeternae</span></span>
-            <button type="button" id="open-art-escuela">Ver lámina de archivo ↗</button>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Sección Afluentes y Archivo Visual (continúa la narrativa del manifiesto) -->
+    <!-- Sección Afluentes (continúa la narrativa del manifiesto) -->
     <section class="afluentes-section" id="afluentes">
       <div class="afluentes-inner">
         <div class="afluentes-header">
-          <div class="section-eyebrow" id="afluentes-eyebrow">§ II — Afluentes y archivo visual</div>
-          <h2 class="section-title" id="afluentes-title">Referencias visuales de la escuela.</h2>
-          <p class="afluentes-lead" id="afluentes-lead">Algunas de las tradiciones e imágenes de archivo que acompañan el trabajo en Nueva Alejandría.</p>
+          <div class="section-eyebrow" id="afluentes-eyebrow">§ II</div>
+          <h2 class="section-title" id="afluentes-title">Afluentes</h2>
         </div>
         <div class="afluentes-grid" id="afluentes-grid"></div>
       </div>
@@ -621,24 +588,6 @@
       </div>
     </section>
   </main>
-
-  <!-- MODAL: Lámina de Archivo (Libro Abierto 1609) -->
-  <dialog id="modal-art">
-    <div class="modal-head">
-      <h3>Amphitheatrum Sapientiae Aeternae · Edición de archivo (1609)</h3>
-      <button type="button" class="modal-close-btn" id="close-art" aria-label="Cerrar modal">×</button>
-    </div>
-    <div class="modal-content-area" style="padding: 0; background: #0c101d;">
-      <img src="./assets/plate_7.jpeg" alt="Fotografía del libro abierto Amphitheatrum Sapientiae Aeternae de Heinrich Khunrath (1609)" style="width: 100%; max-height: 72vh; object-fit: contain; display: block;">
-    </div>
-    <div class="modal-artwork-credits" style="padding: 16px 28px; background: var(--paper-warm); border-top: 1px solid var(--line); font-size: 13px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-      <div>
-        <strong style="color: var(--ink); font-family: var(--font-serif); font-size: 17px; font-weight: 600;">Amphitheatrum Sapientiae Aeternae (Hamburgo / Hanau, 1609)</strong>
-        <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">Grabado al aguafuerte y buril atribuido a Paullus van der Doort · Dominio Público</div>
-      </div>
-      <button type="button" class="btn-primary" id="btn-close-art-bottom" style="padding: 9px 18px; font-size: 11px;">Cerrar lámina</button>
-    </div>
-  </dialog>
 
   <!-- MODAL: Visor de Afluentes -->
   <dialog id="modal-afluente" aria-label="Detalle de obra de archivo">
@@ -710,10 +659,6 @@
       setText('#escuela-banner-eyebrow', e.banner.eyebrow);
       setText('#escuela-banner-title', e.banner.title);
       setText('#escuela-banner-lead', e.banner.lead);
-      setText('#escuela-archive-eyebrow', e.archiveNote.eyebrow);
-      setText('#escuela-archive-title', e.archiveNote.title);
-      setText('#escuela-archive-subtitle', e.archiveNote.subtitle);
-      setText('#open-art-escuela', e.archiveNote.ctaLabel);
       setText('#escuela-founder-monogram', e.founder.monogram);
       setText('#escuela-founder-caption', e.founder.caption);
       setText('#escuela-founder-name', e.founder.name);
@@ -758,7 +703,6 @@
       if (e.afluentesSection) {
         setText('#afluentes-eyebrow', e.afluentesSection.eyebrow);
         setText('#afluentes-title', e.afluentesSection.title);
-        setText('#afluentes-lead', e.afluentesSection.lead);
       }
 
       const afluentesGrid = document.querySelector('#afluentes-grid');
@@ -825,23 +769,6 @@
         const isOpen = mainNav.classList.toggle('nav-open');
         menuToggle.setAttribute('aria-expanded', String(isOpen));
       };
-    }
-
-    const modalArt = document.querySelector('#modal-art');
-    const openArtEscuelaBtn = document.querySelector('#open-art-escuela');
-    const closeArtBtn = document.querySelector('#close-art');
-    const btnCloseArtBottom = document.querySelector('#btn-close-art-bottom');
-    if (modalArt) {
-      const openArt = () => { if (!modalArt.open) modalArt.showModal(); };
-      const closeArt = () => { if (modalArt.open) modalArt.close(); };
-
-      if (openArtEscuelaBtn) openArtEscuelaBtn.addEventListener('click', openArt);
-      if (closeArtBtn) closeArtBtn.addEventListener('click', closeArt);
-      if (btnCloseArtBottom) btnCloseArtBottom.addEventListener('click', closeArt);
-      modalArt.addEventListener('click', (e) => { if (e.target === modalArt) closeArt(); });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modalArt.open) closeArt();
-      });
     }
   </script>
 </body>
