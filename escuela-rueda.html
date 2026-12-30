@@ -836,8 +836,69 @@
         };
       }
 
-      /* Construcción dinámica de la Rueda Astral SVG (6 o N sectores) */
-      var list = Array.isArray(e.afluentes) ? e.afluentes : [];
+      /* Selección v2 de obras inmediatamente reconocibles (igual que Opción B) */
+      var list = [
+        {
+          num: 'I',
+          stream: 'Mitología griega',
+          title: 'El Nacimiento de Venus',
+          artist: 'Sandro Botticelli',
+          year: 'c. 1485',
+          source: 'Dominio público',
+          image: './assets/afluentes/v2/mitologia_venus.jpg',
+          position: 'center 20%'
+        },
+        {
+          num: 'II',
+          stream: 'Tarot',
+          title: 'La Estrella (Arcano XVII)',
+          artist: 'Pamela Colman Smith · Rider-Waite-Smith',
+          year: '1909',
+          source: 'Dominio público',
+          image: './assets/afluentes/v2/tarot_rws_estrella.jpg',
+          position: 'center 20%'
+        },
+        {
+          num: 'III',
+          stream: 'Tradición medieval',
+          title: 'The Accolade',
+          artist: 'Edmund Blair Leighton',
+          year: '1901',
+          source: 'Dominio público',
+          image: './assets/afluentes/v2/medieval_accolade.jpg',
+          position: 'center 22%'
+        },
+        {
+          num: 'IV',
+          stream: 'Cristianismo',
+          title: 'Cristo Pantocrátor',
+          artist: 'Mosaico bizantino · Santa Sofía',
+          year: 's. XIII',
+          source: 'Dominio público',
+          image: './assets/afluentes/v2/cristianismo_pantocrator.jpg',
+          position: 'center 18%'
+        },
+        {
+          num: 'V',
+          stream: 'Budismo',
+          title: 'Buda Shakyamuni',
+          artist: 'Pintura tradicional tibetana',
+          year: '',
+          source: 'Dominio público',
+          image: './assets/afluentes/v2/budismo_shakyamuni.jpg',
+          position: 'center 24%'
+        },
+        {
+          num: 'VI',
+          stream: 'Astrología',
+          title: 'Scenographia Systematis Copernicani',
+          artist: 'Andreas Cellarius · Harmonia Macrocosmica',
+          year: '1660',
+          source: 'Dominio público',
+          image: './assets/afluentes/v2/astrologia_copernico.jpg',
+          position: 'center center'
+        }
+      ];
       var svg = document.getElementById('astral-wheel');
       var mobileIndex = document.getElementById('wheel-mobile-index');
       if (!svg || !list.length) return;
@@ -1118,13 +1179,13 @@
       function applyStage(item, immediate) {
         stageNum.textContent = item.num + '.';
         stageStream.textContent = item.stream;
-        stageCredit.textContent = item.title + ' · ' + item.artist + ', ' + item.year;
+        stageCredit.textContent = item.title + ' · ' + item.artist + (item.year ? ', ' + item.year : '');
         stageSource.textContent = item.source;
         centerNum.textContent = item.num + '.';
 
         if (immediate) {
           stageImg.src = item.image;
-          stageImg.alt = item.title + ' (' + item.artist + ', ' + item.year + ')';
+          stageImg.alt = item.title + ' (' + item.artist + (item.year ? ', ' + item.year : '') + ')';
           stageImg.style.objectPosition = item.position || 'center center';
           return;
         }
@@ -1133,7 +1194,7 @@
         stageImg.classList.add('is-fading');
         fadeTimer = setTimeout(function () {
           stageImg.src = item.image;
-          stageImg.alt = item.title + ' (' + item.artist + ', ' + item.year + ')';
+          stageImg.alt = item.title + ' (' + item.artist + (item.year ? ', ' + item.year : '') + ')';
           stageImg.style.objectPosition = item.position || 'center center';
           stageImg.classList.remove('is-fading');
         }, 120);
@@ -1173,10 +1234,10 @@
         document.getElementById('afluente-modal-head').textContent = 'Afluente ' + item.num;
         var imgEl = document.getElementById('afluente-modal-img');
         imgEl.src = item.image;
-        imgEl.alt = item.title + ' (' + item.artist + ', ' + item.year + ')';
+        imgEl.alt = item.title + ' (' + item.artist + (item.year ? ', ' + item.year : '') + ')';
         document.getElementById('afluente-modal-kicker').textContent = 'Afluente ' + item.num;
         document.getElementById('afluente-modal-title').textContent = item.stream;
-        document.getElementById('afluente-modal-artist').textContent = item.title + ' · ' + item.artist + ' (' + item.year + ')';
+        document.getElementById('afluente-modal-artist').textContent = item.title + ' · ' + item.artist + (item.year ? ' (' + item.year + ')' : '');
         document.getElementById('afluente-modal-source').textContent = item.source;
         document.getElementById('afluente-count').textContent = (idx + 1) + ' / ' + list.length;
       }
