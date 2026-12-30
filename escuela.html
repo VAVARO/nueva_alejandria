@@ -10,6 +10,32 @@
   <link rel="stylesheet" href="./assets/styles.css">
 
   <style>
+    /* Franja temporal para comparar versiones de Afluentes */
+    .preview-strip {
+      background: var(--ink);
+      color: #fcfdfa;
+      padding: 8px 5%;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .preview-strip-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    .preview-strip a {
+      color: #fcfdfa;
+      border-bottom: 1px solid rgba(252, 253, 250, 0.45);
+      padding-bottom: 1px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .preview-strip a:hover { border-color: var(--teal); color: var(--teal); }
+    }
+
     /* Manifiesto unificado de lectura amplia */
     .manifesto-section {
       background: var(--paper);
@@ -468,6 +494,14 @@
   </style>
 </head>
 <body>
+
+  <div class="preview-strip">
+    <span>Versión actual · Grilla 3×2 de Afluentes</span>
+    <div class="preview-strip-links">
+      <a href="./escuela-rueda.html#afluentes">Ver Opción A (rueda lineal) →</a>
+      <a href="./escuela-rueda-pinturas.html#afluentes">Ver Opción B (rueda con pinturas) →</a>
+    </div>
+  </div>
 
   <header>
     <a class="brand" href="./index.html">
